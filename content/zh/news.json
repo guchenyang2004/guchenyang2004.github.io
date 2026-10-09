@@ -1,5 +1,18 @@
 [
   {
+    "type": "publication",
+    "badge": "1 篇论文",
+    "title": "🎉 NeurIPS 2026",
+    "description": "LaST-R1：通过自适应潜在物理推理强化机器人操控。",
+    "date": "2026年10月",
+    "sortDate": "2026-10-10",
+    "links": [
+      { "url": "https://arxiv.org/abs/2604.28192", "icon": "FaFileAlt", "text": "arXiv" },
+      { "url": "https://github.com/CHEN-H01/LaST-R1", "icon": "FaGithub", "text": "代码" },
+      { "url": "https://siriyep.github.io/last-r1/", "icon": "FaGlobe", "text": "项目主页" }
+    ]
+  },
+  {
     "type": "award",
     "badge": "4 项荣誉",
     "title": "🎓 本科毕业于北京大学",

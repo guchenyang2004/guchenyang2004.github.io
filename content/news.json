@@ -1,5 +1,18 @@
 [
   {
+    "type": "publication",
+    "badge": "1 Paper",
+    "title": "🎉 NeurIPS 2026",
+    "description": "LaST-R1: Reinforcing Robotic Manipulation via Adaptive Physical Latent Reasoning.",
+    "date": "October 2026",
+    "sortDate": "2026-10-10",
+    "links": [
+      { "url": "https://arxiv.org/abs/2604.28192", "icon": "FaFileAlt", "text": "arXiv" },
+      { "url": "https://github.com/CHEN-H01/LaST-R1", "icon": "FaGithub", "text": "Code" },
+      { "url": "https://siriyep.github.io/last-r1/", "icon": "FaGlobe", "text": "Project" }
+    ]
+  },
+  {
     "type": "award",
     "badge": "4 Honors",
     "title": "🎓 Graduated from Peking University",

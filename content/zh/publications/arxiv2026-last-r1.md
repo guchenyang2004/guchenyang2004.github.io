@@ -2,12 +2,11 @@
 id: arxiv2026-last-r1
 title: "LaST-R1: Reinforcing Robotic Manipulation via Adaptive Physical Latent Reasoning"
 authors: [Hao Chen, Jiaming Liu, Zhonghao Yan, Nuowei Han, Renrui Zhang, Chenyang Gu, Jialin Gao, Ziyu Guo, Siyuan Qian, Yinxi Wang, Peng Jia, Shanghang Zhang, Pheng-Ann Heng]
-venue: arXiv
-venueType: preprint
+venue: NeurIPS
+venueType: conference
 year: 2026
-month: "04"
-preprintDate: "2026-04-30"
-status: preprint
+acceptanceDate: "2026-10-10"
+status: accepted
 isFirstAuthor: false
 isCorrespondingAuthor: false
 tagline: "联合强化潜在物理推理与动作生成，并根据环境状态自适应调整推理长度。"
