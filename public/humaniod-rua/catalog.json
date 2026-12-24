@@ -40,17 +40,17 @@
       "name": "Object",
       "zh": "物体泛化",
       "total": 10,
-      "ready": 0
+      "ready": 10
     },
     {
       "name": "Movement",
       "zh": "移动操作",
       "total": 8,
-      "ready": 0
+      "ready": 8
     }
   ],
   "teacher_total": 84,
-  "teacher_ready": 36,
+  "teacher_ready": 54,
   "teacher": [
     {
       "id": "B-1",
@@ -1320,10 +1320,10 @@
       "official_steps": 640,
       "passed_count": 8,
       "speed": "2x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_O1_o1_table_small_object_pick.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_O1_o1_table_small_object_pick.jpg",
+      "size_kb": 198.1
     },
     {
       "id": "O-2",
@@ -1339,10 +1339,10 @@
       "official_steps": 693,
       "passed_count": 8,
       "speed": "2x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_O2_o2_table_large_object_pick.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_O2_o2_table_large_object_pick.jpg",
+      "size_kb": 323.6
     },
     {
       "id": "O-3",
@@ -1358,10 +1358,10 @@
       "official_steps": 743,
       "passed_count": 8,
       "speed": "2x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_O3_o3_table_object_pick.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_O3_o3_table_object_pick.jpg",
+      "size_kb": 260.7
     },
     {
       "id": "O-4",
@@ -1377,10 +1377,10 @@
       "official_steps": 508,
       "passed_count": 8,
       "speed": "3x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_O4_o4_ground_small_object_pick.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_O4_o4_ground_small_object_pick.jpg",
+      "size_kb": 214.2
     },
     {
       "id": "O-5",
@@ -1396,10 +1396,10 @@
       "official_steps": 613,
       "passed_count": 8,
       "speed": "3x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_O5_o5_ground_large_object_pick.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_O5_o5_ground_large_object_pick.jpg",
+      "size_kb": 264.0
     },
     {
       "id": "O-6",
@@ -1415,10 +1415,10 @@
       "official_steps": 668,
       "passed_count": 8,
       "speed": "3x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_O6_o6_ground_object_pick.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_O6_o6_ground_object_pick.jpg",
+      "size_kb": 269.0
     },
     {
       "id": "O-7",
@@ -1434,10 +1434,10 @@
       "official_steps": 693,
       "passed_count": 10,
       "speed": "3x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_O7_o7_small_object_to_basket.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_O7_o7_small_object_to_basket.jpg",
+      "size_kb": 326.7
     },
     {
       "id": "O-8",
@@ -1453,10 +1453,10 @@
       "official_steps": 1210,
       "passed_count": 7,
       "speed": "4x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_O8_o8_table_large_object_to_cabinet.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_O8_o8_table_large_object_to_cabinet.jpg",
+      "size_kb": 513.2
     },
     {
       "id": "O-9",
@@ -1472,10 +1472,10 @@
       "official_steps": 905,
       "passed_count": 8,
       "speed": "3x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_O9_o9_table_object_to_trash_can.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_O9_o9_table_object_to_trash_can.jpg",
+      "size_kb": 424.7
     },
     {
       "id": "O-10",
@@ -1491,10 +1491,10 @@
       "official_steps": 825,
       "passed_count": 8,
       "speed": "3x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_O10_o10_food_to_tray.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_O10_o10_food_to_tray.jpg",
+      "size_kb": 503.3
     },
     {
       "id": "M-1",
@@ -1510,10 +1510,10 @@
       "official_steps": 928,
       "passed_count": 9,
       "speed": "4x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_M1_m1_move_table_apple_pick.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_M1_m1_move_table_apple_pick.jpg",
+      "size_kb": 804.8
     },
     {
       "id": "M-2",
@@ -1529,10 +1529,10 @@
       "official_steps": 1055,
       "passed_count": 8,
       "speed": "4x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_M2_m2_move_table_plate_pick.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_M2_m2_move_table_plate_pick.jpg",
+      "size_kb": 473.8
     },
     {
       "id": "M-3",
@@ -1548,10 +1548,10 @@
       "official_steps": 713,
       "passed_count": 8,
       "speed": "3x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_M3_m3_move_chair_push.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_M3_m3_move_chair_push.jpg",
+      "size_kb": 412.6
     },
     {
       "id": "M-4",
@@ -1567,10 +1567,10 @@
       "official_steps": 930,
       "passed_count": 8,
       "speed": "3x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_M4_m4_move_dolly_push.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_M4_m4_move_dolly_push.jpg",
+      "size_kb": 531.8
     },
     {
       "id": "M-6",
@@ -1586,10 +1586,10 @@
       "official_steps": 2113,
       "passed_count": 1,
       "speed": "4x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_M6_m6_move_table_button_press.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_M6_m6_move_table_button_press.jpg",
+      "size_kb": 893.2
     },
     {
       "id": "M-7",
@@ -1605,10 +1605,10 @@
       "official_steps": 978,
       "passed_count": 8,
       "speed": "3x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_M7_m7_move_ground_bottle_pick.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_M7_m7_move_ground_bottle_pick.jpg",
+      "size_kb": 310.3
     },
     {
       "id": "M-8",
@@ -1624,10 +1624,10 @@
       "official_steps": 680,
       "passed_count": 8,
       "speed": "3x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_M8_m8_move_ground_box_pick.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_M8_m8_move_ground_box_pick.jpg",
+      "size_kb": 305.0
     },
     {
       "id": "M-10",
@@ -1643,10 +1643,10 @@
       "official_steps": 568,
       "passed_count": 8,
       "speed": "3x",
-      "ready": false,
-      "mp4": null,
-      "poster": null,
-      "size_kb": 0.0
+      "ready": true,
+      "mp4": "/humaniod-rua/teacher/teacher_M10_m10_move_ground_basket_pick.mp4",
+      "poster": "/humaniod-rua/teacher/teacher_M10_m10_move_ground_basket_pick.jpg",
+      "size_kb": 304.0
     }
   ],
   "student": [
