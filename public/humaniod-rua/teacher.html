@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>教师全任务示范库 · Humaniod-RUA</title>
+  <link rel="stylesheet" href="/humaniod-rua/app.css" />
+</head>
+<body data-page="teacher">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/humaniod-rua/"><span class="brand-dot"></span>Humaniod-RUA · Unitree G1 Rollouts</a>
+      <nav class="nav">
+        <a href="/humaniod-rua/">总览首页</a>
+        <a class="active" href="/humaniod-rua/teacher.html">教师全任务库 <span class="pill" id="nav-teacher-cnt">…</span></a>
+        <a href="/humaniod-rua/student.html">学生过关展示 <span class="pill" id="nav-student-cnt">…</span></a>
+        <a href="/humaniod-rua/diagnosis.html">失败与修复诊断 <span class="pill" id="nav-diag-cnt">…</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>🎓 教师全任务示范库（GPT-6.3 Astra · 84 个 Loco-Manipulation 任务）</h1>
+      <p>
+        每个采集成功的任务精选 1 条最短、最干净的官方过关轨迹（训练 60 房间，不碰 30 保留评测房间）。按下方 8 个 HUMANO Suite 切换，每页仅展示 7–18 项，点击封面才拉取 ~300–550 KB 压缩视频。
+      </p>
+    </section>
+
+    <div class="controls">
+      <div class="tabs" id="suite-tabs"></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <label style="font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+          <input type="checkbox" id="ready-only" /> 仅看已上线视频
+        </label>
+        <input class="search" id="teacher-search" type="search" placeholder="搜索编号/任务，如 B-7、drawer、apple..." />
+      </div>
+    </div>
+
+    <p class="desc" id="teacher-status" style="margin-bottom:14px;">正在加载任务索引…</p>
+    <section class="grid" id="teacher-grid"></section>
+
+    <footer>
+      <span>数据来源：results/_v2_full（660 条成功轨迹，覆盖 84 / 91 个 Loco-Manipulation 任务）</span>
+      <span><a href="/humaniod-rua/student.html" style="color:var(--accent);">前往学生过关页 →</a></span>
+    </footer>
+  </main>
+  <script src="/humaniod-rua/gallery.js"></script>
+</body>
+</html>

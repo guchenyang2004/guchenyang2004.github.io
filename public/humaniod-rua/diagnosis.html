@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>失败诊断与格式修复对比 · Humaniod-RUA</title>
+  <link rel="stylesheet" href="/humaniod-rua/app.css" />
+</head>
+<body data-page="diagnosis">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/humaniod-rua/"><span class="brand-dot"></span>Humaniod-RUA · Unitree G1 Rollouts</a>
+      <nav class="nav">
+        <a href="/humaniod-rua/">总览首页</a>
+        <a href="/humaniod-rua/teacher.html">教师全任务库 <span class="pill" id="nav-teacher-cnt">…</span></a>
+        <a href="/humaniod-rua/student.html">学生过关展示 <span class="pill" id="nav-student-cnt">…</span></a>
+        <a class="active" href="/humaniod-rua/diagnosis.html">失败与修复诊断 <span class="pill" id="nav-diag-cnt">…</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>🔍 失败案例剖析与格式修复前后对照</h1>
+      <p>
+        将失败原因拆成三类：<strong>① 旧 ms_swift/hermes JSON 语法中断</strong>（已通过原生 Lento Qwen3.8 XML 根治）、<strong>② 格式修复后暴露的真实物理策略瓶颈</strong>、以及 <strong>③ 原始抓持滑脱与桌沿受阻</strong>，用于指导下一轮数据与原语优化。
+      </p>
+    </section>
+
+    <div class="controls">
+      <div class="tabs" id="diag-tabs"></div>
+    </div>
+
+    <section class="grid" id="diag-grid"></section>
+
+    <footer>
+      <span>诊断口径：Raw v1 vs Repaired v1 (18501→18500 proxy, repetition_penalty=1.05)</span>
+      <span><a href="/humaniod-rua/teacher.html" style="color:var(--accent);">返回教师全任务库 →</a></span>
+    </footer>
+  </main>
+  <script src="/humaniod-rua/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>学生过关展示 · Humaniod-RUA</title>
+  <link rel="stylesheet" href="/humaniod-rua/app.css" />
+</head>
+<body data-page="student">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/humaniod-rua/"><span class="brand-dot"></span>Humaniod-RUA · Unitree G1 Rollouts</a>
+      <nav class="nav">
+        <a href="/humaniod-rua/">总览首页</a>
+        <a href="/humaniod-rua/teacher.html">教师全任务库 <span class="pill" id="nav-teacher-cnt">…</span></a>
+        <a class="active" href="/humaniod-rua/student.html">学生过关展示 <span class="pill" id="nav-student-cnt">…</span></a>
+        <a href="/humaniod-rua/diagnosis.html">失败与修复诊断 <span class="pill" id="nav-diag-cnt">…</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>🤖 学生 SFT 未见房间过关展示（HUMANO-Plus `ood/background`）</h1>
+      <p>
+        全部运行在训练从未见过的 30 个保留 FloorPlan 上（官方冻结初态 + 官方 `max_steps_200hz` 硬预算）。支持按模型版本切换查看；明天三路原生 Lento XML v2 训完评测后也将并入此页。
+      </p>
+    </section>
+
+    <div class="controls">
+      <div class="tabs" id="student-tabs"></div>
+    </div>
+
+    <section class="grid" id="student-grid"></section>
+
+    <footer>
+      <span>Qwen3.8-27B BF16 LoRA (r=64, 41.94M trainable) · Moore 8×S5000</span>
+      <span><a href="/humaniod-rua/diagnosis.html" style="color:var(--accent);">前往失败与修复诊断页 →</a></span>
+    </footer>
+  </main>
+  <script src="/humaniod-rua/gallery.js"></script>
+</body>
+</html>
