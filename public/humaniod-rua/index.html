@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Humaniod-RUA · 25 FPS Continuous Rollout Videos</title>
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:28px 20px 60px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    .wrap { max-width:1440px; margin:0 auto; }
+    h1 { margin:0 0 8px; font-size:26px; }
+    .sub { color:var(--muted); margin:0 0 28px; font-size:14px; line-height:1.6; }
+    h2 { margin:32px 0 14px; font-size:19px; border-left:4px solid #58a6ff; padding-left:10px; }
+    h2.fail-h { border-left-color:#f85149; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(560px,1fr)); gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+    .meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .meta h3 { margin:0; font-size:15px; flex:1; }
+    .size { color:var(--muted); font-size:12px; }
+    .badge { padding:2px 8px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.03em; }
+    .badge.pass { background:#1a7f37; color:#fff; }
+    .badge.fail { background:#cf222e; color:#fff; }
+    .desc { margin:0; color:var(--muted); font-size:13px; line-height:1.5; }
+    video { width:100%; border-radius:8px; background:#000; display:block; }
+    @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Humaniod-RUA · Unitree G1 连续 25 FPS 双视角轨迹可视化</h1>
+    <p class="sub">
+      左侧：MuJoCo 第三人称全身跟踪视角 &nbsp;|&nbsp; 右侧：Isaac Sim 写实第一人称 Pan-Tilt Gaze 视角 &nbsp;|&nbsp; 底部：实时 Turn / Step / Pelvis 高度 / Thought / Python Action HUD
+    </p>
+    <h2>成功案例（PASS · 1 学生未见房间 + 3 教师代表任务）</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="meta">
+          <span class="badge pass">PASS</span>
+          <h3>Student v1-concise · B-1 桌面抓苹果（未见 FloorPlan18）</h3>
+          <span class="size">1.16 MB</span>
+        </div>
+        <p class="desc">7 轮、step 367 / 1410 官方通过（25 FPS 原速，7.34s）。走近桌边 → 降盆骨至 0.68m → 悬停对齐 → 闭合三指上提一次成功。</p>
+        <video controls playsinline preload="metadata" loop src="/humaniod-rua/continuous_01_student_v1_B1_PASS_25fps.mp4"></video>
+      </article>
+      <article class="card">
+        <div class="meta">
+          <span class="badge pass">PASS</span>
+          <h3>Teacher Astra · B-7 深蹲捡地上瓶子</h3>
+          <span class="size">1.86 MB</span>
+        </div>
+        <p class="desc">step 603 官方通过（25 FPS 原速，12.06s）。展示全身深蹲重心控制、低位抓取并起身。</p>
+        <video controls playsinline preload="metadata" loop src="/humaniod-rua/continuous_02_teacher_B7_ground_squat_bottle_25fps.mp4"></video>
+      </article>
+      <article class="card">
+        <div class="meta">
+          <span class="badge pass">PASS</span>
+          <h3>Teacher Astra · A-1 抓苹果放入篮子</h3>
+          <span class="size">3.42 MB</span>
+        </div>
+        <p class="desc">step 945 官方通过（25 FPS 原速，18.90s）。完整桌面抓取、横移越过篮沿并稳定释放。</p>
+        <video controls playsinline preload="metadata" loop src="/humaniod-rua/continuous_03_teacher_A1_apple_to_basket_25fps.mp4"></video>
+      </article>
+      <article class="card">
+        <div class="meta">
+          <span class="badge pass">PASS</span>
+          <h3>Teacher Astra · L-1 左手开抽屉 + 右手放苹果入抽屉</h3>
+          <span class="size">5.03 MB</span>
+        </div>
+        <p class="desc">step 1290 官方通过（25 FPS 原速，25.80s）。长视野双手协作：左手勾拉抽屉 → 降重心 → 右手抓苹果放入抽屉。</p>
+        <video controls playsinline preload="metadata" loop src="/humaniod-rua/continuous_04_teacher_L1_open_drawer_apple_25fps.mp4"></video>
+      </article></div>
+    <h2 class="fail-h">失败案例剖析（FAIL · 格式 Bug / 抓取滑脱 / 桌沿卡死）</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="meta">
+          <span class="badge fail">FAIL</span>
+          <h3>Student v1-concise · G-1 抓起苹果后死于旧格式 JSON 丢引号</h3>
+          <span class="size">0.61 MB</span>
+        </div>
+        <p class="desc">step 121 / 1053 中断（25 FPS 原速，2.40s）。手已成功闭合抓起苹果准备抬手拿分，却因旧 ms_swift/hermes 格式丢失 arguments 引号触发 no_tool_call 判负（原生 Lento XML v2 已根治此 Bug）。</p>
+        <video controls playsinline preload="metadata" loop src="/humaniod-rua/continuous_05_student_v1_G1_FAIL_grasp_then_json_25fps.mp4"></video>
+      </article>
+      <article class="card">
+        <div class="meta">
+          <span class="badge fail">FAIL</span>
+          <h3>Student v1-concise · G-3 两次抓起面包均滑脱（2× 连续）</h3>
+          <span class="size">4.66 MB</span>
+        </div>
+        <p class="desc">step 2133 / 1695 耗尽 32 轮（2× 加速 25 FPS，42.6s 仿真）。Turn 9 与 Turn 14 两次抓起面包但在上提瞬间滑脱，暴露离线 SFT 的手腕抓持稳定性短板。</p>
+        <video controls playsinline preload="metadata" loop src="/humaniod-rua/continuous_06_student_v1_G3_FAIL_grasp_and_slip_2x_25fps.mp4"></video>
+      </article>
+      <article class="card">
+        <div class="meta">
+          <span class="badge fail">FAIL</span>
+          <h3>Student v1-concise · S-4 撞桌沿躯干歪斜后原地卡死（3× 连续）</h3>
+          <span class="size">5.51 MB</span>
+        </div>
+        <p class="desc">step 3000 / 690 步数耗尽（3× 加速 25 FPS，60.0s 仿真）。Turn 3 走近被桌沿阻挡导致躯干前倾，后续 23 轮反复原地 dry_run 够不到，未果断退步重站。</p>
+        <video controls playsinline preload="metadata" loop src="/humaniod-rua/continuous_07_student_v1_S4_FAIL_table_blocked_3x_25fps.mp4"></video>
+      </article></div>
+  </div>
+</body>
+</html>
