@@ -4363,6 +4363,28 @@
       "replay_official_success": false,
       "category": "smooth_v2_vqa_failure",
       "category_label": "v2-none+VQA (Ep5)"
+    },
+    {
+      "id": "S-4",
+      "badge": "turn_limit",
+      "title": "v2-none+VQA (Ep5) · S-4 · FloorPlan225",
+      "desc": "pick up the box on the ground · 达到策略轮数上限，未触发任务成功",
+      "meta": "Spatial · FloorPlan225 · seed 30002 · 40 轮 · 物理步 16028/2760 · 语法错误 0/40 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_vqa_S-4_30002.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_vqa_S-4_30002.jpg",
+      "size_kb": 2514.5,
+      "ready": true,
+      "seed": 30002,
+      "floorplan": "FloorPlan225",
+      "end": "turn_limit",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_vqa_failure",
+      "category_label": "v2-none+VQA (Ep5)"
     }
   ],
   "eval48": {
@@ -4992,7 +5014,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T22:09:43+08:00",
+    "updated_at": "2026-12-25T22:14:08+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
