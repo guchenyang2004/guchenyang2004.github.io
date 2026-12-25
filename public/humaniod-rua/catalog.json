@@ -4649,6 +4649,28 @@
       "replay_official_success": false,
       "category": "smooth_v2_vqa_failure",
       "category_label": "v2-none+VQA (Ep5)"
+    },
+    {
+      "id": "G-3",
+      "badge": "turn_limit",
+      "title": "v2-none+VQA (Ep5) · G-3 · FloorPlan28",
+      "desc": "put the bread on the tray · 达到策略轮数上限，未触发任务成功",
+      "meta": "Goal · FloorPlan28 · seed 30001 · 40 轮 · 物理步 14000/6780 · 语法错误 1/40 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_vqa_G-3_30001.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_vqa_G-3_30001.jpg",
+      "size_kb": 1973.4,
+      "ready": true,
+      "seed": 30001,
+      "floorplan": "FloorPlan28",
+      "end": "turn_limit",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_vqa_failure",
+      "category_label": "v2-none+VQA (Ep5)"
     }
   ],
   "eval48": {
@@ -5278,7 +5300,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T23:05:03+08:00",
+    "updated_at": "2026-12-25T23:10:23+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -6023,18 +6045,18 @@
       {
         "label": "v2-none+VQA (Ep5)",
         "total": {
-          "n": 30,
+          "n": 31,
           "official_success": 6,
           "relaxed_success": 6,
-          "official_rate": 0.2,
-          "relaxed_rate": 0.2,
-          "mean_turns": 31.4,
-          "mean_wall_s": 456.3933333333333,
+          "official_rate": 0.1935483870967742,
+          "relaxed_rate": 0.1935483870967742,
+          "mean_turns": 31.419354838709676,
+          "mean_wall_s": 454.7096774193548,
           "syntax_errors": 79,
-          "tool_calls": 942,
+          "tool_calls": 974,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 942,
-          "syntax_error_rate": 0.08386411889596602,
+          "tool_attempts": 974,
+          "syntax_error_rate": 0.0811088295687885,
           "no_call_turns": 0
         },
         "infra_errors": 0,
@@ -6113,6 +6135,21 @@
             "unparsed_tool_turns": 0,
             "tool_attempts": 195,
             "syntax_error_rate": 0.2,
+            "no_call_turns": 0
+          },
+          "Condition": {
+            "n": 1,
+            "official_success": 0,
+            "relaxed_success": 0,
+            "official_rate": 0.0,
+            "relaxed_rate": 0.0,
+            "mean_turns": 32,
+            "mean_wall_s": 404.2,
+            "syntax_errors": 0,
+            "tool_calls": 32,
+            "unparsed_tool_turns": 0,
+            "tool_attempts": 32,
+            "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
         },
