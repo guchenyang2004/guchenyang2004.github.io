@@ -4891,6 +4891,28 @@
       "replay_official_success": false,
       "category": "smooth_v2_vqa_failure",
       "category_label": "v2-none+VQA (Ep5)"
+    },
+    {
+      "id": "O-7",
+      "badge": "step_limit",
+      "title": "v2-none+VQA (Ep5) · O-7 · FloorPlan18",
+      "desc": "put the cake into the basket with one hand · 耗尽回合物理步预算，未触发任务成功",
+      "meta": "Object · FloorPlan18 · seed 30000 · 31 轮 · 物理步 18000/2770 · 语法错误 0/31 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_vqa_O-7_30000.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_vqa_O-7_30000.jpg",
+      "size_kb": 3539.3,
+      "ready": true,
+      "seed": 30000,
+      "floorplan": "FloorPlan18",
+      "end": "step_limit",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_vqa_failure",
+      "category_label": "v2-none+VQA (Ep5)"
     }
   ],
   "eval48": {
@@ -5520,7 +5542,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T23:52:22+08:00",
+    "updated_at": "2026-12-25T23:58:00+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -6265,18 +6287,18 @@
       {
         "label": "v2-none+VQA (Ep5)",
         "total": {
-          "n": 43,
+          "n": 45,
           "official_success": 7,
           "relaxed_success": 10,
-          "official_rate": 0.16279069767441862,
-          "relaxed_rate": 0.23255813953488372,
-          "mean_turns": 31.3953488372093,
-          "mean_wall_s": 460.80232558139534,
+          "official_rate": 0.15555555555555556,
+          "relaxed_rate": 0.2222222222222222,
+          "mean_turns": 31,
+          "mean_wall_s": 452.29777777777775,
           "syntax_errors": 83,
-          "tool_calls": 1350,
+          "tool_calls": 1395,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 1350,
-          "syntax_error_rate": 0.061481481481481484,
+          "tool_attempts": 1395,
+          "syntax_error_rate": 0.05949820788530466,
           "no_call_turns": 0
         },
         "infra_errors": 0,
@@ -6388,17 +6410,17 @@
             "no_call_turns": 0
           },
           "Movement": {
-            "n": 1,
+            "n": 3,
             "official_success": 0,
             "relaxed_success": 0,
             "official_rate": 0.0,
             "relaxed_rate": 0.0,
-            "mean_turns": 23,
-            "mean_wall_s": 292.6,
+            "mean_turns": 22.666666666666668,
+            "mean_wall_s": 277.1666666666667,
             "syntax_errors": 0,
-            "tool_calls": 23,
+            "tool_calls": 68,
             "unparsed_tool_turns": 0,
-            "tool_attempts": 23,
+            "tool_attempts": 68,
             "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
