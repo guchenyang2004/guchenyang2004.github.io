@@ -2251,6 +2251,50 @@
       "replay_official_success": false,
       "category": "smooth_v2_failure",
       "category_label": "Smooth v2-none"
+    },
+    {
+      "id": "B-7",
+      "badge": "turn_limit",
+      "title": "Smooth v2-concise · B-7 · FloorPlan13",
+      "desc": "pick up the bottle on the ground · 达到策略轮数上限，未触发任务成功",
+      "meta": "Basic · FloorPlan13 · seed 30001 · 40 轮 · 物理步 12916/4010 · 语法错误 0/40 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_concise_B-7_30001.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_concise_B-7_30001.jpg",
+      "size_kb": 2040.5,
+      "ready": true,
+      "seed": 30001,
+      "floorplan": "FloorPlan13",
+      "end": "turn_limit",
+      "protocol": "eval48_smooth",
+      "variant": "concise",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_failure",
+      "category_label": "Smooth v2-concise"
+    },
+    {
+      "id": "B-7",
+      "badge": "step_limit",
+      "title": "Smooth v2-none · B-7 · FloorPlan13",
+      "desc": "pick up the bottle on the ground · 耗尽回合物理步预算，未触发任务成功",
+      "meta": "Basic · FloorPlan13 · seed 30001 · 32 轮 · 物理步 18000/4010 · 语法错误 0/32 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_none_B-7_30001.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_none_B-7_30001.jpg",
+      "size_kb": 3156.9,
+      "ready": true,
+      "seed": 30001,
+      "floorplan": "FloorPlan13",
+      "end": "step_limit",
+      "protocol": "eval48_smooth",
+      "variant": "none",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_failure",
+      "category_label": "Smooth v2-none"
     }
   ],
   "eval48": {
@@ -2880,7 +2924,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T12:15:00+08:00",
+    "updated_at": "2026-12-25T12:22:19+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -3083,7 +3127,30 @@
           "end": "success",
           "record": "b7_ground_bottle_pick_s30001-20261225T111720"
         },
-        "smooth": null
+        "smooth": {
+          "task": "b7_ground_bottle_pick",
+          "catalog_id": "B-7",
+          "suite": "Basic",
+          "env_id": "G1WholebodyGroundBottlePickTeleop-v0",
+          "seed": 30001,
+          "scene_uid": "molmo_ithor:FloorPlan13_physics/scene_extent_room",
+          "floorplan": "FloorPlan13",
+          "instruction": "pick up the bottle on the ground",
+          "max_steps_200hz": 4010,
+          "config_sha256": "04f657da12cfa4a34b1fb3e53193427514b3649d1c3a6a4b61b90b8b5884cf7d",
+          "official_success": false,
+          "relaxed_success": false,
+          "turns": 40,
+          "wall_s": 645.1,
+          "step": 3229,
+          "ticks": 12916,
+          "tool_calls": 40,
+          "unparsed_tool_turns": 0,
+          "no_call_turns": 0,
+          "syntax_errors": 0,
+          "end": "turn_limit",
+          "record": "b7_ground_bottle_pick_s30001-20261225T120619"
+        }
       },
       {
         "variant": "concise",
@@ -3196,7 +3263,30 @@
           "end": "step_limit",
           "record": "b7_ground_bottle_pick_s30001-20261225T112352"
         },
-        "smooth": null
+        "smooth": {
+          "task": "b7_ground_bottle_pick",
+          "catalog_id": "B-7",
+          "suite": "Basic",
+          "env_id": "G1WholebodyGroundBottlePickTeleop-v0",
+          "seed": 30001,
+          "scene_uid": "molmo_ithor:FloorPlan13_physics/scene_extent_room",
+          "floorplan": "FloorPlan13",
+          "instruction": "pick up the bottle on the ground",
+          "max_steps_200hz": 4010,
+          "config_sha256": "04f657da12cfa4a34b1fb3e53193427514b3649d1c3a6a4b61b90b8b5884cf7d",
+          "official_success": false,
+          "relaxed_success": false,
+          "turns": 32,
+          "wall_s": 344.2,
+          "step": 4500,
+          "ticks": 18000,
+          "tool_calls": 32,
+          "unparsed_tool_turns": 0,
+          "no_call_turns": 0,
+          "syntax_errors": 0,
+          "end": "step_limit",
+          "record": "b7_ground_bottle_pick_s30001-20261225T121148"
+        }
       },
       {
         "variant": "none",
@@ -3235,17 +3325,17 @@
       {
         "label": "Smooth v2-concise",
         "total": {
-          "n": 4,
+          "n": 5,
           "official_success": 4,
           "relaxed_success": 4,
-          "official_rate": 1.0,
-          "relaxed_rate": 1.0,
-          "mean_turns": 8.25,
-          "mean_wall_s": 151.475,
+          "official_rate": 0.8,
+          "relaxed_rate": 0.8,
+          "mean_turns": 14.6,
+          "mean_wall_s": 250.2,
           "syntax_errors": 0,
-          "tool_calls": 33,
+          "tool_calls": 73,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 33,
+          "tool_attempts": 73,
           "syntax_error_rate": 0.0,
           "no_call_turns": 0
         },
@@ -3253,17 +3343,17 @@
         "suite_macro": null,
         "suites": {
           "Basic": {
-            "n": 4,
+            "n": 5,
             "official_success": 4,
             "relaxed_success": 4,
-            "official_rate": 1.0,
-            "relaxed_rate": 1.0,
-            "mean_turns": 8.25,
-            "mean_wall_s": 151.475,
+            "official_rate": 0.8,
+            "relaxed_rate": 0.8,
+            "mean_turns": 14.6,
+            "mean_wall_s": 250.2,
             "syntax_errors": 0,
-            "tool_calls": 33,
+            "tool_calls": 73,
             "unparsed_tool_turns": 0,
-            "tool_attempts": 33,
+            "tool_attempts": 73,
             "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
@@ -3276,17 +3366,17 @@
       {
         "label": "Smooth v2-none",
         "total": {
-          "n": 4,
+          "n": 5,
           "official_success": 3,
           "relaxed_success": 3,
-          "official_rate": 0.75,
-          "relaxed_rate": 0.75,
-          "mean_turns": 15.5,
-          "mean_wall_s": 235.1,
+          "official_rate": 0.6,
+          "relaxed_rate": 0.6,
+          "mean_turns": 18.8,
+          "mean_wall_s": 256.92,
           "syntax_errors": 0,
-          "tool_calls": 62,
+          "tool_calls": 94,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 62,
+          "tool_attempts": 94,
           "syntax_error_rate": 0.0,
           "no_call_turns": 0
         },
@@ -3294,17 +3384,17 @@
         "suite_macro": null,
         "suites": {
           "Basic": {
-            "n": 4,
+            "n": 5,
             "official_success": 3,
             "relaxed_success": 3,
-            "official_rate": 0.75,
-            "relaxed_rate": 0.75,
-            "mean_turns": 15.5,
-            "mean_wall_s": 235.1,
+            "official_rate": 0.6,
+            "relaxed_rate": 0.6,
+            "mean_turns": 18.8,
+            "mean_wall_s": 256.92,
             "syntax_errors": 0,
-            "tool_calls": 62,
+            "tool_calls": 94,
             "unparsed_tool_turns": 0,
-            "tool_attempts": 62,
+            "tool_attempts": 94,
             "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
