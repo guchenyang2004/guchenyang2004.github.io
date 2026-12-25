@@ -4627,6 +4627,28 @@
       "replay_official_success": false,
       "category": "smooth_v2_vqa_failure",
       "category_label": "v2-none+VQA (Ep5)"
+    },
+    {
+      "id": "G-3",
+      "badge": "turn_limit",
+      "title": "v2-none+VQA (Ep5) · G-3 · FloorPlan21",
+      "desc": "put the bread in the trash can · 达到策略轮数上限，未触发任务成功",
+      "meta": "Goal · FloorPlan21 · seed 30000 · 40 轮 · 物理步 10256/6780 · 语法错误 0/40 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_vqa_G-3_30000.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_vqa_G-3_30000.jpg",
+      "size_kb": 1702.8,
+      "ready": true,
+      "seed": 30000,
+      "floorplan": "FloorPlan21",
+      "end": "turn_limit",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_vqa_failure",
+      "category_label": "v2-none+VQA (Ep5)"
     }
   ],
   "eval48": {
@@ -5256,7 +5278,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T23:00:38+08:00",
+    "updated_at": "2026-12-25T23:05:03+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
