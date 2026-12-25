@@ -4583,6 +4583,28 @@
       "replay_official_success": false,
       "category": "smooth_v2_vqa_failure",
       "category_label": "v2-none+VQA (Ep5)"
+    },
+    {
+      "id": "G-1",
+      "badge": "step_limit",
+      "title": "v2-none+VQA (Ep5) · G-1 · FloorPlan28",
+      "desc": "put the apple in the box · 耗尽回合物理步预算，未触发任务成功",
+      "meta": "Goal · FloorPlan28 · seed 30001 · 36 轮 · 物理步 18000/4210 · 语法错误 0/36 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_vqa_G-1_30001.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_vqa_G-1_30001.jpg",
+      "size_kb": 4036.3,
+      "ready": true,
+      "seed": 30001,
+      "floorplan": "FloorPlan28",
+      "end": "step_limit",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_vqa_failure",
+      "category_label": "v2-none+VQA (Ep5)"
     }
   ],
   "eval48": {
@@ -5212,7 +5234,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T22:52:08+08:00",
+    "updated_at": "2026-12-25T22:57:24+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
