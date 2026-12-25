@@ -4816,7 +4816,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T21:30:04+08:00",
+    "updated_at": "2026-12-25T21:34:10+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -5561,17 +5561,17 @@
       {
         "label": "v2-none+VQA (Ep5)",
         "total": {
-          "n": 7,
-          "official_success": 3,
-          "relaxed_success": 3,
-          "official_rate": 0.42857142857142855,
-          "relaxed_rate": 0.42857142857142855,
-          "mean_turns": 28,
-          "mean_wall_s": 379.37142857142857,
+          "n": 8,
+          "official_success": 4,
+          "relaxed_success": 4,
+          "official_rate": 0.5,
+          "relaxed_rate": 0.5,
+          "mean_turns": 26.375,
+          "mean_wall_s": 357.7125,
           "syntax_errors": 0,
-          "tool_calls": 196,
+          "tool_calls": 211,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 196,
+          "tool_attempts": 211,
           "syntax_error_rate": 0.0,
           "no_call_turns": 0
         },
@@ -5594,17 +5594,17 @@
             "no_call_turns": 0
           },
           "Advanced": {
-            "n": 1,
-            "official_success": 1,
-            "relaxed_success": 1,
+            "n": 2,
+            "official_success": 2,
+            "relaxed_success": 2,
             "official_rate": 1.0,
             "relaxed_rate": 1.0,
-            "mean_turns": 16,
-            "mean_wall_s": 228.8,
+            "mean_turns": 15.5,
+            "mean_wall_s": 217.45,
             "syntax_errors": 0,
-            "tool_calls": 16,
+            "tool_calls": 31,
             "unparsed_tool_turns": 0,
-            "tool_attempts": 16,
+            "tool_attempts": 31,
             "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
