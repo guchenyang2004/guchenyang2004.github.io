@@ -4143,6 +4143,28 @@
       "replay_official_success": false,
       "category": "smooth_v2_vqa_failure",
       "category_label": "v2-none+VQA (Ep5)"
+    },
+    {
+      "id": "B-7",
+      "badge": "turn_limit",
+      "title": "v2-none+VQA (Ep5) · B-7 · FloorPlan18",
+      "desc": "pick up the bottle on the ground · 达到策略轮数上限，未触发任务成功",
+      "meta": "Basic · FloorPlan18 · seed 30000 · 40 轮 · 物理步 11472/4010 · 语法错误 0/40 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_vqa_B-7_30000.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_vqa_B-7_30000.jpg",
+      "size_kb": 1367.8,
+      "ready": true,
+      "seed": 30000,
+      "floorplan": "FloorPlan18",
+      "end": "turn_limit",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_vqa_failure",
+      "category_label": "v2-none+VQA (Ep5)"
     }
   ],
   "eval48": {
@@ -4772,7 +4794,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T21:21:43+08:00",
+    "updated_at": "2026-12-25T21:25:50+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -5517,17 +5539,17 @@
       {
         "label": "v2-none+VQA (Ep5)",
         "total": {
-          "n": 4,
+          "n": 5,
           "official_success": 2,
           "relaxed_success": 2,
-          "official_rate": 0.5,
-          "relaxed_rate": 0.5,
-          "mean_turns": 25,
-          "mean_wall_s": 348.625,
+          "official_rate": 0.4,
+          "relaxed_rate": 0.4,
+          "mean_turns": 28,
+          "mean_wall_s": 376.94,
           "syntax_errors": 0,
-          "tool_calls": 100,
+          "tool_calls": 140,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 100,
+          "tool_attempts": 140,
           "syntax_error_rate": 0.0,
           "no_call_turns": 0
         },
@@ -5535,22 +5557,22 @@
         "suite_macro": null,
         "suites": {
           "Basic": {
-            "n": 4,
+            "n": 5,
             "official_success": 2,
             "relaxed_success": 2,
-            "official_rate": 0.5,
-            "relaxed_rate": 0.5,
-            "mean_turns": 25,
-            "mean_wall_s": 348.625,
+            "official_rate": 0.4,
+            "relaxed_rate": 0.4,
+            "mean_turns": 28,
+            "mean_wall_s": 376.94,
             "syntax_errors": 0,
-            "tool_calls": 100,
+            "tool_calls": 140,
             "unparsed_tool_turns": 0,
-            "tool_attempts": 100,
+            "tool_attempts": 140,
             "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
         },
-        "rooms": 3,
+        "rooms": 4,
         "planned": 48,
         "complete": false,
         "subset": false
