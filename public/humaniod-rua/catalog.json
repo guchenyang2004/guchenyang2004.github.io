@@ -4539,6 +4539,28 @@
       "replay_official_success": false,
       "category": "smooth_v2_vqa_failure",
       "category_label": "v2-none+VQA (Ep5)"
+    },
+    {
+      "id": "L-4",
+      "badge": "wall_collision",
+      "title": "v2-none+VQA (Ep5) · L-4 · FloorPlan27",
+      "desc": "put the bread into the tray, then lift the tray · 回放与原始评测的官方和宽松判定一致",
+      "meta": "Long · FloorPlan27 · seed 30002 · 8 轮 · 物理步 1848/7040 · 语法错误 0/8 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_vqa_L-4_30002.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_vqa_L-4_30002.jpg",
+      "size_kb": 458.8,
+      "ready": true,
+      "seed": 30002,
+      "floorplan": "FloorPlan27",
+      "end": "wall_collision",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_vqa_failure",
+      "category_label": "v2-none+VQA (Ep5)"
     }
   ],
   "eval48": {
@@ -5168,7 +5190,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T22:44:28+08:00",
+    "updated_at": "2026-12-25T22:46:59+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -5913,18 +5935,18 @@
       {
         "label": "v2-none+VQA (Ep5)",
         "total": {
-          "n": 25,
+          "n": 27,
           "official_success": 5,
           "relaxed_success": 5,
-          "official_rate": 0.2,
-          "relaxed_rate": 0.2,
-          "mean_turns": 31.32,
-          "mean_wall_s": 447.588,
+          "official_rate": 0.18518518518518517,
+          "relaxed_rate": 0.18518518518518517,
+          "mean_turns": 31.333333333333332,
+          "mean_wall_s": 443.74074074074076,
           "syntax_errors": 40,
-          "tool_calls": 783,
+          "tool_calls": 846,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 783,
-          "syntax_error_rate": 0.05108556832694764,
+          "tool_attempts": 846,
+          "syntax_error_rate": 0.04728132387706856,
           "no_call_turns": 0
         },
         "infra_errors": 0,
@@ -5991,17 +6013,17 @@
             "no_call_turns": 0
           },
           "Goal": {
-            "n": 1,
+            "n": 3,
             "official_success": 0,
             "relaxed_success": 0,
             "official_rate": 0.0,
             "relaxed_rate": 0.0,
-            "mean_turns": 36,
-            "mean_wall_s": 467.9,
+            "mean_turns": 33,
+            "mean_wall_s": 419.73333333333335,
             "syntax_errors": 0,
-            "tool_calls": 36,
+            "tool_calls": 99,
             "unparsed_tool_turns": 0,
-            "tool_attempts": 36,
+            "tool_attempts": 99,
             "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
