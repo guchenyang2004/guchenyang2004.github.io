@@ -24,7 +24,7 @@
     v.playsInline = true;
     v.loop = true;
     v.autoplay = true;
-    v.preload = 'auto';
+    v.preload = 'none';
     v.src = mp4Url;
     v.addEventListener('play', () => {
       if (activeVideo && activeVideo !== v) activeVideo.pause();
@@ -92,6 +92,44 @@
     if (sEl) sEl.textContent = `${cat.student.filter((x) => x.ready).length}`;
     const dEl = document.getElementById('nav-diag-cnt');
     if (dEl) dEl.textContent = `${cat.diagnosis.filter((x) => x.ready).length}`;
+  }
+
+  function renderEvalProgress(cat) {
+    const section = document.getElementById('eval48-progress');
+    const progress = cat.eval48;
+    if (!section || !progress) return;
+    const pct = (rate) => rate == null ? '—' : (100 * rate).toFixed(2) + '%';
+    const score = (success, total, rate) => `${success}/${total} (${pct(rate)})`;
+    const rows = [...progress.models, ...progress.baselines].map((row) => {
+      const t = row.total;
+      const macro = row.suite_macro;
+      return `<tr><th scope="row">${esc(row.label)}</th>
+        <td>${t.n}/${row.planned}${row.subset ? '（定向重测）' : ''}</td><td>${row.rooms}</td>
+        <td>${score(t.official_success, t.n, t.official_rate)}</td>
+        <td>${score(t.relaxed_success, t.n, t.relaxed_rate)}</td>
+        <td>${macro ? pct(macro.official_rate) + ' / ' + pct(macro.relaxed_rate) : '—'}</td>
+        <td>${score(t.syntax_errors, t.tool_attempts, t.syntax_error_rate)}</td>
+        <td>${t.mean_turns.toFixed(2)}</td><td>${row.infra_errors}</td></tr>`;
+    }).join('');
+    const suites = progress.models.flatMap((model) =>
+      Object.entries(model.suites).map(([suite, t]) => `<tr><th scope="row">${esc(model.label)}</th>
+        <td>${esc(suite)}</td><td>${t.n}/6</td><td>${score(t.official_success, t.n, t.official_rate)}</td>
+        <td>${score(t.relaxed_success, t.n, t.relaxed_rate)}</td><td>${score(t.syntax_errors, t.tool_attempts, t.syntax_error_rate)}</td></tr>`)
+    ).join('');
+    const updated = new Date(progress.updated_at).toLocaleString('zh-CN', {
+      timeZone: 'Asia/Shanghai', hour12: false
+    });
+    section.className = 'results';
+    section.innerHTML = `<h2 class="sec-title">原生 v2 eval48 · ${progress.complete ? '完整成绩' : '滚动进度'}</h2>
+      <p>北京时间 ${esc(updated)} 更新。每组 16 任务 × 3 seeds，计划覆盖 8 个 Suite、${progress.planned_rooms} 个未见房间。房间列为已完成回合实际覆盖数。</p>
+      <div class="table-wrap"><table><thead><tr><th>权重 / 评测</th><th>完成 / 计划</th><th>房间</th>
+        <th>Official</th><th>Relaxed</th><th>8 Suite 等权均值<br>Official / Relaxed</th>
+        <th>工具语法错误</th><th>平均轮数</th><th>基础设施错误</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p>Official 按官方物理步预算判定。Relaxed 包含官方通过及仅在放宽时限后通过的回合。成功率以有效完成回合为分母。v1 历史结果来自单种子 eval16，含未完成运行和定向重测子集。</p>
+      <details><summary>按 Suite 查看原生 v2 成绩</summary>
+        <div class="table-wrap"><table><thead><tr><th>权重</th><th>Suite</th><th>完成</th><th>Official</th><th>Relaxed</th><th>工具语法错误</th>
+        </tr></thead><tbody>${suites}</tbody></table></div>
+      </details>`;
   }
 
   function initOverview(cat) {
@@ -218,6 +256,8 @@
 
     const groups = [
       { key: 'all', label: '全部过关案例' },
+      { key: 'native_v2_concise', label: 'Native v2-concise' },
+      { key: 'native_v2_none', label: 'Native v2-none' },
       { key: 'repaired_v1_lento', label: 'Repaired v1-lento (CoT-Free)' },
       { key: 'repaired_v1_concise', label: 'Repaired v1-concise' },
       { key: 'raw_v1_concise', label: 'Raw v1-concise' },
@@ -258,6 +298,7 @@
 
     const cats = [
       { key: 'all', label: '全部诊断案例' },
+      { key: 'native_v2_failure', label: 'Native v2 物理/策略失败' },
       { key: 'format_bug', label: '① 工具调用中断' },
       { key: 'repaired_phys', label: '② 修后真实物理瓶颈' },
       { key: 'raw_phys', label: '③ 原始滑脱与桌沿卡死' },
@@ -296,6 +337,7 @@
     })
     .then((cat) => {
       updateNavCounts(cat);
+      renderEvalProgress(cat);
       const page = document.body.dataset.page;
       if (page === 'overview') initOverview(cat);
       else if (page === 'teacher') initTeacher(cat);

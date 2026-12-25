@@ -23,8 +23,10 @@
   <main class="wrap">
     <section class="hero">
       <h1>学生模型在未见房间的表现</h1>
-      <p>HUMANO-Plus <code>ood/background</code> · 每个任务取一个冻结初态。eval16 覆盖 8 个任务组、6 个保留房间。绿色表示在官方时限内通过，黄色表示只在放宽时限后触发成功判定。</p>
+      <p>HUMANO-Plus <code>ood/background</code> · eval48 每个任务有三个冻结初态，eval16 每个任务有一个。绿色表示在官方时限内通过，黄色表示只在放宽时限后触发成功判定。</p>
     </section>
+
+    <section id="eval48-progress" aria-live="polite"></section>
 
     <details class="results">
       <summary>修复版 v1-lento · 16 项成绩单 <span>官方 2/16　宽松 3/16　工具语法错误 6/303</span></summary>
@@ -66,6 +68,6 @@
       <span><a href="/humaniod-rua/diagnosis.html" style="color:var(--accent);">前往失败与修复诊断页 →</a></span>
     </footer>
   </main>
-  <script src="/humaniod-rua/gallery.js?v=1225"></script>
+  <script src="/humaniod-rua/gallery.js?v=eval48"></script>
 </body>
 </html>
