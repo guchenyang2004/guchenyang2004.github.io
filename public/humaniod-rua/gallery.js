@@ -300,6 +300,7 @@
       { key: 'all', label: '全部过关案例' },
       { key: 'smooth_v2_concise', label: 'Smooth v2-concise' },
       { key: 'smooth_v2_none', label: 'Smooth v2-none' },
+      { key: 'smooth_v2_vqa', label: 'v2-none+VQA (Ep5)' },
       { key: 'native_v2_concise', label: 'Legacy v2-concise' },
       { key: 'native_v2_none', label: 'Legacy v2-none' },
       { key: 'repaired_v1_lento', label: 'Repaired v1-lento (CoT-Free)' },
@@ -347,6 +348,7 @@
     const cats = [
       { key: 'all', label: '全部诊断案例' },
       { key: 'smooth_v2_failure', label: 'Smooth 物理/策略失败' },
+      { key: 'smooth_v2_vqa_failure', label: 'v2-none+VQA (Ep5) 失败' },
       { key: 'native_v2_failure', label: 'Legacy v2 物理/策略失败' },
       { key: 'format_bug', label: '① 工具调用中断' },
       { key: 'repaired_phys', label: '② 修后真实物理瓶颈' },

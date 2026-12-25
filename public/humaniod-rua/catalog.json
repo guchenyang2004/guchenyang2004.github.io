@@ -4706,7 +4706,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T20:55:50+08:00",
+    "updated_at": "2026-12-25T21:09:22+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -5148,7 +5148,7 @@
       }
     ],
     "planned_rooms": 14,
-    "complete": true,
+    "complete": false,
     "models": [
       {
         "label": "Smooth v2-concise",
@@ -5446,6 +5446,47 @@
         "rooms": 14,
         "planned": 48,
         "complete": true,
+        "subset": false
+      },
+      {
+        "label": "v2-none+VQA (Ep5)",
+        "total": {
+          "n": 1,
+          "official_success": 1,
+          "relaxed_success": 1,
+          "official_rate": 1.0,
+          "relaxed_rate": 1.0,
+          "mean_turns": 6,
+          "mean_wall_s": 220.3,
+          "syntax_errors": 0,
+          "tool_calls": 6,
+          "unparsed_tool_turns": 0,
+          "tool_attempts": 6,
+          "syntax_error_rate": 0.0,
+          "no_call_turns": 0
+        },
+        "infra_errors": 0,
+        "suite_macro": null,
+        "suites": {
+          "Basic": {
+            "n": 1,
+            "official_success": 1,
+            "relaxed_success": 1,
+            "official_rate": 1.0,
+            "relaxed_rate": 1.0,
+            "mean_turns": 6,
+            "mean_wall_s": 220.3,
+            "syntax_errors": 0,
+            "tool_calls": 6,
+            "unparsed_tool_turns": 0,
+            "tool_attempts": 6,
+            "syntax_error_rate": 0.0,
+            "no_call_turns": 0
+          }
+        },
+        "rooms": 1,
+        "planned": 48,
+        "complete": false,
         "subset": false
       }
     ],
