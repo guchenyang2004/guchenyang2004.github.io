@@ -1,5 +1,5 @@
 (function () {
-  const CATALOG_URL = '/humaniod-rua/catalog.json?v=' + Math.floor(Date.now() / 60000);
+  const catalogUrl = () => '/humaniod-rua/catalog.json?v=' + Math.floor(Date.now() / 60000);
   let activeVideo = null;
 
   function esc(s) {
@@ -97,7 +97,8 @@
   function renderEvalProgress(cat) {
     const section = document.getElementById('eval48-progress');
     const progress = cat.eval48;
-    if (!section || !progress) return;
+    if (!section || !progress || section.dataset.updatedAt === progress.updated_at) return;
+    section.dataset.updatedAt = progress.updated_at;
     const pct = (rate) => rate == null ? '—' : (100 * rate).toFixed(2) + '%';
     const score = (success, total, rate) => `${success}/${total} (${pct(rate)})`;
     const rows = [...progress.models, ...progress.baselines].map((row) => {
@@ -278,6 +279,10 @@
       });
       const list = cur === 'all' ? cat.student : cat.student.filter((x) => x.group === cur);
       gridEl.innerHTML = '';
+      if (!list.length) {
+        gridEl.innerHTML = '<p class="empty">这组暂时没有已上线的过关回放。</p>';
+        return;
+      }
       list.forEach((s) => {
         gridEl.appendChild(makeCard({
           badge: s.ready ? s.badge : '渲染中',
@@ -330,11 +335,14 @@
     render();
   }
 
-  fetch(CATALOG_URL)
-    .then((r) => {
+  function loadCatalog() {
+    return fetch(catalogUrl()).then((r) => {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
-    })
+    });
+  }
+
+  loadCatalog()
     .then((cat) => {
       updateNavCounts(cat);
       renderEvalProgress(cat);
@@ -343,6 +351,11 @@
       else if (page === 'teacher') initTeacher(cat);
       else if (page === 'student') initStudent(cat);
       else if (page === 'diagnosis') initDiagnosis(cat);
+      if (document.getElementById('eval48-progress')) {
+        setInterval(() => {
+          if (!document.hidden) loadCatalog().then(renderEvalProgress).catch(console.error);
+        }, 60000);
+      }
     })
     .catch((err) => {
       console.error('Failed to load catalog.json:', err);
