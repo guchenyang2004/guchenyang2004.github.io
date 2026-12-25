@@ -2229,6 +2229,28 @@
       "replay_official_success": false,
       "category": "native_v2_failure",
       "category_label": "Native v2-none"
+    },
+    {
+      "id": "B-7",
+      "badge": "turn_limit",
+      "title": "Smooth v2-none · B-7 · FloorPlan18",
+      "desc": "pick up the bottle on the ground · 达到策略轮数上限，未触发任务成功",
+      "meta": "Basic · FloorPlan18 · seed 30000 · 40 轮 · 物理步 17096/4010 · 语法错误 0/40 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_none_B-7_30000.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_none_B-7_30000.jpg",
+      "size_kb": 2242.6,
+      "ready": true,
+      "seed": 30000,
+      "floorplan": "FloorPlan18",
+      "end": "turn_limit",
+      "protocol": "eval48_smooth",
+      "variant": "none",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_failure",
+      "category_label": "Smooth v2-none"
     }
   ],
   "eval48": {
@@ -2858,7 +2880,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T12:08:28+08:00",
+    "updated_at": "2026-12-25T12:15:00+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -3121,7 +3143,30 @@
           "end": "step_limit",
           "record": "b7_ground_bottle_pick_s30000-20261225T111839"
         },
-        "smooth": null
+        "smooth": {
+          "task": "b7_ground_bottle_pick",
+          "catalog_id": "B-7",
+          "suite": "Basic",
+          "env_id": "G1WholebodyGroundBottlePickTeleop-v0",
+          "seed": 30000,
+          "scene_uid": "molmo_ithor:FloorPlan18_physics/baseboard_829f5a78f12d7d84d3439b7908c7455a_1_1_0",
+          "floorplan": "FloorPlan18",
+          "instruction": "pick up the bottle on the ground",
+          "max_steps_200hz": 4010,
+          "config_sha256": "60146f042eb7099a851cac5c924c801b44a8b9b76f70dfb8f908db4bb1e3ca4a",
+          "official_success": false,
+          "relaxed_success": false,
+          "turns": 40,
+          "wall_s": 541.4,
+          "step": 4274,
+          "ticks": 17096,
+          "tool_calls": 40,
+          "unparsed_tool_turns": 0,
+          "no_call_turns": 0,
+          "syntax_errors": 0,
+          "end": "turn_limit",
+          "record": "b7_ground_bottle_pick_s30000-20261225T120247"
+        }
       },
       {
         "variant": "none",
@@ -3231,17 +3276,17 @@
       {
         "label": "Smooth v2-none",
         "total": {
-          "n": 3,
+          "n": 4,
           "official_success": 3,
           "relaxed_success": 3,
-          "official_rate": 1.0,
-          "relaxed_rate": 1.0,
-          "mean_turns": 7.333333333333333,
-          "mean_wall_s": 133.0,
+          "official_rate": 0.75,
+          "relaxed_rate": 0.75,
+          "mean_turns": 15.5,
+          "mean_wall_s": 235.1,
           "syntax_errors": 0,
-          "tool_calls": 22,
+          "tool_calls": 62,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 22,
+          "tool_attempts": 62,
           "syntax_error_rate": 0.0,
           "no_call_turns": 0
         },
@@ -3249,17 +3294,17 @@
         "suite_macro": null,
         "suites": {
           "Basic": {
-            "n": 3,
+            "n": 4,
             "official_success": 3,
             "relaxed_success": 3,
-            "official_rate": 1.0,
-            "relaxed_rate": 1.0,
-            "mean_turns": 7.333333333333333,
-            "mean_wall_s": 133.0,
+            "official_rate": 0.75,
+            "relaxed_rate": 0.75,
+            "mean_turns": 15.5,
+            "mean_wall_s": 235.1,
             "syntax_errors": 0,
-            "tool_calls": 22,
+            "tool_calls": 62,
             "unparsed_tool_turns": 0,
-            "tool_attempts": 22,
+            "tool_attempts": 62,
             "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
