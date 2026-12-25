@@ -148,9 +148,12 @@
       if (episode.relaxed_success) return '仅宽松通过';
       return episode.end;
     };
+    const outcomeDetail = (episode) => episode
+      ? `${outcome(episode)} · ${episode.ticks}/${episode.max_steps_200hz} 物理步 · ${episode.turns} 轮`
+      : outcome(episode);
     const rows = pairs.map((pair) => `<tr><th scope="row">v2-${esc(pair.variant)}</th>
       <td>${esc(pair.floorplan)} · ${esc(pair.seed)}</td>
-      <td>${esc(outcome(pair.legacy))}</td><td>${esc(outcome(pair.smooth))}</td></tr>`).join('');
+      <td>${esc(outcomeDetail(pair.legacy))}</td><td>${esc(outcomeDetail(pair.smooth))}</td></tr>`).join('');
     section.innerHTML = `<h2 class="sec-title">B-7 地面抓瓶 · Legacy 与 Smooth</h2>
       <p>按权重、seed 和冻结初态配对。官方物理步上限相同，宽松时限与轮数上限随协议更新。</p>
       <div class="table-wrap"><table><thead><tr><th>权重</th><th>房间与 seed</th>

@@ -1965,6 +1965,50 @@
       "replay_official_success": true,
       "group": "smooth_v2_none",
       "group_label": "Smooth v2-none"
+    },
+    {
+      "id": "B-1",
+      "badge": "OFFICIAL PASS",
+      "title": "Smooth v2-concise · B-1 · FloorPlan21",
+      "desc": "move forward to the table and pick up the apple · 回放与原始评测的官方和宽松判定一致",
+      "meta": "Basic · FloorPlan21 · seed 30002 · 6 轮 · 物理步 1645/5640 · 语法错误 0/6 · 1×",
+      "mp4": "/humaniod-rua/student/smooth_v2_concise_B-1_30002.mp4",
+      "poster": "/humaniod-rua/student/smooth_v2_concise_B-1_30002.jpg",
+      "size_kb": 336.3,
+      "ready": true,
+      "seed": 30002,
+      "floorplan": "FloorPlan21",
+      "end": "success",
+      "protocol": "eval48_smooth",
+      "variant": "concise",
+      "orig_success": true,
+      "replay_success": true,
+      "orig_official_success": true,
+      "replay_official_success": true,
+      "group": "smooth_v2_concise",
+      "group_label": "Smooth v2-concise"
+    },
+    {
+      "id": "B-7",
+      "badge": "OFFICIAL PASS",
+      "title": "Smooth v2-concise · B-7 · FloorPlan18",
+      "desc": "pick up the bottle on the ground · 回放与原始评测的官方和宽松判定一致",
+      "meta": "Basic · FloorPlan18 · seed 30000 · 12 轮 · 物理步 3918/4010 · 语法错误 0/12 · 1×",
+      "mp4": "/humaniod-rua/student/smooth_v2_concise_B-7_30000.mp4",
+      "poster": "/humaniod-rua/student/smooth_v2_concise_B-7_30000.jpg",
+      "size_kb": 518.1,
+      "ready": true,
+      "seed": 30000,
+      "floorplan": "FloorPlan18",
+      "end": "success",
+      "protocol": "eval48_smooth",
+      "variant": "concise",
+      "orig_success": true,
+      "replay_success": true,
+      "orig_official_success": true,
+      "replay_official_success": true,
+      "group": "smooth_v2_concise",
+      "group_label": "Smooth v2-concise"
     }
   ],
   "diagnosis": [
@@ -2814,7 +2858,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T12:05:12+08:00",
+    "updated_at": "2026-12-25T12:08:28+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -2964,7 +3008,30 @@
           "end": "turn_limit",
           "record": "b7_ground_bottle_pick_s30000-20261225T111004"
         },
-        "smooth": null
+        "smooth": {
+          "task": "b7_ground_bottle_pick",
+          "catalog_id": "B-7",
+          "suite": "Basic",
+          "env_id": "G1WholebodyGroundBottlePickTeleop-v0",
+          "seed": 30000,
+          "scene_uid": "molmo_ithor:FloorPlan18_physics/baseboard_829f5a78f12d7d84d3439b7908c7455a_1_1_0",
+          "floorplan": "FloorPlan18",
+          "instruction": "pick up the bottle on the ground",
+          "max_steps_200hz": 4010,
+          "config_sha256": "60146f042eb7099a851cac5c924c801b44a8b9b76f70dfb8f908db4bb1e3ca4a",
+          "official_success": true,
+          "relaxed_success": true,
+          "turns": 12,
+          "wall_s": 177.6,
+          "step": 980,
+          "ticks": 3918,
+          "tool_calls": 12,
+          "unparsed_tool_turns": 0,
+          "no_call_turns": 0,
+          "syntax_errors": 0,
+          "end": "success",
+          "record": "b7_ground_bottle_pick_s30000-20261225T120321"
+        }
       },
       {
         "variant": "concise",
@@ -3123,17 +3190,17 @@
       {
         "label": "Smooth v2-concise",
         "total": {
-          "n": 3,
-          "official_success": 3,
-          "relaxed_success": 3,
+          "n": 4,
+          "official_success": 4,
+          "relaxed_success": 4,
           "official_rate": 1.0,
           "relaxed_rate": 1.0,
-          "mean_turns": 7,
-          "mean_wall_s": 142.76666666666665,
+          "mean_turns": 8.25,
+          "mean_wall_s": 151.475,
           "syntax_errors": 0,
-          "tool_calls": 21,
+          "tool_calls": 33,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 21,
+          "tool_attempts": 33,
           "syntax_error_rate": 0.0,
           "no_call_turns": 0
         },
@@ -3141,17 +3208,17 @@
         "suite_macro": null,
         "suites": {
           "Basic": {
-            "n": 3,
-            "official_success": 3,
-            "relaxed_success": 3,
+            "n": 4,
+            "official_success": 4,
+            "relaxed_success": 4,
             "official_rate": 1.0,
             "relaxed_rate": 1.0,
-            "mean_turns": 7,
-            "mean_wall_s": 142.76666666666665,
+            "mean_turns": 8.25,
+            "mean_wall_s": 151.475,
             "syntax_errors": 0,
-            "tool_calls": 21,
+            "tool_calls": 33,
             "unparsed_tool_turns": 0,
-            "tool_attempts": 21,
+            "tool_attempts": 33,
             "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
