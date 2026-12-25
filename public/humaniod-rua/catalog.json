@@ -2515,6 +2515,28 @@
       "replay_official_success": true,
       "group": "smooth_v2_vqa",
       "group_label": "v2-none+VQA (Ep5)"
+    },
+    {
+      "id": "C-4",
+      "badge": "RELAXED PASS",
+      "title": "v2-none+VQA (Ep5) · C-4 · FloorPlan18",
+      "desc": "put the apple into the basket that has no other fruit · 回放与原始评测的官方和宽松判定一致",
+      "meta": "Condition · FloorPlan18 · seed 30000 · 27 轮 · 物理步 11896/4830 · 语法错误 0/27 · 1×",
+      "mp4": "/humaniod-rua/student/smooth_v2_vqa_C-4_30000.mp4",
+      "poster": "/humaniod-rua/student/smooth_v2_vqa_C-4_30000.jpg",
+      "size_kb": 2407.7,
+      "ready": true,
+      "seed": 30000,
+      "floorplan": "FloorPlan18",
+      "end": "success",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": true,
+      "replay_success": true,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "group": "smooth_v2_vqa",
+      "group_label": "v2-none+VQA (Ep5)"
     }
   ],
   "diagnosis": [
@@ -5388,7 +5410,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T23:26:19+08:00",
+    "updated_at": "2026-12-25T23:30:44+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -6133,18 +6155,18 @@
       {
         "label": "v2-none+VQA (Ep5)",
         "total": {
-          "n": 36,
+          "n": 37,
           "official_success": 7,
           "relaxed_success": 9,
-          "official_rate": 0.19444444444444445,
-          "relaxed_rate": 0.25,
-          "mean_turns": 30.86111111111111,
-          "mean_wall_s": 456.98611111111114,
+          "official_rate": 0.1891891891891892,
+          "relaxed_rate": 0.24324324324324326,
+          "mean_turns": 31.08108108108108,
+          "mean_wall_s": 459.61621621621623,
           "syntax_errors": 83,
-          "tool_calls": 1111,
+          "tool_calls": 1150,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 1111,
-          "syntax_error_rate": 0.0747074707470747,
+          "tool_attempts": 1150,
+          "syntax_error_rate": 0.07217391304347825,
           "no_call_turns": 0
         },
         "infra_errors": 0,
@@ -6238,6 +6260,21 @@
             "unparsed_tool_turns": 0,
             "tool_attempts": 169,
             "syntax_error_rate": 0.023668639053254437,
+            "no_call_turns": 0
+          },
+          "Object": {
+            "n": 1,
+            "official_success": 0,
+            "relaxed_success": 0,
+            "official_rate": 0.0,
+            "relaxed_rate": 0.0,
+            "mean_turns": 39,
+            "mean_wall_s": 554.3,
+            "syntax_errors": 0,
+            "tool_calls": 39,
+            "unparsed_tool_turns": 0,
+            "tool_attempts": 39,
+            "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
         },
