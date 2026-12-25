@@ -4671,6 +4671,28 @@
       "replay_official_success": false,
       "category": "smooth_v2_vqa_failure",
       "category_label": "v2-none+VQA (Ep5)"
+    },
+    {
+      "id": "G-3",
+      "badge": "turn_limit",
+      "title": "v2-none+VQA (Ep5) · G-3 · FloorPlan15",
+      "desc": "put the bread in the basket · 达到策略轮数上限，未触发任务成功",
+      "meta": "Goal · FloorPlan15 · seed 30002 · 40 轮 · 物理步 488/6780 · 语法错误 38/40 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_vqa_G-3_30002.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_vqa_G-3_30002.jpg",
+      "size_kb": 183.0,
+      "ready": true,
+      "seed": 30002,
+      "floorplan": "FloorPlan15",
+      "end": "turn_limit",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_vqa_failure",
+      "category_label": "v2-none+VQA (Ep5)"
     }
   ],
   "eval48": {
@@ -5300,7 +5322,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T23:10:23+08:00",
+    "updated_at": "2026-12-25T23:13:09+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
