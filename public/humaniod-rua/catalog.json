@@ -4121,6 +4121,28 @@
       "replay_official_success": false,
       "category": "smooth_v2_failure",
       "category_label": "Smooth v2-concise"
+    },
+    {
+      "id": "B-1",
+      "badge": "finish",
+      "title": "v2-none+VQA (Ep5) · B-1 · FloorPlan21",
+      "desc": "move forward to the table and pick up the apple · 策略主动结束，未触发任务成功",
+      "meta": "Basic · FloorPlan21 · seed 30002 · 36 轮 · 物理步 17976/5640 · 语法错误 0/36 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_vqa_B-1_30002.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_vqa_B-1_30002.jpg",
+      "size_kb": 2934.5,
+      "ready": true,
+      "seed": 30002,
+      "floorplan": "FloorPlan21",
+      "end": "finish",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_vqa_failure",
+      "category_label": "v2-none+VQA (Ep5)"
     }
   ],
   "eval48": {
@@ -4750,7 +4772,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T21:17:21+08:00",
+    "updated_at": "2026-12-25T21:21:43+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -5495,17 +5517,17 @@
       {
         "label": "v2-none+VQA (Ep5)",
         "total": {
-          "n": 3,
+          "n": 4,
           "official_success": 2,
           "relaxed_success": 2,
-          "official_rate": 0.6666666666666666,
-          "relaxed_rate": 0.6666666666666666,
-          "mean_turns": 21.333333333333332,
-          "mean_wall_s": 311.46666666666664,
+          "official_rate": 0.5,
+          "relaxed_rate": 0.5,
+          "mean_turns": 25,
+          "mean_wall_s": 348.625,
           "syntax_errors": 0,
-          "tool_calls": 64,
+          "tool_calls": 100,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 64,
+          "tool_attempts": 100,
           "syntax_error_rate": 0.0,
           "no_call_turns": 0
         },
@@ -5513,22 +5535,22 @@
         "suite_macro": null,
         "suites": {
           "Basic": {
-            "n": 3,
+            "n": 4,
             "official_success": 2,
             "relaxed_success": 2,
-            "official_rate": 0.6666666666666666,
-            "relaxed_rate": 0.6666666666666666,
-            "mean_turns": 21.333333333333332,
-            "mean_wall_s": 311.46666666666664,
+            "official_rate": 0.5,
+            "relaxed_rate": 0.5,
+            "mean_turns": 25,
+            "mean_wall_s": 348.625,
             "syntax_errors": 0,
-            "tool_calls": 64,
+            "tool_calls": 100,
             "unparsed_tool_turns": 0,
-            "tool_attempts": 64,
+            "tool_attempts": 100,
             "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
         },
-        "rooms": 2,
+        "rooms": 3,
         "planned": 48,
         "complete": false,
         "subset": false
