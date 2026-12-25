@@ -2,9 +2,10 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
+  <link rel="icon" href="/icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>学生过关展示 · Humaniod-RUA</title>
-  <link rel="stylesheet" href="/humaniod-rua/app.css" />
+  <link rel="stylesheet" href="/humaniod-rua/app.css?v=1225" />
 </head>
 <body data-page="student">
   <header class="topbar">
@@ -21,11 +22,38 @@
 
   <main class="wrap">
     <section class="hero">
-      <h1>🤖 学生 SFT 未见房间过关展示（HUMANO-Plus `ood/background`）</h1>
-      <p>
-        全部运行在训练从未见过的 30 个保留 FloorPlan 上（官方冻结初态 + 官方 `max_steps_200hz` 硬预算）。支持按模型版本切换查看；明天三路原生 Lento XML v2 训完评测后也将并入此页。
-      </p>
+      <h1>学生模型在未见房间的表现</h1>
+      <p>HUMANO-Plus <code>ood/background</code> · 每个任务取一个冻结初态。eval16 覆盖 8 个任务组、6 个保留房间。绿色表示在官方时限内通过，黄色表示只在放宽时限后触发成功判定。</p>
     </section>
+
+    <details class="results">
+      <summary>修复版 v1-lento · 16 项成绩单 <span>官方 2/16　宽松 3/16　工具语法错误 6/303</span></summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>任务</th><th>房间编号</th><th>轮数</th><th>物理步 / 官方上限</th><th>语法错误</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">B-1</th><td>18</td><td>24</td><td>11848 / 5640</td><td>0</td><td>主动结束</td></tr>
+            <tr><th scope="row">B-7</th><td>18</td><td>7</td><td>2515 / 4010</td><td>0</td><td class="official">官方时限内通过</td></tr>
+            <tr><th scope="row">A-1</th><td>18</td><td>17</td><td>9090 / 10550</td><td>0</td><td class="official">官方时限内通过</td></tr>
+            <tr><th scope="row">A-6</th><td>225</td><td>32</td><td>9264 / 6980</td><td>0</td><td>达到轮数上限</td></tr>
+            <tr><th scope="row">S-4</th><td>211</td><td>31</td><td>11340 / 2760</td><td>0</td><td>主动结束</td></tr>
+            <tr><th scope="row">S-11</th><td>18</td><td>15</td><td>8408 / 6510</td><td>0</td><td>主动结束</td></tr>
+            <tr><th scope="row">L-1</th><td>18</td><td>12</td><td>12000 / 5340</td><td>0</td><td>达到步数上限</td></tr>
+            <tr><th scope="row">L-4</th><td>18</td><td>25</td><td>8302 / 7040</td><td>1</td><td class="relaxed">仅宽松通过</td></tr>
+            <tr><th scope="row">G-1</th><td>21</td><td>32</td><td>8876 / 4210</td><td>1</td><td>达到轮数上限</td></tr>
+            <tr><th scope="row">G-3</th><td>21</td><td>29</td><td>7724 / 6780</td><td>0</td><td>主动结束</td></tr>
+            <tr><th scope="row">C-2</th><td>18</td><td>8</td><td>12000 / 9210</td><td>0</td><td>达到步数上限</td></tr>
+            <tr><th scope="row">C-4</th><td>18</td><td>11</td><td>2332 / 4830</td><td>4</td><td>工具调用中断</td></tr>
+            <tr><th scope="row">O-5</th><td>219</td><td>8</td><td>12000 / 2450</td><td>0</td><td>达到步数上限</td></tr>
+            <tr><th scope="row">O-7</th><td>18</td><td>22</td><td>12000 / 2770</td><td>0</td><td>达到步数上限</td></tr>
+            <tr><th scope="row">M-1</th><td>21</td><td>8</td><td>12000 / 3710</td><td>0</td><td>达到步数上限</td></tr>
+            <tr><th scope="row">M-7</th><td>13</td><td>23</td><td>12000 / 3910</td><td>0</td><td>达到步数上限</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>宽松结果包含官方时限内通过的两项。L-4 在托盘翘起后达到了环境的高度阈值。物理步按 200 Hz 计，视频中的控制步按 50 Hz 计。</p>
+      <p>每项使用种子 30000。此次仅重测了 v1-concise 中曾因工具调用中断的 9 项，其中 A-1 通过。下方回放按案例展示，数量不代表成功率。</p>
+    </details>
 
     <div class="controls">
       <div class="tabs" id="student-tabs"></div>
@@ -38,6 +66,6 @@
       <span><a href="/humaniod-rua/diagnosis.html" style="color:var(--accent);">前往失败与修复诊断页 →</a></span>
     </footer>
   </main>
-  <script src="/humaniod-rua/gallery.js"></script>
+  <script src="/humaniod-rua/gallery.js?v=1225"></script>
 </body>
 </html>

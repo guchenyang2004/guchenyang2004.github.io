@@ -2,9 +2,10 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
+  <link rel="icon" href="/icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>教师全任务示范库 · Humaniod-RUA</title>
-  <link rel="stylesheet" href="/humaniod-rua/app.css" />
+  <link rel="stylesheet" href="/humaniod-rua/app.css?v=1225" />
 </head>
 <body data-page="teacher">
   <header class="topbar">
@@ -21,10 +22,8 @@
 
   <main class="wrap">
     <section class="hero">
-      <h1>🎓 教师全任务示范库（GPT-6.3 Astra · 84 个 Loco-Manipulation 任务）</h1>
-      <p>
-        每个采集成功的任务精选 1 条最短、最干净的官方过关轨迹（训练 60 房间，不碰 30 保留评测房间）。按下方 8 个 HUMANO Suite 切换，每页仅展示 7–18 项，点击封面才拉取 ~300–550 KB 压缩视频。
-      </p>
+      <h1>教师示范库 · 84 个任务</h1>
+      <p>每个采集成功的任务选取一条示例。<span id="teacher-breakdown"></span>卡片展示原始采集记录，视频由动作代码重新执行生成，完成步数可能略有差异。可按任务组切换，也可以跨组搜索。</p>
     </section>
 
     <div class="controls">
@@ -41,10 +40,10 @@
     <section class="grid" id="teacher-grid"></section>
 
     <footer>
-      <span>数据来源：results/_v2_full（660 条成功轨迹，覆盖 84 / 91 个 Loco-Manipulation 任务）</span>
+      <span>660 条教师成功轨迹，覆盖 84 / 91 个 Loco-Manipulation 任务</span>
       <span><a href="/humaniod-rua/student.html" style="color:var(--accent);">前往学生过关页 →</a></span>
     </footer>
   </main>
-  <script src="/humaniod-rua/gallery.js"></script>
+  <script src="/humaniod-rua/gallery.js?v=1225"></script>
 </body>
 </html>

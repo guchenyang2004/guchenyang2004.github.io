@@ -2,9 +2,10 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
+  <link rel="icon" href="/icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>失败诊断与格式修复对比 · Humaniod-RUA</title>
-  <link rel="stylesheet" href="/humaniod-rua/app.css" />
+  <link rel="stylesheet" href="/humaniod-rua/app.css?v=1225" />
 </head>
 <body data-page="diagnosis">
   <header class="topbar">
@@ -21,10 +22,8 @@
 
   <main class="wrap">
     <section class="hero">
-      <h1>🔍 失败案例剖析与格式修复前后对照</h1>
-      <p>
-        将失败原因拆成三类：<strong>① 旧 ms_swift/hermes JSON 语法中断</strong>（已通过原生 Lento Qwen3.8 XML 根治）、<strong>② 格式修复后暴露的真实物理策略瓶颈</strong>、以及 <strong>③ 原始抓持滑脱与桌沿受阻</strong>，用于指导下一轮数据与原语优化。
-      </p>
+      <h1>失败案例与格式修复对照</h1>
+      <p>对照 G-1 的两次回放，可以看到修复工具调用后，机器人继续执行了哪些动作。C-4 展示了修复后仍会出现的调用中断。其余案例可用于检查抓持、站位和桌沿遮挡。</p>
     </section>
 
     <div class="controls">
@@ -34,10 +33,10 @@
     <section class="grid" id="diag-grid"></section>
 
     <footer>
-      <span>诊断口径：Raw v1 vs Repaired v1 (18501→18500 proxy, repetition_penalty=1.05)</span>
+      <span>Raw v1 为原始输出，Repaired v1 使用格式修复代理和 1.05 重复惩罚。</span>
       <span><a href="/humaniod-rua/teacher.html" style="color:var(--accent);">返回教师全任务库 →</a></span>
     </footer>
   </main>
-  <script src="/humaniod-rua/gallery.js"></script>
+  <script src="/humaniod-rua/gallery.js?v=1225"></script>
 </body>
 </html>

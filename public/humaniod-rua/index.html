@@ -2,9 +2,10 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
+  <link rel="icon" href="/icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Humaniod-RUA · 轨迹可视化总览</title>
-  <link rel="stylesheet" href="/humaniod-rua/app.css" />
+  <link rel="stylesheet" href="/humaniod-rua/app.css?v=1225" />
 </head>
 <body data-page="overview">
   <header class="topbar">
@@ -21,10 +22,8 @@
 
   <main class="wrap">
     <section class="hero">
-      <h1>Humaniod-RUA · Unitree G1 连续 25 FPS 双视角轨迹库</h1>
-      <p>
-        左侧为 MuJoCo 第三人称全身跟踪视角，右侧为 Isaac Sim 写实第一人称主动 Pan-Tilt Gaze 视角，底部叠加实时 Turn / Step / 骨盆高度 / Thought / Python Action HUD。所有视频已按 Web 档高压缩（960×480 H.264 + JPEG 封面懒加载），按需点击播放，秒开不卡顿。
-      </p>
+      <h1>Humaniod-RUA · Unitree G1 双视角回放</h1>
+      <p>左侧是 MuJoCo 全身视角，右侧是 Isaac Sim 第一人称视角。下方显示任务、模型回复和 Python 动作。视频以 25 FPS 播放，点击封面后才加载。</p>
     </section>
 
     <section class="stats">
@@ -36,7 +35,7 @@
       <div class="stat">
         <div class="k">学生未见房间过关案例</div>
         <div class="v" id="stat-student">…</div>
-        <div class="s">HUMANO-Plus ood/background 保留房间实测</div>
+        <div class="s"><span id="stat-student-split">按官方与宽松时限分别统计</span></div>
       </div>
       <div class="stat">
         <div class="k">失败剖析 &amp; 格式修复对照</div>
@@ -46,7 +45,7 @@
       <div class="stat">
         <div class="k">原生 Lento XML v2 训练</div>
         <div class="v">3 × 8×S5000</div>
-        <div class="s">纯 none / 纯 concise / 50:50 官方 VQA 混训并行中</div>
+        <div class="s">none、concise、none + 50% Fast-RUA-SFT-VQA</div>
       </div>
     </section>
 
@@ -58,7 +57,7 @@
       </a>
       <a class="portal" href="/humaniod-rua/student.html">
         <h3><span>🤖 学生模型未见房间过关</span><span>→</span></h3>
-        <p>集中展示微调后 Qwen3.8-27B 学生模型在未见 FloorPlan 上的官方通过轨迹，支持按 Raw v1 / Repaired v1-concise / Repaired v1-lento（及后续原生 v2）切换查看。</p>
+        <p>查看 v1-lento 的 16 项实测结果，按模型切换回放。官方时限内通过和仅宽松通过分别标注。</p>
         <div class="go">查看学生过关案例 →</div>
       </a>
       <a class="portal" href="/humaniod-rua/diagnosis.html">
@@ -73,9 +72,9 @@
 
     <footer>
       <span>Humaniod-RUA · Unitree G1 + GR00T Decoupled WBC + Isaac Sim 5.1</span>
-      <span>Web 高压缩模式：960×480 H.264 CRF 28 · 零预载流式播放</span>
+      <span>960×480 H.264 CRF 28 · 点击播放</span>
     </footer>
   </main>
-  <script src="/humaniod-rua/gallery.js"></script>
+  <script src="/humaniod-rua/gallery.js?v=1225"></script>
 </body>
 </html>

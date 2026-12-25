@@ -16,6 +16,9 @@
   function mountVideo(box, mp4Url) {
     if (box.dataset.mounted === '1') return;
     box.dataset.mounted = '1';
+    box.removeAttribute('role');
+    box.removeAttribute('tabindex');
+    box.removeAttribute('aria-label');
     const v = document.createElement('video');
     v.controls = true;
     v.playsInline = true;
@@ -29,6 +32,7 @@
     });
     box.innerHTML = '';
     box.appendChild(v);
+    v.focus({ preventScroll: true });
     v.play().catch(() => {});
   }
 
@@ -61,7 +65,16 @@
           <div class="play-hint">点击加载播放${sizeTxt ? ' · ' + esc(sizeTxt) : ''}</div>
         </div>
       `;
-      box.addEventListener('click', () => mountVideo(box, opts.mp4));
+      box.setAttribute('role', 'button');
+      box.setAttribute('aria-label', '播放 ' + opts.title);
+      box.tabIndex = 0;
+      box.addEventListener('click', () => mountVideo(box, opts.mp4), { once: true });
+      box.addEventListener('keydown', (event) => {
+        if (event.target === box && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          box.click();
+        }
+      });
       el.appendChild(box);
     } else {
       const ph = document.createElement('div');
@@ -85,7 +98,11 @@
     const tr = document.getElementById('stat-teacher');
     if (tr) tr.textContent = `${cat.teacher_ready} / ${cat.teacher_total}`;
     const st = document.getElementById('stat-student');
-    if (st) st.textContent = `${cat.student.filter((x) => x.ready).length} 条`;
+    const ready = cat.student.filter((x) => x.ready);
+    if (st) st.textContent = `${ready.length} 条`;
+    const split = document.getElementById('stat-student-split');
+    const relaxed = ready.filter((x) => x.badge === 'RELAXED PASS').length;
+    if (split) split.textContent = `官方时限内 ${ready.length - relaxed} 条 · 仅宽松通过 ${relaxed} 条`;
     const dg = document.getElementById('stat-diag');
     if (dg) dg.textContent = `${cat.diagnosis.filter((x) => x.ready).length} 条`;
 
@@ -97,7 +114,7 @@
     for (const s of cat.student) {
       if (s.ready && picks.length < 2) {
         picks.push({
-          badge: s.badge, badgeCls: 'pass', title: s.title, desc: s.desc,
+          badge: s.badge, badgeCls: s.badge === 'RELAXED PASS' ? 'relaxed' : 'pass', title: s.title, desc: s.desc,
           submeta: s.meta, mp4: s.mp4, poster: s.poster, sizeKb: s.size_kb, ready: s.ready,
           extraTag: s.group_label
         });
@@ -110,7 +127,7 @@
           badgeCls: t.official ? 'pass' : 'relaxed',
           title: `Teacher Astra · ${t.id} ${t.task}`,
           desc: t.instruction,
-          submeta: `${t.suite} · ${t.floorplan} · ${t.turns} turns · step ${t.step}/${t.official_steps} · ${t.speed}`,
+          submeta: `${t.suite} · ${t.floorplan} · ${t.turns} turns · 采集步数 ${t.step}/${t.official_steps} · ${t.speed}`,
           mp4: t.mp4, poster: t.poster, sizeKb: t.size_kb, ready: t.ready,
           extraTag: t.suite
         });
@@ -127,6 +144,9 @@
     const readyOnlyEl = document.getElementById('ready-only');
     if (!tabsEl || !gridEl) return;
 
+    const breakdown = document.getElementById('teacher-breakdown');
+    const official = cat.teacher.filter((t) => t.ready && t.official).length;
+    if (breakdown) breakdown.textContent = `官方时限内通过 ${official} 条，仅宽松通过 ${cat.teacher_ready - official} 条。`;
     const hashSuite = decodeURIComponent((location.hash || '').replace(/^#/, ''));
     const validSuites = cat.suites.map((s) => s.name);
     let currentSuite = validSuites.includes(hashSuite) ? hashSuite : cat.suites[0].name;
@@ -139,6 +159,7 @@
         btn.innerHTML = `${esc(s.name)} ${esc(s.zh)} <span class="cnt">${s.ready}/${s.total}</span>`;
         btn.addEventListener('click', () => {
           currentSuite = s.name;
+          if (searchEl) searchEl.value = '';
           history.replaceState(null, '', '#' + encodeURIComponent(s.name));
           renderTabs();
           renderGrid();
@@ -176,8 +197,8 @@
           badge: t.ready ? (t.official ? 'OFFICIAL PASS' : 'RELAXED PASS') : '排队渲染中',
           badgeCls: t.ready ? (t.official ? 'pass' : 'relaxed') : 'pending',
           title: `${t.id} · ${t.task}`,
-          desc: t.instruction,
-          submeta: `${t.floorplan} · seed ${t.seed} · ${t.turns} turns · step ${t.step}/${t.official_steps} · ${t.speed} · 教师共成功 ${t.passed_count} 条`,
+          desc: [t.instruction, t.note].filter(Boolean).join(' · '),
+          submeta: `${t.floorplan} · seed ${t.seed} · ${t.turns} turns · 采集步数 ${t.step}/${t.official_steps} · ${t.speed} · 教师共成功 ${t.passed_count} 条`,
           mp4: t.mp4, poster: t.poster, sizeKb: t.size_kb, ready: t.ready,
           extraTag: t.suite
         }));
@@ -220,7 +241,7 @@
       list.forEach((s) => {
         gridEl.appendChild(makeCard({
           badge: s.ready ? s.badge : '渲染中',
-          badgeCls: s.ready ? 'pass' : 'pending',
+          badgeCls: s.ready ? (s.badge === 'RELAXED PASS' ? 'relaxed' : 'pass') : 'pending',
           title: s.title, desc: s.desc, submeta: s.meta,
           mp4: s.mp4, poster: s.poster, sizeKb: s.size_kb, ready: s.ready,
           extraTag: s.group_label
@@ -237,7 +258,7 @@
 
     const cats = [
       { key: 'all', label: '全部诊断案例' },
-      { key: 'format_bug', label: '① 旧格式 JSON 中断' },
+      { key: 'format_bug', label: '① 工具调用中断' },
       { key: 'repaired_phys', label: '② 修后真实物理瓶颈' },
       { key: 'raw_phys', label: '③ 原始滑脱与桌沿卡死' },
     ];
@@ -269,7 +290,10 @@
   }
 
   fetch(CATALOG_URL)
-    .then((r) => r.json())
+    .then((r) => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
     .then((cat) => {
       updateNavCounts(cat);
       const page = document.body.dataset.page;
@@ -280,5 +304,7 @@
     })
     .catch((err) => {
       console.error('Failed to load catalog.json:', err);
+      const grid = document.querySelector('.grid');
+      if (grid) grid.innerHTML = '<p class="empty">视频目录加载失败，请刷新页面重试。</p>';
     });
 })();
