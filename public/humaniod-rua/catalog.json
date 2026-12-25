@@ -4957,6 +4957,28 @@
       "replay_official_success": false,
       "category": "smooth_v2_vqa_failure",
       "category_label": "v2-none+VQA (Ep5)"
+    },
+    {
+      "id": "M-1",
+      "badge": "step_limit",
+      "title": "v2-none+VQA (Ep5) · M-1 · FloorPlan21",
+      "desc": "move forward to the table and pick up the apple · 耗尽回合物理步预算，未触发任务成功",
+      "meta": "Movement · FloorPlan21 · seed 30000 · 23 轮 · 物理步 18000/3710 · 语法错误 0/23 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_vqa_M-1_30000.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_vqa_M-1_30000.jpg",
+      "size_kb": 2963.6,
+      "ready": true,
+      "seed": 30000,
+      "floorplan": "FloorPlan21",
+      "end": "step_limit",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_vqa_failure",
+      "category_label": "v2-none+VQA (Ep5)"
     }
   ],
   "eval48": {
@@ -5586,7 +5608,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-26T00:06:34+08:00",
+    "updated_at": "2026-12-26T00:11:29+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -6028,7 +6050,7 @@
       }
     ],
     "planned_rooms": 14,
-    "complete": false,
+    "complete": true,
     "models": [
       {
         "label": "Smooth v2-concise",
@@ -6331,22 +6353,25 @@
       {
         "label": "v2-none+VQA (Ep5)",
         "total": {
-          "n": 47,
+          "n": 48,
           "official_success": 7,
           "relaxed_success": 10,
-          "official_rate": 0.14893617021276595,
-          "relaxed_rate": 0.2127659574468085,
-          "mean_turns": 31.19148936170213,
-          "mean_wall_s": 450.25957446808513,
+          "official_rate": 0.14583333333333334,
+          "relaxed_rate": 0.20833333333333334,
+          "mean_turns": 31.375,
+          "mean_wall_s": 449.40625,
           "syntax_errors": 83,
-          "tool_calls": 1466,
+          "tool_calls": 1506,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 1466,
-          "syntax_error_rate": 0.056616643929058665,
+          "tool_attempts": 1506,
+          "syntax_error_rate": 0.0551128818061089,
           "no_call_turns": 0
         },
         "infra_errors": 0,
-        "suite_macro": null,
+        "suite_macro": {
+          "official_rate": 0.14583333333333331,
+          "relaxed_rate": 0.20833333333333331
+        },
         "suites": {
           "Basic": {
             "n": 6,
@@ -6454,24 +6479,24 @@
             "no_call_turns": 0
           },
           "Movement": {
-            "n": 5,
+            "n": 6,
             "official_success": 0,
             "relaxed_success": 0,
             "official_rate": 0.0,
             "relaxed_rate": 0.0,
-            "mean_turns": 27.8,
-            "mean_wall_s": 328.06,
+            "mean_turns": 29.833333333333332,
+            "mean_wall_s": 341.6,
             "syntax_errors": 0,
-            "tool_calls": 139,
+            "tool_calls": 179,
             "unparsed_tool_turns": 0,
-            "tool_attempts": 139,
+            "tool_attempts": 179,
             "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
         },
-        "rooms": 13,
+        "rooms": 14,
         "planned": 48,
-        "complete": false,
+        "complete": true,
         "subset": false
       }
     ],
