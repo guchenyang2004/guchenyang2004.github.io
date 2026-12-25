@@ -4869,6 +4869,28 @@
       "replay_official_success": false,
       "category": "smooth_v2_vqa_failure",
       "category_label": "v2-none+VQA (Ep5)"
+    },
+    {
+      "id": "O-5",
+      "badge": "finish",
+      "title": "v2-none+VQA (Ep5) · O-5 · FloorPlan220",
+      "desc": "grasp the storage box with both hands and lift it from the ground · 策略主动结束，未触发任务成功",
+      "meta": "Object · FloorPlan220 · seed 30002 · 39 轮 · 物理步 17952/2450 · 语法错误 0/39 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_vqa_O-5_30002.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_vqa_O-5_30002.jpg",
+      "size_kb": 3141.6,
+      "ready": true,
+      "seed": 30002,
+      "floorplan": "FloorPlan220",
+      "end": "finish",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_vqa_failure",
+      "category_label": "v2-none+VQA (Ep5)"
     }
   ],
   "eval48": {
@@ -5498,7 +5520,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T23:47:04+08:00",
+    "updated_at": "2026-12-25T23:52:22+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -6243,18 +6265,18 @@
       {
         "label": "v2-none+VQA (Ep5)",
         "total": {
-          "n": 41,
+          "n": 43,
           "official_success": 7,
           "relaxed_success": 10,
-          "official_rate": 0.17073170731707318,
-          "relaxed_rate": 0.24390243902439024,
-          "mean_turns": 31.390243902439025,
-          "mean_wall_s": 461.4707317073171,
+          "official_rate": 0.16279069767441862,
+          "relaxed_rate": 0.23255813953488372,
+          "mean_turns": 31.3953488372093,
+          "mean_wall_s": 460.80232558139534,
           "syntax_errors": 83,
-          "tool_calls": 1287,
+          "tool_calls": 1350,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 1287,
-          "syntax_error_rate": 0.0644910644910645,
+          "tool_attempts": 1350,
+          "syntax_error_rate": 0.061481481481481484,
           "no_call_turns": 0
         },
         "infra_errors": 0,
@@ -6351,17 +6373,32 @@
             "no_call_turns": 0
           },
           "Object": {
-            "n": 5,
+            "n": 6,
             "official_success": 0,
             "relaxed_success": 1,
             "official_rate": 0.0,
-            "relaxed_rate": 0.2,
-            "mean_turns": 35.2,
-            "mean_wall_s": 493.76,
+            "relaxed_rate": 0.16666666666666666,
+            "mean_turns": 36,
+            "mean_wall_s": 511.73333333333335,
             "syntax_errors": 0,
-            "tool_calls": 176,
+            "tool_calls": 216,
             "unparsed_tool_turns": 0,
-            "tool_attempts": 176,
+            "tool_attempts": 216,
+            "syntax_error_rate": 0.0,
+            "no_call_turns": 0
+          },
+          "Movement": {
+            "n": 1,
+            "official_success": 0,
+            "relaxed_success": 0,
+            "official_rate": 0.0,
+            "relaxed_rate": 0.0,
+            "mean_turns": 23,
+            "mean_wall_s": 292.6,
+            "syntax_errors": 0,
+            "tool_calls": 23,
+            "unparsed_tool_turns": 0,
+            "tool_attempts": 23,
             "syntax_error_rate": 0.0,
             "no_call_turns": 0
           }
