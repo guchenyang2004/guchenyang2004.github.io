@@ -4693,6 +4693,28 @@
       "replay_official_success": false,
       "category": "smooth_v2_vqa_failure",
       "category_label": "v2-none+VQA (Ep5)"
+    },
+    {
+      "id": "C-2",
+      "badge": "step_limit",
+      "title": "v2-none+VQA (Ep5) · C-2 · FloorPlan18",
+      "desc": "if the drawer is closed, open it and put the apple inside; if it is open, put the apple inside directly · 耗尽回合物理步预算，未触发任务成功",
+      "meta": "Condition · FloorPlan18 · seed 30000 · 32 轮 · 物理步 18000/9210 · 语法错误 0/32 · 1×",
+      "mp4": "/humaniod-rua/diagnosis/smooth_v2_vqa_C-2_30000.mp4",
+      "poster": "/humaniod-rua/diagnosis/smooth_v2_vqa_C-2_30000.jpg",
+      "size_kb": 2072.5,
+      "ready": true,
+      "seed": 30000,
+      "floorplan": "FloorPlan18",
+      "end": "step_limit",
+      "protocol": "eval48_smooth",
+      "variant": "vqa",
+      "orig_success": false,
+      "replay_success": false,
+      "orig_official_success": false,
+      "replay_official_success": false,
+      "category": "smooth_v2_vqa_failure",
+      "category_label": "v2-none+VQA (Ep5)"
     }
   ],
   "eval48": {
@@ -5322,7 +5344,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-25T23:13:09+08:00",
+    "updated_at": "2026-12-25T23:18:37+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
@@ -6067,18 +6089,18 @@
       {
         "label": "v2-none+VQA (Ep5)",
         "total": {
-          "n": 31,
+          "n": 33,
           "official_success": 6,
           "relaxed_success": 6,
-          "official_rate": 0.1935483870967742,
-          "relaxed_rate": 0.1935483870967742,
-          "mean_turns": 31.419354838709676,
-          "mean_wall_s": 454.7096774193548,
-          "syntax_errors": 79,
-          "tool_calls": 974,
+          "official_rate": 0.18181818181818182,
+          "relaxed_rate": 0.18181818181818182,
+          "mean_turns": 31.939393939393938,
+          "mean_wall_s": 471.26969696969695,
+          "syntax_errors": 81,
+          "tool_calls": 1054,
           "unparsed_tool_turns": 0,
-          "tool_attempts": 974,
-          "syntax_error_rate": 0.0811088295687885,
+          "tool_attempts": 1054,
+          "syntax_error_rate": 0.07685009487666034,
           "no_call_turns": 0
         },
         "infra_errors": 0,
@@ -6160,18 +6182,18 @@
             "no_call_turns": 0
           },
           "Condition": {
-            "n": 1,
+            "n": 3,
             "official_success": 0,
             "relaxed_success": 0,
             "official_rate": 0.0,
             "relaxed_rate": 0.0,
-            "mean_turns": 32,
-            "mean_wall_s": 404.2,
-            "syntax_errors": 0,
-            "tool_calls": 32,
+            "mean_turns": 37.333333333333336,
+            "mean_wall_s": 620.0333333333333,
+            "syntax_errors": 2,
+            "tool_calls": 112,
             "unparsed_tool_turns": 0,
-            "tool_attempts": 32,
-            "syntax_error_rate": 0.0,
+            "tool_attempts": 112,
+            "syntax_error_rate": 0.017857142857142856,
             "no_call_turns": 0
           }
         },
