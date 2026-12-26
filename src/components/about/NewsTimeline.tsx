@@ -185,6 +185,11 @@ const NewsTimeline: React.FC<NewsTimelineProps> = ({ news, showHeader: _showHead
   
   // Type colors (for ANSI-like color coding)
   const typeColors: Record<string, { bg: string, fg: string, icon: string }> = {
+    career: {
+      bg: isDark ? 'rgba(163, 190, 140, 0.15)' : 'rgba(54, 128, 90, 0.1)',
+      fg: tc.prompt,
+      icon: 'FaBriefcase'
+    },
     publication: {
       bg: isDark ? 'rgba(136, 192, 208, 0.15)' : 'rgba(42, 118, 156, 0.1)',
       fg: tc.command,

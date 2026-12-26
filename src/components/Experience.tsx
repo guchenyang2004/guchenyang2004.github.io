@@ -45,9 +45,10 @@ const getIconUrl = (url?: string, company?: string, logos?: Record<string, strin
 const fmtDateFn = (v: string | undefined, presentLabel: string, lang: string) => {
   if (!v) return presentLabel
   if (v.toLowerCase() === 'present') return presentLabel
+  if (/^\d{4}$/.test(v)) return lang === 'zh' ? `${v}年` : v
   const d = new Date(v)
   if (Number.isNaN(d.getTime())) return v
-  return d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US', { month: 'short', year: 'numeric' })
+  return d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 }
 
 /* ── Component ─────────────────────────────────────────────────── */
@@ -98,7 +99,7 @@ const Experience: React.FC = () => {
   const grouped = useMemo(() => {
     const map = new Map<string, typeof filtered>()
     for (const e of filtered) {
-      const key = e.isCurrent ? 'Present' : new Date(e.end!).getFullYear().toString()
+      const key = e.isCurrent ? 'Present' : new Date(e.end!).getUTCFullYear().toString()
       const list = map.get(key) ?? []
       list.push(e)
       map.set(key, list)
@@ -346,6 +347,7 @@ const Experience: React.FC = () => {
                 {/* Entries */}
                 {group.items.map(exp => {
                   const id = `${exp.title}-${exp.company}-${exp.start}`
+                  const hasDetails = !!exp.summary || exp.highlights.length > 0
                   const isExpanded = !!expandedItems[id]
                   const rt: RoleType = exp.roleType ?? (categoryFilter[exp.category] === 'industry' ? 'sde' : 'research')
                   const rtCfg = roleTypeConfig[rt]
@@ -356,15 +358,15 @@ const Experience: React.FC = () => {
                     <Box
                       key={id}
                       borderBottom={`1px solid ${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'}`}
-                      _hover={{ bg: hoverBg }}
+                      _hover={hasDetails ? { bg: hoverBg } : undefined}
                       transition="background 0.15s"
                     >
                       <Flex
                         px={[3, 5]} py={3}
                         gap={3}
                         align="start"
-                        cursor="pointer"
-                        onClick={() => toggleExpanded(id)}
+                        cursor={hasDetails ? 'pointer' : 'default'}
+                        onClick={hasDetails ? () => toggleExpanded(id) : undefined}
                       >
                         {/* Logo */}
                         <Box flexShrink={0} mt="2px">
@@ -459,6 +461,7 @@ const Experience: React.FC = () => {
                         {/* Chevron */}
                         <Icon
                           as={FaChevronDown}
+                          visibility={hasDetails ? 'visible' : 'hidden'}
                           boxSize="10px"
                           color={termSecondary}
                           mt="6px"

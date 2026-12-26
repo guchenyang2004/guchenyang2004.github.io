@@ -1,6 +1,17 @@
 [
   {
     "type": "publication",
+    "badge": "Accepted",
+    "title": "LaST0.5 · AAAI 2027",
+    "description": "A generalist world action model that reasons about robot–object interactions.",
+    "date": "November 2026",
+    "sortDate": "2026-11-30",
+    "links": [
+      { "url": "https://arxiv.org/abs/2611.14048", "icon": "FaFileAlt", "text": "arXiv" }
+    ]
+  },
+  {
+    "type": "publication",
     "badge": "1 Paper",
     "title": "🎉 NeurIPS 2026",
     "description": "LaST-R1: Reinforcing Robotic Manipulation via Adaptive Physical Latent Reasoning.",
@@ -10,6 +21,17 @@
       { "url": "https://arxiv.org/abs/2604.28192", "icon": "FaFileAlt", "text": "arXiv" },
       { "url": "https://github.com/CHEN-H01/LaST-R1", "icon": "FaGithub", "text": "Code" },
       { "url": "https://siriyep.github.io/last-r1/", "icon": "FaGlobe", "text": "Project" }
+    ]
+  },
+  {
+    "type": "career",
+    "badge": "Internship",
+    "title": "Joined Evophysis",
+    "description": "I co-lead World Policy as an intern at Evophysis.",
+    "date": "August 2026",
+    "sortDate": "2026-08",
+    "links": [
+      { "url": "/experience", "icon": "FaBriefcase", "text": "Experience" }
     ]
   },
   {

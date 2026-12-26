@@ -35,6 +35,7 @@
     "categories": "categories"
   },
   "hero": {
+    "currentResearch": "Current Research",
     "greeting": "Hi there, I'm",
     "sometimesI": "Sometimes I"
   },

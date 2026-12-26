@@ -23,6 +23,7 @@ function copyDirRecursive(src: string, dest: string) {
   if (!existsSync(src)) return
   mkdirSync(dest, { recursive: true })
   for (const entry of readdirSync(src)) {
+    if (entry === '.DS_Store') continue
     const srcPath = resolve(src, entry)
     const destPath = resolve(dest, entry)
     if (statSync(srcPath).isDirectory()) {

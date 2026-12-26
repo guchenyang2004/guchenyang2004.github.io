@@ -17,6 +17,7 @@ i18n
       zh: { translation: zh },
     },
     fallbackLng: 'en',
+    supportedLngs: ['en', 'zh'],
     interpolation: {
       escapeValue: false,
     },

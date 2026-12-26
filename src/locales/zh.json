@@ -14,6 +14,7 @@
     "toggleLanguage": "切换语言"
   },
   "about": {
+    "bio": "个人简介",
     "recentUpdates": "重要动态",
     "news": "动态",
     "selectedPublications": "精选论文",
@@ -35,6 +36,7 @@
     "categories": "个类别"
   },
   "hero": {
+    "currentResearch": "当前研究",
     "greeting": "你好，我是",
     "sometimesI": "我有时会"
   },
@@ -59,7 +61,7 @@
     "roleMLE": "MLE",
     "roleSDE": "SDE",
     "roleTeaching": "助教",
-    "roleLeadership": "Leadership"
+    "roleLeadership": "负责人"
   },
   "projects": {
     "all": "全部",

@@ -70,8 +70,8 @@ function mdToPublication(raw: Record<string, unknown>): Publication {
 }
 
 function mdToAbout(raw: Record<string, unknown>): About {
-  const { _body, ...rest } = raw
-  const bodyStr = (_body as string) || ''
+  const { body, ...rest } = raw
+  const bodyStr = (body as string) || ''
   const journey = bodyStr.replace(/<[^>]+>/g, '').trim()
   return { journey, ...rest } as unknown as About
 }

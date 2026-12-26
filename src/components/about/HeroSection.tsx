@@ -36,6 +36,8 @@ interface HeroSectionProps {
 const HeroSection = ({ title, avatar, research = [], researchLogos = {}, education = [], educationLogos = {} }: HeroSectionProps) => {
   const { t } = useTranslation()
   const { siteOwner, siteConfig } = useLocalizedData()
+  const suffix = title.split(siteOwner.name.display)[1] ?? ''
+  const punctuation = suffix.match(/^[,，]/)?.[0] ?? ''
   const wechatModal = useDisclosure()
   const headingColor = useColorModeValue('gray.800', 'white')
   const textColor = useColorModeValue('gray.600', 'gray.400')
@@ -56,13 +58,13 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
           align="center"
           justify="space-between"
         >
-          <VStack spacing={[2, 3]} align={['center', 'center', 'flex-start']} flex="1">
+          <VStack spacing={[2, 3]} align={['center', 'center', 'flex-start']} flex="1" minW={0} w="full">
             <MotionText
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8 }}
               as="h1"
-              fontSize={["lg", "xl", "3xl"]}
+              fontSize={["lg", "xl", "xl", "2xl", "3xl"]}
               fontWeight="bold"
               color={headingColor}
               lineHeight="shorter"
@@ -70,7 +72,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
               display="flex"
               alignItems="center"
               gap={[1, 2]}
-              flexWrap={["wrap", "wrap", "nowrap"]}
+              flexWrap="wrap"
               textAlign={["center", "center", "left"]}
               w="full"
               sx={{
@@ -116,25 +118,21 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
                   overflow="hidden"
                   whiteSpace="nowrap"
                 >
-                  {siteOwner.name.display}
+                  {siteOwner.name.display}{punctuation}
                 </MotionText>
               </MotionText>
-              {(() => {
-                const suffix = (siteConfig.title ?? '').split(siteOwner.name.display)[1]
-                return suffix ? (
-                  <MotionText
-                    as="span"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.3, delay: 1.0 }}
-                    color={headingColor}
-                    fontFamily="mono"
-                    whiteSpace="nowrap"
-                  >
-                    {suffix}
-                  </MotionText>
-                ) : null
-              })()}
+              {suffix && (
+                <MotionText
+                  as="span"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.3, delay: 1.0 }}
+                  color={headingColor}
+                  fontFamily="mono"
+                >
+                  {suffix.slice(punctuation.length).trim()}
+                </MotionText>
+              )}
             </MotionText>
 
             <HStack
@@ -181,12 +179,12 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
                 {research.length > 0 && (
                   <VStack align="start" spacing={2}>
                     <Heading size="xs" color={textColor} textTransform="uppercase" letterSpacing="wider" fontSize="2xs">
-                      Current Research
+                      {t('hero.currentResearch')}
                     </Heading>
                     {research.map((item, index) => {
                       const logo = researchLogos[item.lab]
                       return (
-                        <Link key={index} href={item.link} isExternal _hover={{ textDecoration: 'none' }} w="full">
+                        <Link key={index} href={item.link} isExternal={!item.link.startsWith('/')} _hover={{ textDecoration: 'none' }} w="full">
                           <HStack spacing={2.5} p={2} borderRadius="md" transition="all 0.2s" _hover={{ bg: useColorModeValue('gray.100', 'gray.700') }}>
                             {logo ? (
                               <Image src={logo} alt={item.lab} w="28px" h="28px" borderRadius="sm" objectFit="contain" flexShrink={0} />
@@ -210,7 +208,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
                 {education.length > 0 && (
                   <VStack align="start" spacing={2}>
                     <Heading size="xs" color={textColor} textTransform="uppercase" letterSpacing="wider" fontSize="2xs">
-                      Education
+                      {t('experience.education')}
                     </Heading>
                     {education.map((item, index) => {
                       const logo = educationLogos[item.institution]
@@ -245,6 +243,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
             )}
           </VStack>
           <MotionBox
+            flexShrink={0}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
@@ -254,7 +253,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
                 src={withBase(`images/${avatar}`)}
                 alt={title}
                 borderRadius="xl"
-                boxSize={["150px", "180px", "220px"]}
+                boxSize={["150px", "180px", "180px", "220px"]}
                 objectFit="cover"
               />
               {/* Social icons row below avatar */}

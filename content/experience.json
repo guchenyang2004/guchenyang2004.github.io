@@ -49,14 +49,23 @@
       "company": "Simplexity Robotics",
       "location": "Beijing, China",
       "start": "2025-10-01",
+      "end": "2026",
       "category": "research",
       "roleType": "research",
-      "isCurrent": true,
       "summary": "Joint Laboratory (Simplexity Robotics)",
       "highlights": [
         "Research on vision-language-action models and robotic manipulation.",
         "ManualVLA: chain-of-thought manual generation and robotic manipulation."
       ]
+    },
+    {
+      "title": "World Policy Co-Lead (Intern)",
+      "company": "Evophysis",
+      "start": "2026-08",
+      "category": "industry",
+      "roleType": "leadership",
+      "isCurrent": true,
+      "highlights": []
     }
   ]
 }
