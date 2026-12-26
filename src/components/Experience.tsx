@@ -136,8 +136,8 @@ const Experience: React.FC = () => {
     return Object.entries(groups).sort(([a], [b]) => Number(b) - Number(a))
   }, [reviewingItems])
 
-  const toggleExpanded = (id: string) =>
-    setExpandedItems(prev => ({ ...prev, [id]: !prev[id] }))
+  const toggleExpanded = (id: string, isExpanded: boolean) =>
+    setExpandedItems(prev => ({ ...prev, [id]: !isExpanded }))
 
   /* ── Command handler ───────────────────────────────────────── */
   const handleCommand = (cmd: string) => {
@@ -348,7 +348,7 @@ const Experience: React.FC = () => {
                 {group.items.map(exp => {
                   const id = `${exp.title}-${exp.company}-${exp.start}`
                   const hasDetails = !!exp.summary || exp.highlights.length > 0
-                  const isExpanded = !!expandedItems[id]
+                  const isExpanded = expandedItems[id] ?? exp.isCurrent
                   const rt: RoleType = exp.roleType ?? (categoryFilter[exp.category] === 'industry' ? 'sde' : 'research')
                   const rtCfg = roleTypeConfig[rt]
                   const rtColor = rtCfg.color(isDark)
@@ -366,7 +366,7 @@ const Experience: React.FC = () => {
                         gap={3}
                         align="start"
                         cursor={hasDetails ? 'pointer' : 'default'}
-                        onClick={hasDetails ? () => toggleExpanded(id) : undefined}
+                        onClick={hasDetails ? () => toggleExpanded(id, isExpanded) : undefined}
                       >
                         {/* Logo */}
                         <Box flexShrink={0} mt="2px">

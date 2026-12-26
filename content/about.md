@@ -26,9 +26,10 @@ journeyPhases:
     description: "Ph.D. student in **Computer Science and Technology** at **Peking University**, School of Computer Science, continuing research on general policies for real-world embodied AI."
     tags: [Peking University, Computer Science, Ph.D., Embodied AI]
   - period: "Aug 2026 – Present"
-    title: World Policy Co-Lead
-    org: Evophysis
-    description: "I joined **Evophysis** as an intern in August 2026 and co-lead **World Policy**."
+    title: World Policy & Embodied AI
+    org: EvoPhys AI
+    description: "Research intern at **EvoPhys AI**, where I co-lead **World Policy**."
+    tags: [World Policy, Embodied AI, Physical Intelligence]
 mentorship:
   heading: "Advisor & Partner"
   mentees:
@@ -57,8 +58,6 @@ version:
         - Research publications section
         - Experience and awards
 ---
-I study how robots can use vision, language, and predictions about the physical world to manipulate objects. My work ranges from 3D perception to policies that combine reasoning with fast control. Before joining Evophysis, I worked on embodied AI and real-robot deployment at BAAI, AI2Robotics, and Simplexity Robotics.
+I study how robots can use vision, language, and predictions about the physical world to manipulate objects. My work ranges from 3D perception to policies that combine reasoning with fast control. Before joining EvoPhys AI, I worked on embodied AI and real-robot deployment at BAAI, AI2Robotics, and Simplexity Robotics.
 
-My first-author and co-first-author papers have appeared at CVPR 2026, NeurIPS 2025, and CVPR 2025. My other work has been accepted at AAAI, ACM MM, ICML, ICLR, ICRA, RSS, IROS, and CoRL.
-
-I received my B.S. in Information and Computing Science from Peking University in June 2026, with Outstanding Graduate honors from the university and the Beijing municipal government. My thesis received both the PKU EECS Top 10 Undergraduate Thesis and Peking University Outstanding Undergraduate Thesis awards.
+My first-author and co-first-author papers have appeared at CVPR 2026, NeurIPS 2025, and CVPR 2025.

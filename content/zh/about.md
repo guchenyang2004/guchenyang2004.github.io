@@ -26,9 +26,10 @@ journeyPhases:
     description: "在**北京大学计算机学院**攻读**计算机科学与技术**博士学位，继续围绕真实世界具身智能通用策略开展研究。"
     tags: [北京大学, 计算机科学与技术, 博士生, 具身智能]
   - period: "2026年8月 – 至今"
-    title: World Policy 共同负责人
-    org: 宇万智能（Evophysis）
-    description: "2026 年 8 月加入**宇万智能（Evophysis）**实习，担任 **World Policy 共同负责人**。"
+    title: World Policy 与具身智能
+    org: 宇万智能（EvoPhys AI）
+    description: "在**宇万智能（EvoPhys AI）**实习，担任 **World Policy 共同负责人**。"
+    tags: [World Policy, 具身智能, 物理智能]
 mentorship:
   heading: "导师与合作者"
   mentees:
@@ -59,6 +60,4 @@ version:
 ---
 我研究机器人如何结合视觉、语言和对物理世界的预测来操控物体，关注三维感知，以及如何让机器人在推理的同时快速执行动作。加入宇万智能之前，我曾在北京智源人工智能研究院、智平方和至简动力实习，参与具身智能模型研发和真机部署。
 
-我以第一作者或共同第一作者身份在 CVPR 2026、NeurIPS 2025 和 CVPR 2025 发表论文，其他工作获 AAAI、ACM MM、ICML、ICLR、ICRA、RSS、IROS 和 CoRL 等会议录用。
-
-2026 年 6 月，我本科毕业于北京大学信息科学技术学院信息与计算科学专业，获北京大学优秀毕业生、北京市普通高校优秀毕业生称号。毕业论文获评北京大学信息科学技术学院“十佳”毕业论文和北京大学优秀毕业论文。
+我以第一作者或共同第一作者身份在 CVPR 2026、NeurIPS 2025 和 CVPR 2025 发表论文。

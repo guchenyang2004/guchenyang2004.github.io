@@ -59,12 +59,15 @@
       ]
     },
     {
-      "title": "World Policy Co-Lead (Intern)",
-      "company": "Evophysis",
+      "title": "Research Intern",
+      "company": "EvoPhys AI",
+      "companyUrl": "https://evophys.com/",
+      "location": "Beijing, China",
       "start": "2026-08",
       "category": "industry",
-      "roleType": "leadership",
+      "roleType": "research",
       "isCurrent": true,
+      "summary": "World Policy Co-Lead",
       "highlights": []
     }
   ]

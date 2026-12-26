@@ -59,12 +59,15 @@
       ]
     },
     {
-      "title": "World Policy 共同负责人（实习）",
-      "company": "宇万智能（Evophysis）",
+      "title": "实习生",
+      "company": "宇万智能（EvoPhys AI）",
+      "companyUrl": "https://evophys.com/zh/",
+      "location": "北京",
       "start": "2026-08",
       "category": "industry",
-      "roleType": "leadership",
+      "roleType": "research",
       "isCurrent": true,
+      "summary": "World Policy 共同负责人",
       "highlights": []
     }
   ]
