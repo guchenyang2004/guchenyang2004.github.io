@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Humaniod-RUA · 方案 B Direct v4 实采示例与 SFT 数据可视化</title>
+  <link rel="stylesheet" href="/humaniod-rua/app.css?v=1225" />
+  <style>
+    .v4-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+    .v4-tab {
+      background: #141923; border: 1px solid #263043; color: #c9d4e8;
+      padding: 10px 16px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600;
+      transition: all .15s ease;
+    }
+    .v4-tab:hover { border-color: #4f7cff; color: #fff; }
+    .v4-tab.active { background: #1d2b4a; border-color: #5b8cff; color: #fff; }
+    .v4-overview {
+      display: grid; grid-template-columns: minmax(280px, 440px) 1fr; gap: 20px;
+      background: #111620; border: 1px solid #222b3c; border-radius: 14px; padding: 18px; margin-bottom: 22px;
+    }
+    @media (max-width: 860px) { .v4-overview { grid-template-columns: 1fr; } }
+    .v4-video { width: 100%; border-radius: 10px; background: #000; border: 1px solid #263043; }
+    .v4-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .v4-badge {
+      font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      background: #192233; border: 1px solid #2a3750; color: #b8c7e0;
+    }
+    .v4-badge.ok { background: #102a20; border-color: #1f6e4b; color: #7ef0b5; }
+    .v4-turns { display: flex; flex-direction: column; gap: 14px; }
+    .v4-turn {
+      display: grid; grid-template-columns: 320px 1fr; gap: 16px;
+      background: #111620; border: 1px solid #222b3c; border-radius: 12px; padding: 14px;
+    }
+    @media (max-width: 860px) { .v4-turn { grid-template-columns: 1fr; } }
+    .v4-turn-img img { width: 100%; border-radius: 8px; border: 1px solid #273145; display: block; }
+    .v4-turn-cap { font-size: 12px; color: #8c9bb5; margin-top: 6px; }
+    .v4-turn-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .v4-turn-title { font-weight: 700; color: #e8effc; font-size: 14px; }
+    .v4-step { font-size: 12px; color: #7ca7ff; font-family: ui-monospace, monospace; }
+    .v4-cot {
+      background: #161d2b; border-left: 3px solid #5b8cff; padding: 8px 10px;
+      border-radius: 6px; font-size: 13px; color: #dce6f7; margin-bottom: 10px; line-height: 1.5;
+    }
+    .v4-pre {
+      background: #0b0f17; border: 1px solid #202838; border-radius: 8px;
+      padding: 10px 12px; margin: 0 0 8px; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.45; color: #d6e2ff;
+    }
+    .v4-out { color: #9ad1b4; font-size: 12px; max-height: 120px; overflow-y: auto; }
+    .v4-json-box {
+      background: #111620; border: 1px solid #222b3c; border-radius: 14px; padding: 18px; margin-top: 28px;
+    }
+    .v4-json-box summary { cursor: pointer; font-weight: 700; color: #e8effc; font-size: 15px; }
+  </style>
+</head>
+<body data-page="direct-v4">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/humaniod-rua/"><span class="brand-dot"></span>Humaniod-RUA · Unitree G1 Rollouts</a>
+      <nav class="nav">
+        <a href="/humaniod-rua/">总览首页</a>
+        <a class="active" href="/humaniod-rua/direct-v4.html">方案 B Direct v4 示例</a>
+        <a href="/humaniod-rua/teacher.html">教师全任务库</a>
+        <a href="/humaniod-rua/student.html">学生过关展示</a>
+        <a href="/humaniod-rua/diagnosis.html">失败与修复诊断</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>方案 B Direct v4 · 实采轨迹与 SFT 数据示例</h1>
+      <p>展示刚通过严格审计的无模态统一全身控制（<code>HEXASHELL_HUMANO_WBC=hybrid</code>）单遍 Isaac 实采轨迹：零 <code>pose5</code> 猜蹲姿、<code>hand()</code> 自动全身下蹲/起身、<code>walk()</code> 携箱无缝交接、原位 +400 子步放稳审计与 <code>fast_rua concise</code> 真实训练样本结构。</p>
+    </section>
+
+    <div class="v4-tabs" id="case-tabs"></div>
+    <section id="case-detail"></section>
+    <section class="v4-json-box" id="sft-box"></section>
+
+    <footer>
+      <span>Humaniod-RUA · Scheme B Direct v4 · Min-ARI × Anchor 1 Unified Whole-Body Control</span>
+      <span>Isaac Sim 5.1 Gaze RGB-D + Strictly Audited Single-Pass Rollouts</span>
+    </footer>
+  </main>
+
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    fetch('/humaniod-rua/direct-v4/samples.json?v=1227')
+      .then(r => r.json())
+      .then(data => {
+        const tabs = document.getElementById('case-tabs');
+        const detail = document.getElementById('case-detail');
+        const sftBox = document.getElementById('sft-box');
+
+        function renderCase(c) {
+          document.querySelectorAll('.v4-tab').forEach(b => b.classList.toggle('active', b.dataset.slug === c.slug));
+          const stabBadge = c.stability
+            ? `<span class="v4-badge ok">+400步放稳通过 · 滑移 ${(c.stability.slip_cm * 10).toFixed(2)} mm · 倾角 ${c.stability.tilt_deg.toFixed(2)}° · 0接触</span>`
+            : `<span class="v4-badge ok">严格审计通过</span>`;
+          let lastImg = c.start_images[0] || '';
+          const startCard = lastImg ? `
+            <div class="v4-turn">
+              <div class="v4-turn-img">
+                <img src="${lastImg}" alt="Start frame" loading="lazy" />
+                <div class="v4-turn-cap">Turn 0 · 初始观测（Start Frame）</div>
+              </div>
+              <div>
+                <div class="v4-turn-head">
+                  <span class="v4-turn-title">回合开局 · 任务指令</span>
+                  <span class="v4-step">step 0 / ${Math.round(c.budget_ticks / 4)} (official)</span>
+                </div>
+                <div class="v4-cot">${esc(c.instruction)}</div>
+                <div class="v4-turn-cap">房间：${esc(c.floorplan)} · Seed：${c.seed} · 控制后端：${esc(c.wbc)} (${esc(c.control_api)})</div>
+              </div>
+            </div>` : '';
+
+          const turnCards = c.turns.map(t => {
+            const img = (t.images_after && t.images_after[t.images_after.length - 1]) || lastImg;
+            if (t.images_after && t.images_after.length) lastImg = img;
+            return `
+              <div class="v4-turn">
+                <div class="v4-turn-img">
+                  <img src="${img}" alt="Turn ${t.turn}" loading="lazy" />
+                  <div class="v4-turn-cap">${t.images_after.length ? `Turn ${t.turn} 执行后新观测` : `Turn ${t.turn}（沿用上帧视角）`}</div>
+                </div>
+                <div>
+                  <div class="v4-turn-head">
+                    <span class="v4-turn-title">Turn ${t.turn}</span>
+                    <span class="v4-step">step ${t.step_before} → ${t.step_after} (+${t.step_after - t.step_before})</span>
+                  </div>
+                  ${t.cot ? `<div class="v4-cot"><b>Concise CoT：</b>${esc(t.cot)}</div>` : ''}
+                  <pre class="v4-pre"><code>${esc(t.code)}</code></pre>
+                  ${t.output ? `<pre class="v4-pre v4-out">${esc(t.output)}</pre>` : `<div class="v4-turn-cap">✅ 本轮执行中即触发任务成功判定（EpisodeOver）</div>`}
+                </div>
+              </div>`;
+          }).join('');
+
+          detail.innerHTML = `
+            <div class="v4-overview">
+              <div>
+                <video class="v4-video" controls playsinline preload="metadata" poster="${c.start_images[0] || ''}">
+                  <source src="${c.video}" type="video/mp4" />
+                </video>
+                <div class="v4-turn-cap">真实 Isaac Sim 第一人称关键帧时序回放（1.6s/帧）</div>
+              </div>
+              <div>
+                <h2 style="margin:0 0 8px;color:#fff;">${esc(c.title)}</h2>
+                <p style="margin:0 0 12px;color:#b8c7e0;line-height:1.6;">${esc(c.summary)}</p>
+                <div class="v4-badges">
+                  <span class="v4-badge ok">官方预算通过 ${c.physics_ticks} / ${c.budget_ticks} ticks</span>
+                  ${stabBadge}
+                  <span class="v4-badge">${c.turns_count} 决策轮 · ${c.seconds}s</span>
+                  <span class="v4-badge">${esc(c.floorplan)} · s${c.seed}</span>
+                </div>
+                <div class="v4-cot"><b>Task Instruction：</b>${esc(c.instruction)}</div>
+              </div>
+            </div>
+            <h2 class="sec-title">逐轮视角 × 精炼推理 × Python 控制代码 × 公开回执</h2>
+            <div class="v4-turns">${startCard}${turnCards}</div>
+          `;
+        }
+
+        data.cases.forEach((c, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'v4-tab' + (idx === 0 ? ' active' : '');
+          btn.dataset.slug = c.slug;
+          btn.textContent = c.title;
+          btn.onclick = () => renderCase(c);
+          tabs.appendChild(btn);
+        });
+        renderCase(data.cases[0]);
+
+        if (data.sft_example) {
+          sftBox.innerHTML = `
+            <details open>
+              <summary>📄 真实 Qwen3.8-27B SFT 训练样本结构（A-6 s10015 · Turn 11 携箱行走 · fast_rua concise 格式）</summary>
+              <p style="color:#9db0ce;font-size:13px;margin:10px 0;">${esc(data.sft_example.note)}。所有审计真值（如 stability / floorplan / physics_ticks）仅留 <code>meta</code> 供离线统计，绝不进入模型输入。</p>
+              <pre class="v4-pre" style="max-height:480px;overflow:auto;"><code>${esc(JSON.stringify(data.sft_example, null, 2))}</code></pre>
+            </details>`;
+        }
+      });
+  </script>
+</body>
+</html>
