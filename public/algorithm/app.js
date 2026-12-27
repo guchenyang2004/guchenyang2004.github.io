@@ -121,10 +121,77 @@ function home(){
  `<div class="section-title"><h2>考前易错点</h2>${next('大题模板','#templates')}</div><section class="stack">${traps.map(([n,t,b])=>`<details><summary><i>${idx(n)}</i>${t}${icon('chevron')}</summary><div class="inner"><p>${b}</p>${next(titles[n],'#ch'+n)}</div></details>`).join('')}</section>
  <div class="section-title"><h2>复杂度速查</h2></div>${table([['算法','时间','条件或判断方法'],['Gale–Shapley','O(n²)','每对只提议一次，使用逆排名表'],['BFS、DFS、拓扑排序','O(n+m)','邻接表'],['Dijkstra、Prim','O((n+m) log n)','二叉堆。前者要求非负边权，后者可含负权'],['Kruskal','O(m log m)','连通图，排序后用并查集判环'],['归并排序、逆序对','Θ(n log n)','每层线性处理'],['0-1 背包','O(nW)','容量倒序。W 为数值，伪多项式'],['区间合并','O(n³)','区间数乘切分点数'],['Ford–Fulkerson','O((n+m)(F+1))','整数容量，零流起步，F 是最大流值'],['Edmonds–Karp','O(nm²)','每次 BFS 选一条最短路'],['Dinic','O(n²m)','每轮构造阻塞流。二分图最大匹配可用 O(m√n)'],['TSP 子集 DP','O(n² 2ⁿ)','每个子集枚举终点与前驱']])}`;
 }
-function tpl(i,t){
- let [ch,name,sub,intro,lines,ref]=t;
- return `<details data-index="t${i}" class="paper"><summary><i>${idx(i+1)}</i><span>${esc(name)}<small>${esc(sub)}</small></span>${icon('chevron')}</summary><div class="inner"><div class="note">${intro}</div><div class="copybody">${lines.map(([a,b],k)=>`<h3>${k+1}. ${esc(a)}</h3><p>${esc(b)}</p>`).join('')}</div><div class="actions"><button class="secondary" data-copy>${icon('copy',15)}复制模板</button>${next('复习本章','#ch'+ch)}</div>${related([ref])}</div></details>`
+const sheetChapters={4:'贪心',5:'分治',6:'动态规划',7:'网络流',8:'复杂性'};
+const essayNames={'24-2':'幂次找零','24-3':'方阵查找','24-4':'最轻付款','24-5':'奖学金分配','24-6':'限度数 VC','23-2':'时钟同步','23-3':'逆序区间对','23-4':'双城选址','23-5':'助教答疑','23-6':'击中集','22-2':'MST 唯一性','22-3':'网格极小值','22-4':'环形归并','22-5':'单边扩容','22-6':'燕园游桥'};
+function sheetMarkup(s,key){
+ let i=0;
+ const old=read('slot-'+key,{});
+ return esc(s).replace(/【([^】]+)】/g,(hint,label)=>{
+  const index=i++;
+  return `<span class="gaptext" contenteditable="plaintext-only" role="textbox" spellcheck="false" aria-label="填写${label}" data-field="${key}" data-n="${index}" data-hint="${hint}"${old[index]?' data-filled':''}>${old[index]?esc(old[index]):hint}</span>`;
+ });
 }
+function scriptLink(dest,caption,on,cls=''){
+ return `<a href="#templates/${dest}" class="${cls}${active(on)}"${on?' aria-current="page"':''}>${caption}</a>`;
+}
+function answerSheet(t,q,whole=false){
+ const isExam=!!q,steps=q?examScripts[q.id]:t.lines,code=q?'a'+q.id:t.id;
+ const pairs=t.refs.map(id=>questions.find(x=>x.id===id));
+ const titleText=q?q.title:t.title;
+ const prompt=q?q.prompt:t.use;
+ const hasGaps=!isExam&&JSON.stringify(steps).includes('【');
+ const relatedExam=pairs.map(p=>scriptLink('a'+p.id,`<span>${p.year} 秋</span> ${essayNames[p.id]} <small>${p.points} 分</small>`,q?.id===p.id)).join('');
+ const intro=isExam?`${src(q)} · ${q.points} 分 · 题面重述`:t.label+' · '+titles[t.ch];
+ const chunks=steps.map(([name,body],i)=>`<section class="sheet-part"><h3>${isExam?'':`<span>（${i+1}）</span>`}${esc(name)}</h3>${body.split('\n').map((s,j)=>`<p>${hasGaps?sheetMarkup(s,t.id+'-'+i+'-'+j):esc(s)}</p>`).join('')}</section>`).join('');
+ const links=q?next('去题库作答',qlink(q.id),'secondary'):t.practice?next('配套练习',qlink(t.practice),'secondary'):'';
+ const tools=`<button data-copy class="plainlink">${icon('copy',16)}复制${isExam?'作答':'模板'}</button>`;
+ return `<section class="answer-sheet" data-script="${code}">
+ ${!whole&&pairs.length?`<div class="sheet-choice" aria-label="切换模板和具体作答">${scriptLink(t.id,'通用模板',!isExam)}${relatedExam}</div>`:''}
+ <div class="sheet-heading"><div><div class="eyebrow">${esc(intro)}</div><h2>${esc(titleText)}</h2></div>${tools}</div>
+ <p class="condition">${esc(prompt)}</p>
+ ${hasGaps?`<div class="fillguide">${icon('edit',15)}<span>蓝色括号可填，内容保存在本机。</span><button type="button" data-clearfields>恢复模板</button></div>`:''}
+ <div class="copybody">${chunks}</div>
+ ${q?'':`<div class="sheet-tip"><b>卷面自查</b>${esc(t.caution)}</div>`}
+ ${whole?'':`<div class="routes">${links}${q?next('对照模板','#templates/'+t.id):pairs.length?next('看真题作答','#templates/a'+pairs[0].id):''}${t.ch===8?next('NPC 精讲','#npc'):next('回看知识点','#ch'+t.ch)}</div>`}
+ </section>`;
+}
+function sheetIndex(){
+ return `<div class="section-title"><h2>按年份找完整作答</h2>${next('查看全部作答','#templates/exams')}</div>
+ <div class="examgrid script-grid"><div class="gridrow labels"><span>题型</span>${[2024,2023,2022].map(y=>`<span>${y} 秋</span>`).join('')}</div>
+ ${[4,5,6,7,8].map(n=>`<div class="gridrow"><a href="#templates/${templates.find(x=>x.ch===n).id}">${sheetChapters[n]}</a>${[24,23,22].map(y=>{const id=y+'-'+(n-2);return `<a href="#templates/a${id}"><span>${essayNames[id]}</span><small>${questions.find(q=>q.id===id).points} 分</small></a>`}).join('')}</div>`).join('')}</div>
+ <div class="section-title"><h2>按题型找模板</h2>${next('查看全部模板','#templates/all')}</div>
+ <div class="sheet-list">${[4,5,6,7,8].map(ch=>`<div><b>${sheetChapters[ch]}</b><span>${templates.filter(x=>x.ch===ch).map(x=>scriptLink(x.id,x.label,false)).join('')}</span></div>`).join('')}</div>`;
+}
+function paperView(target){
+ const overview=target==='index',all=target==='all',scripts=target==='exams';
+ const q=target?.startsWith('a')&&examScripts[target.slice(1)]?questions.find(x=>x.id===target.slice(1)):null;
+ const t=templates.find(x=>q?x.refs.includes(q.id):x.id===target)||templates.find(x=>x.id==='t7');
+ const heads=title('考试答题模板','19 份模板 · 15 道真题示范 · 非官方参考作答',`<a class="secondary" href="#templates${overview?'':'/index'}">${icon(overview?'file':'list',16)}${overview?'看模板':'全部目录'}</a>${printBtn}`);
+ if(overview)return heads+sheetIndex();
+ if(scripts){
+  const papers=Object.keys(examScripts).sort((a,b)=>+b.slice(0,2)-Number(a.slice(0,2))||a.localeCompare(b));
+  return heads+'<div class="volumes">'+papers.map(id=>answerSheet(templates.find(t=>t.refs.includes(id)),questions.find(q=>q.id===id),true)).join('')+'</div>';
+ }
+ if(all)return heads+`<div class="volumes">${templates.map(s=>answerSheet(s,null,true)).join('')}</div>`;
+ return heads+`<div class="shelf">
+ <div class="sheet-tabs">${[4,5,6,7,8].map(n=>scriptLink(t.ch===n?t.id:templates.find(x=>x.ch===n).id,sheetChapters[n],t.ch===n)).join('')}</div>
+ <div class="sheet-topics">${templates.filter(x=>x.ch===t.ch).map(x=>scriptLink(x.id,x.label,x===t)).join('')}</div></div>
+ ${answerSheet(t,q)}<div class="sheet-end">${next('全部模板与真题目录','#templates/index')}${next('全部模板打印版','#templates/all')}</div>`;
+}
+function storeField(el){
+ const fields=read('slot-'+el.dataset.field,{}),value=el.textContent.trim();
+ if(!value||value===el.dataset.hint){delete fields[el.dataset.n];el.textContent=el.dataset.hint;delete el.dataset.filled}
+ else{fields[el.dataset.n]=value;el.dataset.filled='';el.textContent=value}
+ write('slot-'+el.dataset.field,fields);
+}
+document.addEventListener('focusin',e=>{
+ const cell=e.target.closest('.gaptext');if(!cell||cell.hasAttribute('data-filled'))return;
+ requestAnimationFrame(()=>{if(document.activeElement===cell)window.getSelection().selectAllChildren(cell)});
+});
+document.addEventListener('focusout',e=>{if(e.target.matches('.gaptext'))storeField(e.target)});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('.gaptext')&&e.key==='Enter'){e.preventDefault();e.target.blur()}
+});
 let mapMode='hint';
 function mapBoard(mode='hint'){
  const wires=npcMap.filter(q=>q.parent).map(q=>{
@@ -264,14 +331,14 @@ function guide(key,target){
  const n=Number(key.slice(2));
  const tools=`<button class="secondary" data-all>展开全部</button>${printBtn}`;
  if(key==='templates'){
-  main.innerHTML=title('大题答题模板','从题干认出方法，按步骤写清算法、正确性与复杂度。',tools)+`<div class="stack">${templates.map((t,i)=>tpl(i,t)).join('')}</div>`;
+  main.innerHTML=paperView(target);
  }else if(key==='npc'){
   main.innerHTML=mapPage(tools,mapMode);
  }else if(/^ch[1-8]$/.test(key)){
   const qs=sorted.filter(q=>q.topic===n),ls=lectures.filter(x=>x.topic===n);
   main.innerHTML=title(idx(n)+'　'+titles[n],ls.length+' 讲课件　/　'+qs.filter(x=>x.year).length+' 道真题　/　'+qs.length+' 道章节练习',`<button class="secondary" data-seen="${n}">${seen.has(n)?'✓ 已复习':'标为已复习'}</button>${printBtn}`)+
    `<div class="note point"><strong>易错点 · ${traps[n-1][1]}</strong>${traps[n-1][2]}</div>
-   <div class="actions">${next('练习本章',bank+'#list/ch'+n,'primary')}${n===8?next('NPC 精讲','#npc'):n>=4?next('对应模板','#templates/t'+templates.findIndex(t=>t[0]===n)):''}</div>
+   <div class="actions">${next('练习本章',bank+'#list/ch'+n,'primary')}${n===8?next('NPC 精讲','#npc'):n>=4?next('对应模板','#templates/'+templates.find(t=>t.ch===n).id):''}</div>
    <div class="toc">${ls.map((s,i)=>`<a href="#${key}/l${i}">${s.title}</a>`).join('')}</div>
    ${ls.map((s,i)=>`<article data-index="l${i}" class="lecture"><h2>${esc(s.title)}</h2><p class="abstract">${esc(s.lead)}</p>${s.parts.map(([t,body])=>`<h3>${esc(t)}</h3>${body}`).join('')}<p class="sources">${esc(s.ref)}</p></article>`).join('')}
    <div class="section-title"><h2>本章练习</h2>${next('查看全部',bank+'#list/ch'+n)}</div>${related(qs.slice(0,4).map(q=>q.id))}`;
@@ -281,7 +348,7 @@ function guide(key,target){
   const proof=key==='npc'&&target.startsWith('r-')&&document.getElementById(target);
   const block=proof?proof.closest('details'):main.querySelector('[data-index="'+target+'"]');
   if(block){block.open=true;(proof||block).scrollIntoView({block:'start'})}
- }else if(page==='npc'||page==='templates')$('.paper').open=true;
+ }else if(page==='npc')$('.paper').open=true;
  sidebar();
 }
 let listState={group:'all',src:'all',kind:'all'},activeQ=null,filtered=[],choice=[],revealed=false;
@@ -354,6 +421,7 @@ function renderQ(){
  ${ops?`<div class="options">${ops}</div>`:`<textarea aria-label="我的作答" class="draft" placeholder="在这里写思路或答案，草稿仅保存在本机…" rows="4">${esc(drafts[q.id])}</textarea>`}
  <div class="actions">${revealed?`<button class="secondary" data-retry>重新作答</button>`:`${auto?`<button class="primary" data-submit ${choice.length?'':'disabled'}>提交答案</button>`:''}<button class="${auto?'plainlink':'primary'}" data-reveal>${auto?'直接看解析':'查看参考解答'}</button>`}
  ${hasGrade?`<span class="grade ${state(q)}">${mem.ok?'✓ 已掌握':'待复习'}</span>`:''}
+ ${examScripts[q.id]?next('卷面示范',here+'#templates/a'+q.id):''}
  <a class="plainlink revisit" href="${needle?topicJump(q):here+'#ch'+q.topic}">${icon('book',16)} 回看${needle?'NPC 精讲':'知识点'}</a></div>
  ${revealed?`<div class="solution"><div class="answerline" role="status">${auto&&mem?.choice?mem.ok?'回答正确 · ':'再看一遍 · ':''}${auto?'参考答案　'+q.answer:q.options?'本题有歧义，建议按条件讨论':esc(q.answer)}</div>
  ${q.solution.map(v=>`<p class="${v.startsWith('课件定位')?'sources':''}">${esc(v)}</p>`).join('')}
@@ -378,7 +446,8 @@ const index=[
  ['templates','大题模板','标准答题 思路',here+'#templates'],
  ['npc','NPC 精讲','NP 完全性 多项式归约',here+'#npc'],
  ...lectures.map((x,i)=>['课程 · '+titles[x.topic],x.title,x.parts.flat().join(' ').replace(/<[^>]+>/g,''),here+'#ch'+x.topic+'/l'+lectures.slice(0,i).filter(s=>s.topic===x.topic).length]),
- ...templates.map((x,i)=>['答题模板',x[1],x.flat(3).join(' '),here+'#templates/t'+i]),
+ ...templates.map(x=>['考试模板',x.title,[x.label,titles[x.ch],x.caution,x.lines.flat().join(' ')].join(' '),here+'#templates/'+x.id]),
+ ...Object.keys(examScripts).map(id=>{const q=questions.find(z=>z.id===id);return ['卷面示范',src(q)+' '+q.title,[essayNames[id],q.prompt,examScripts[id].flat().join(' ')].join(' '),here+'#templates/a'+id]}),
  ...npcMap.map(q=>['问题',q.name+' '+q.abbr,[q.label,q.ask,q.example,q.trap,q.verify].join(' '),here+'#npc/'+q.id]),
  ...npcMap.slice(1).map(q=>['规约',nm(q.parent).label+' → '+q.label,['归约 规约',nm(q.parent).name,q.name,q.idea,q.build,q.worked,q.forward,q.backward].join(' '),here+'#npc/r-'+q.id]),
  ...[...npc,subsetShortcut].map(x=>['NPC 精讲',x.title,JSON.stringify(x.blocks),here+'#npc/'+x.id]),
@@ -435,9 +504,15 @@ document.addEventListener('click',async e=>{
   const all=!!$('main details:not([open])');
   $$('main details').forEach(el=>el.open=all);b.textContent=all?'收起全部':'展开全部'
  }
+ if('clearfields' in d){
+  const cells=[...b.closest('.answer-sheet').querySelectorAll('.gaptext')];
+  if(!cells.some(el=>el.hasAttribute('data-filled')))return toast('当前已是原模板');
+  if(!window.confirm('清除这一份模板中填写的内容，恢复为原句？'))return;
+  cells.forEach(el=>{el.textContent=el.dataset.hint;storeField(el)});toast('已恢复模板')
+ }
  if('copy' in d){
-  const content=b.closest('.inner').querySelector('.copybody');
-  try{await navigator.clipboard.writeText(content.innerText);toast('模板已复制')}
+  const content=b.closest('.answer-sheet').querySelector('.copybody');
+  try{await navigator.clipboard.writeText(content.innerText);toast('卷面正文已复制')}
   catch{let range=document.createRange();range.selectNodeContents(content);getSelection().removeAllRanges();getSelection().addRange(range);toast('已选中模板，可手动复制')}
  }
  if('src' in d){listState.src=d.src;location.hash=listUrl()}

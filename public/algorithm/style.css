@@ -387,3 +387,92 @@ summary i{white-space:nowrap;flex:none}
  .routes,.recall,.atlas-intro,.prooftop a{display:none}
  .reduction h2{font-size:16pt}
 }
+/* Exam answer sheets */
+.sheet-tabs,.sheet-topics,.sheet-heading,.sheet-choice,.fillguide,.sheet-end,.sheet-list>div,.sheet-list span{display:flex;align-items:center}
+.sheet-tabs,.sheet-topics,.sheet-list span,.sheet-choice{flex-wrap:wrap}
+.shelf{border-block:1px solid var(--line);margin:-3px 0 20px}
+.sheet-tabs{gap:34px}
+.sheet-tabs a{color:var(--sub);position:relative;font-weight:580;padding:12px 0}
+.sheet-tabs a.active,.sheet-tabs a:hover{color:var(--brand)}
+.sheet-tabs a.active:after{position:absolute;content:"";inset:auto 0 -1px;height:3px;background:var(--solid);border-radius:5px}
+.sheet-topics{padding:13px 0 14px;border-top:1px solid var(--line);gap:8px}
+.sheet-topics a,.sheet-list span a{font-size:13.5px;padding:5px 13px;border-radius:7px;background:var(--surface);color:var(--text);line-height:21px}
+.sheet-topics a:hover,.sheet-list span a:hover{background:var(--soft);color:var(--brand)}
+.sheet-topics a.active{background:var(--solid);color:white;font-weight:550}
+.answer-sheet{border-radius:14px;border:1px solid var(--line);padding:26px clamp(20px,4%,42px) 12px}
+.sheet-choice{gap:4px 25px;margin:-10px 0 24px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sheet-choice a{font-size:14px;font-weight:550;color:var(--sub);padding:5px 0}
+.sheet-choice small{font-size:12px}
+.sheet-choice a:hover,.sheet-choice a.active{color:var(--brand)}
+.sheet-choice a.active{font-weight:650;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.sheet-heading,.sheet-end{justify-content:space-between;gap:10px}
+.sheet-heading .plainlink{flex:none;font-size:13px}
+.sheet-heading .eyebrow{font-size:13px;letter-spacing:.035em;margin-bottom:6px}
+.sheet-heading h2{font-size:23px}
+.condition{font-size:14.5px;color:var(--text);background:var(--surface);line-height:1.85;padding:13px 17px;border-radius:9px;margin:16px 0}
+.fillguide{font-size:13px;line-height:1.65;color:var(--sub);gap:7px;margin:15px 0}
+.fillguide button{color:var(--brand);flex:none;margin-left:auto}
+.sheet-part{margin:24px 0}
+.sheet-part h3{font-size:17px;font-weight:660;margin:0 0 9px}
+.sheet-part h3 span{margin-left:-.42em;color:var(--brand);font-weight:600}
+.sheet-part p{font-size:16px;color:var(--text);line-height:1.97;margin:7px 0;white-space:pre-wrap}
+.gaptext{color:var(--brand);background:var(--overlay);border-radius:4px;cursor:text;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-break:normal;outline:0}
+.gaptext:hover,.gaptext:focus{background:var(--soft);box-shadow:0 1px 0 var(--wire)}
+.gaptext[data-filled]{color:var(--good);background:var(--goodbg);padding:1px 3px}
+.sheet-tip{color:var(--text);border-top:1px dashed var(--line);padding-top:18px;font-size:14px;line-height:1.8;margin-bottom:19px}
+.sheet-tip b{color:var(--amber);margin-right:10px;font-size:13px}
+.answer-sheet .routes{border-top:1px solid var(--line);padding:15px 0 5px;margin-top:16px}
+.answer-sheet .routes a{font-size:13.5px}
+.sheet-end{margin:18px 0;flex-wrap:wrap}
+.sheet-end a{font-size:13.5px}
+.sheet-list{border:1px solid var(--line);border-radius:12px}
+.sheet-list>div{gap:10px;padding:15px 19px}
+.sheet-list>div+div{border-top:1px solid var(--line)}
+.sheet-list b{width:78px;flex:none;font-size:14px}
+.sheet-list span{gap:7px 10px}
+.script-grid .labels>span+span{border-left:1px solid var(--line)}
+.volumes .answer-sheet{margin-bottom:20px}
+@media(max-width:700px){
+ .sheet-tabs{font-size:14px;justify-content:space-between;gap:0}
+ .sheet-tabs a{padding:10px 0}
+ .shelf{margin-bottom:13px}
+ .sheet-topics{gap:6px;padding:10px 0}
+ .sheet-topics a,.sheet-list span a{font-size:12.5px;padding:4px 9px}
+ .answer-sheet{padding:18px 15px 10px}
+ .sheet-choice{justify-content:flex-start;gap:5px 15px;margin:-8px 0 16px;padding-bottom:10px}
+ .sheet-choice a{font-size:13px}
+ .sheet-choice small{display:none}
+ .sheet-heading h2{font-size:19px;letter-spacing:-.02em}
+ .sheet-heading{align-items:flex-start;position:relative;padding-top:2px}
+ .sheet-heading .eyebrow{font-size:12px;min-height:20px;padding-right:78px;letter-spacing:0;margin-bottom:9px}
+ .sheet-heading .plainlink{position:absolute;right:0;top:-2px;font-size:12px;gap:5px}
+ .condition{margin:12px 0;font-size:14px;padding:10px 12px}
+ .fillguide{font-size:12px;align-items:flex-start;gap:8px}
+ .fillguide svg{display:none}
+ .sheet-part{margin:19px 0}
+ .sheet-part h3{font-size:16px;margin:0 0 6px}
+ .sheet-part p{font-size:15px;line-height:1.88}
+ .sheet-list>div{flex-direction:column;align-items:start;padding:11px 13px}
+ .sheet-list span{gap:6px}
+ .script-grid .gridrow{grid-template-columns:.78fr repeat(3,1.06fr)}
+ .script-grid .gridrow>a,.script-grid .gridrow>span{padding:10px 6px}
+ .sheet-end a,.answer-sheet .routes a{font-size:12.5px}
+ .answer-sheet .routes{gap:10px 16px}
+}
+@media(max-width:390px){
+ .sheet-choice{gap:5px 10px}
+ .sheet-choice a{font-size:12px}
+ .sheet-tabs{font-size:13px}
+ .sheet-choice a span{font-size:11px}
+ .sheet-end{gap:5px}
+}
+@media print{
+ .shelf,.fillguide,.sheet-choice,.sheet-end,.answer-sheet .routes{display:none}
+ .answer-sheet{padding:0;border:0}
+ .volumes .answer-sheet+.answer-sheet{break-before:page}
+ .sheet-part{margin:13px 0}
+ .sheet-part h3{font-size:12pt}
+ .sheet-part p,.sheet-tip,.condition{font-size:11pt;line-height:1.65}
+ .condition{padding:0;margin:9px 0}
+ .gaptext{background:none;color:inherit}
+}
