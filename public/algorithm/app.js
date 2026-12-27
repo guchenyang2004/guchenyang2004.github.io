@@ -93,7 +93,7 @@ function graph(stage=0){
 }
 function demo(stage=0){
  const copy=[['顶点覆盖','选中 B、C、D 就能覆盖全部 9 条边。切到独立集，看看剩下的三个点有什么关系。'],['独立集','换成剩下的 A、E、F。它们之间没有边，否则原来的覆盖就漏了一条边。'],['补图中的团','仍选 A、E、F，把边与非边互换。三个点两两相连，在补图中构成大小为 3 的团。']];
- return `<div class="graph-demo"><div class="graphcopy"><div class="eyebrow">${icon('graph',17)} NPC 归约图解</div><h2>${copy[stage][0]}</h2><p aria-live="polite">${copy[stage][1]}</p>${page==='npc'?next('看归约证明','#npc/graph-trio'):next('进入 NPC 精讲','#npc','primary')}</div><div class="graphpic">${graph(stage)}<div class="switcher" role="group" aria-label="选择图示">${['顶点覆盖','独立集','补图中的团'].map((s,j)=>`<button data-graph="${j}" aria-pressed="${j===stage}">${s}</button>`).join('')}</div></div></div>`
+ return `<div class="graph-demo"><div class="graphcopy"><div class="eyebrow">${icon('graph',17)} NPC 归约图解</div><h2>${copy[stage][0]}</h2><p aria-live="polite">${copy[stage][1]}</p>${page==='npc'?next('回到图谱','#npc'):next('进入 NPC 精讲','#npc','primary')}</div><div class="graphpic">${graph(stage)}<div class="switcher" role="group" aria-label="选择图示">${['顶点覆盖','独立集','补图中的团'].map((s,j)=>`<button data-graph="${j}" aria-pressed="${j===stage}">${s}</button>`).join('')}</div></div></div>`
 }
 function split(model=0){
  const selected=[['v','xz'],['abcd','abcdy'],['vcd','xycd']][model];
@@ -125,9 +125,139 @@ function tpl(i,t){
  let [ch,name,sub,intro,lines,ref]=t;
  return `<details data-index="t${i}" class="paper"><summary><i>${idx(i+1)}</i><span>${esc(name)}<small>${esc(sub)}</small></span>${icon('chevron')}</summary><div class="inner"><div class="note">${intro}</div><div class="copybody">${lines.map(([a,b],k)=>`<h3>${k+1}. ${esc(a)}</h3><p>${esc(b)}</p>`).join('')}</div><div class="actions"><button class="secondary" data-copy>${icon('copy',15)}复制模板</button>${next('复习本章','#ch'+ch)}</div>${related([ref])}</div></details>`
 }
-function npcBlock(s,i){
- const refs=[['24-1-3','23-1-5'],['24-1-5'],['23-1-4','practice-22'],['practice-23','hw2-2'],['23-6','hw2-1'],['24-6'],['hw2-3'],['hw2-4'],['22-6']][i];
- return `<details data-index="${s.id}" class="paper"><summary><i>${idx(i+1)}</i><span>${esc(s.title)}<small>${esc(s.summary)}</small></span>${icon('chevron')}</summary><div class="inner">${s.id==='degree-three'?split():''}${s.blocks.map(b=>`<h3>${esc(b.heading)}</h3>${b.body.map(p=>`<p>${esc(p)}</p>`).join('')}${b.table?table(b.table):''}${b.formula?`<div class="formula">${esc(b.formula)}</div>`:''}${b.takeaway?`<div class="note">${esc(b.takeaway)}</div>`:''}`).join('')}${related(refs)}</div></details>`
+let mapMode='hint';
+function mapBoard(mode='hint'){
+ const wires=npcMap.filter(q=>q.parent).map(q=>{
+  const p=nm(q.parent), y=q.y*90, start=p.x+Math.sign(q.x-p.x)*Math.min(44,Math.abs(q.x-p.x)*.28);
+  const d=`M${start} ${y-18} C${start} ${y+3} ${q.x} ${y-6} ${q.x} ${y+11}`;
+  return `<a class="edge" href="#npc/r-${q.id}" aria-label="${p.label} 到 ${q.label} 的规约"><title>${p.label} → ${q.label} · ${q.trick}</title><path class="hit" d="${d}"/><path class="line" d="${d}"/></a>`;
+ }).join('');
+ const nodes=npcMap.map(q=>`<a class="node" data-node="${q.id}" style="left:${q.x/10}%;top:${q.y*20+10}%" href="#npc/${mode==='trick'&&q.parent?'r-':''}${q.id}" title="${q.name} · ${q.abbr}"><b>${q.label}</b><span>${q[mode]}</span></a>`).join('');
+ return `<section class="atlas" aria-label="14 个问题和 13 条规约"><div class="atlas-top"><span class="eyebrow">${icon('graph',17)} 规约关系图</span>
+ <div class="switcher" role="group" aria-label="切换图中提示">${['hint','trick'].map((k,j)=>`<button data-map="${k}" aria-pressed="${mode===k}">${['看题意','看构造'][j]}</button>`).join('')}</div></div>
+ <div class="tree"><svg viewBox="0 0 1000 450" preserveAspectRatio="none" aria-label="选择箭头直接读规约证明">${wires}</svg>${nodes}</div>
+ <div class="tree-foot"><b>X → Y</b><span>表示 X ≤ₚ Y。把已知难题 X 变成 Y，证明 Y 也难。</span></div></section>`;
+}
+function truthTable(bits=5){
+ const flag=[1,2,4].map(i=>!!(i&bits)),[x,y,z]=flag;
+ const clause=(s,on)=>`<b class="${on?'yes':'no'}">(${s}) ${on?'✓':'×'}</b>`;
+ return `<div class="lab logic"><div class="lab-top"><b>试着切换变量</b><div class="switcher">${flag.map((on,i)=>`<button data-bits="${bits^(1<<i)}" data-var="${i}" aria-pressed="${on}">${'xyz'[i]} ${on?'真':'假'}</button>`).join('')}</div></div>
+ <div class="clauses" aria-live="polite">${clause('x ∨ y',x||y)} ∧ ${clause('¬x ∨ z',!x||z)}</div>
+ <div class="lab-note">${(x||y)&&(!x||z)?'两个括号都成立，这套赋值可行。':!x&&!y?'x 和 y 都是假，第一个子句未满足。':'x 为真时 ¬x 为假，还得让 z 为真。'}</div></div>`;
+}
+function labTabs(tag,caption,options,current,mask=null){
+ return `<div class="lab-top"><b>${caption}</b><div class="switcher">${options.map((v,i)=>`<button data-${tag}="${mask===null?i:mask^(1<<i)}" aria-pressed="${mask===null?i===current:!!(mask&(1<<i))}">${v}</button>`).join('')}</div></div>`;
+}
+function triangleLab(model=0){
+ const dots=[[46,62],[100,154],[155,62],[261,62],[316,154],[371,62]];
+ const off=model===0?'AE':model===1?'AD':'CF';
+ const edges=['AB','BC','AC','DE','EF','DF','AD','CF'];
+ const draw=([a,b],i)=>{
+  const miss=off.includes(a)&&off.includes(b);
+  let d=`M${dots['ABCDEF'.indexOf(a)]}L${dots['ABCDEF'.indexOf(b)]}`;
+  if(i>5)d=i===6?'M46 62C66 -11 231 -11 261 62':'M155 62C185 140 351 140 371 62';
+  return `<path d="${d}" stroke="var(--${miss?'bad':i>5?'amber':'wire'})" stroke-width="${miss?4:2.4}" fill="none" ${i>5?'stroke-dasharray="6 4"':''}/>`;
+ };
+ return `<div class="lab">${labTabs('tri','试着留两个点',['A、E','A、D','C、F'],model)}
+ <svg class="tri" viewBox="0 0 417 187" role="img" aria-label="两个子句三角形 ABC 和 DEF，虚线连接互相矛盾的文字。">${edges.map(draw).join('')}${dots.map(([x,y],i)=>{
+  const l='ABCDEF'[i],on=!off.includes(l);
+  return `<g transform="translate(${x},${y})"><circle r="24" stroke="var(--${on?'solid':'wire'})" stroke-width="2" fill="var(--${on?'solid':'paper'})"/><text font-size="14" font-weight="600" fill="${on?'white':'var(--ink)'}" y="5" text-anchor="middle">${l} ${['x','y','z','¬x','y','¬z'][i]}</text></g>`;
+ }).join('')}</svg><div class="lab-note">蓝点已选入覆盖，空心点留在外面。虚线是冲突边。</div>
+ <div aria-live="polite" class="verdict ${model?'no':'yes'}">${['✓ 留下 x 和 y。两个文字能同时为真，所有边均被覆盖。','× 遗漏了 AD。x 和 ¬x 不可能同时为真。','× 遗漏了 CF。z 和 ¬z 不可能同时为真。'][model]}</div></div>`
+}
+function detourLab(mode=0){
+ const pos=mode<2,toRight=mode%2===0,ok=pos===toRight;
+ const pass=pos?'M153 94 L196 53 M224 53 L267 94':'M267 94 L224 53 M196 53 L153 94';
+ const direct=['M48 114H112','M298 114H362',...ok?[]:['M162 114H246']];
+ const line=(d,hot=true)=>`<path d="${d}" fill="none" stroke="var(--${hot?'brand':'wire'})" stroke-width="${hot?3:1.8}" ${hot?'':'stroke-dasharray="4 4"'} marker-end="url(#dir${hot?1:0})"/>`;
+ return `<div class="lab">${labTabs('row','文字与行走方向',['x →','x ←','¬x →','¬x ←'],mode)}
+ <svg class="tri" viewBox="0 0 420 152" role="img" aria-label="子句点在同一行的 a 与 b 之间形成单向绕行。"><defs>${[0,1].map(i=>`<marker id="dir${i}" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--${i?'brand':'wire'})"/></marker>`).join('')}</defs>
+ <path d="M30 114H390" stroke="var(--line)" stroke-width="2.5"/>
+ ${pass.split(' M').map((d,i)=>line((i?'M':'')+d,ok)).join('')}
+ ${toRight?direct.map(d=>line(d)).join(''):['M372 114H308','M122 114H58',...ok?[]:['M258 114H174']].map(d=>line(d)).join('')}
+ ${[[32,114,'g'],[138,114,'a'],[282,114,'b'],[388,114,'h'],[210,36,'Cⱼ']].map(([x,y,l],i)=>`<g transform="translate(${x},${y})"><circle r="${i===0||i===3?16:23}" fill="var(--${i===4&&ok?'solid':'paper'})" stroke="var(--wire)" stroke-width="2"/><text text-anchor="middle" fill="${i===4&&ok?'#fff':'var(--ink)'}" font-size="18" y="6">${l}</text></g>`).join('')}</svg>
+ <div class="lab-note">正文字 x 允许从 a 绕到 b，负文字 ¬x 允许从 b 绕到 a。</div>
+ <div aria-live="polite" class="verdict ${ok?'yes':'no'}">${toRight?'向右走，x 为真':'向左走，x 为假'}。${ok?'可以顺路经过 Cⱼ。':'绕行箭头反了，必须直走，让其他真文字负责 Cⱼ。'}</div></div>`;
+}
+function subsetLab(mask=5){
+ const picked=[1,2,4].filter(v=>v&mask),a=+(mask&1),b=+!!(mask&2),c=+!!(mask&4);
+ const count=[a,a+b,b+c],digits=['110','011','001'],success=count.every(n=>n===1);
+ return `<div class="lab">${labTabs('cover','选子集，观察每一位',['甲乙','乙丙','丙'],0,mask)}
+ <div class="digits">${['甲','乙','丙'].map((s,i)=>`<div><span>${s}</span><b class="${count[i]===1?'yes':'no'}">${count[i]}</b></div>`).join('')}</div>
+ <div class="lab-note">四进制　${picked.length?picked.map(v=>digits[Math.log2(v)]).join(' + '):'000'} = ${count.join('')}</div>
+ <div class="verdict ${success?'yes':'no'}" aria-live="polite">${success?'每列都是 1。恰好覆盖了三个元素。':count.map((v,i)=>v===1?'':'甲乙丙'[i]+(v===0?'没有被覆盖':'被重复覆盖')).filter(Boolean).join('，')+'。'}</div></div>`;
+}
+function machineLab(mask=3){
+ const vs=[2,3,4],picked=vs.filter((_,i)=>mask&(1<<i)),rest=vs.filter((_,i)=>!(mask&(1<<i)));
+ const t=picked.reduce((s,v)=>s+v,0);
+ const bar=(tag,items)=>{
+  const sum=items.reduce((s,v)=>s+v,0);
+  return `<div class="timebar"><b>${tag}</b><div>${items.map(v=>`<span style="width:${100*v/23}%">${v}</span>`).join('')}</div><em class="${sum>18?'no':sum===18?'yes':''}">${sum} / 18</em></div>`;
+ };
+ return `<div class="lab">${labTabs('job','哪些原数和 13 同机？',vs,0,mask)}
+ <div class="timelines">${bar('甲',[13,...picked])}${bar('乙',[14,...rest])}</div>
+ <div class="lab-note">虚线是截止时间 18。选中的任务在甲，其余在乙。</div>
+ <div class="verdict ${t===5?'yes':'no'}" aria-live="polite">甲机分到的原数之和为 ${t}。${t===5?'两边刚好填满，子集和等于 5。':`${t>5?'甲':'乙'}机超时 ${Math.abs(5-t)}，调度不可行。`}</div></div>`;
+}
+function tourLab(mode=0){
+ let pts=[[40,30],[240,30],[240,150],[40,150]],order=mode?'01320':'01230';
+ let lines='';
+ for(let x=0;x<4;x++)for(let y=x+1;y<4;y++){
+  const hot=order.includes(''+x+y)||order.includes(''+y+x),diag=y-x===2;
+  lines+=`<path d="M${pts[x]}L${pts[y]}" stroke="var(--${!hot?'line':diag?'bad':'brand'})" stroke-width="${hot?3.6:2.3}" ${diag?'stroke-dasharray="6 4"':''}/>`;
+ }
+ return `<div class="lab">${labTabs('tour','四城旅行',['沿外围走','走对角线'],mode)}
+ <svg class="tour" viewBox="0 0 280 180" aria-label="外围四条边费用为一，两条对角线费用为二。" role="img">${lines}${pts.map(([x,y],j)=>`<circle cx="${x}" cy="${y}" r="18" stroke="var(--wire)" stroke-width="2" fill="var(--paper)"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="var(--ink)" font-size="17">${'ABCD'[j]}</text>`).join('')}</svg>
+ <div class="lab-note">实线为原有边，费用 1。虚线为补上的边，费用 2。</div><div class="verdict ${mode?'no':'yes'}" aria-live="polite">${mode?'A → B → D → C → A　1+2+1+2 = 6，超出预算。':'A → B → C → D → A　1+1+1+1 = 4，恰好达标。'}</div></div>`;
+}
+function nm(id){return npcMap.find(q=>q.id===id)}
+function studySteps(q,i){
+ const prev=nm(q.parent),name=prev?prev.label+' → '+q.label:'箭头的含义与证明顺序';
+ const ps=s=>s.split('\n').map(t=>`<p>${esc(t)}</p>`).join('');
+ const lesson=(head,s)=>`<h3>${head}</h3>${ps(s)}`;
+ const demos={vc:triangleLab,subset:subsetLab,machines:machineLab,dhc:detourLab,tsp:tourLab};
+ const onward=npcMap.filter(o=>o.parent===q.id);
+ const also={sat:['certificates','NP 验证怎么写'],exact:['cover-sets','集合覆盖与击中集'],subset:['sat-subset','3-SAT 直接规约到子集和'],vc:['degree-three','2024 秋拆点证明'],is:['sat-is','课件的 3-SAT → IS'],clique:['graph-trio','换点和换边图解'],hc:['bridges','2022 秋游桥'],knapsack:['cost-bounds','门槛的用法'],'3sat':['sat-is','3-SAT → IS']}[q.id];
+ const appendix=also?`<a class="plainlink" href="#npc/${also[0]}">${also[1]} ${icon('right',14)}</a>`:'';
+ return `<details class="paper concept" data-index="${q.id}">
+ <summary><i>${idx(i+1)}</i><span>${q.name} <em>${q.abbr}</em><small>${name}${prev?'　·　'+q.trick:''}</small></span>${icon('chevron')}</summary>
+ <div class="inner"><div class="studytext">${ps(q.ask)}${q.terms?table(q.terms):''}<div class="casebox"><b>举个例子</b>${ps(q.example)}</div>
+ ${q.id==='sat'?truthTable():''}${lesson('怎样证明它属于 NP',q.verify)}<div class="pitfall"><b>易错点</b>${esc(q.trap)}</div></div>
+ <section class="reduction" id="r-${q.id}"><div class="prooftop"><span>${prev?'规约证明':'从这里开始'}</span><a href="#npc">${icon('graph',15)} 回到图谱</a></div>
+ <h2>${prev?`${prev.label} ≤ₚ ${q.label}`:'SAT 为什么在最上面'}</h2>
+ <div class="note">${q.idea}</div>
+ ${prev?`<div class="recall"><a href="#npc/${q.parent}">回顾 ${prev.label}</a><a href="#npc/${q.id}">回顾 ${q.name}</a></div>`:''}
+ ${lesson(prev?'怎么构造新实例':'怎样读箭头',q.build)}
+ <div class="casebox"><b>${prev?'把一个例子走完':'最短的一条规约'}</b>${ps(q.worked)}</div>
+ ${demos[q.id]?demos[q.id]():''}
+ ${lesson('正向 · 原题有解 ⇒ 新题有解',q.forward)}
+ ${lesson('反向 · 新题有解 ⇒ 原题有解',q.backward)}
+ ${lesson('构造复杂度',q.cost)}
+ ${prev?`<p class="qed">综上，${prev.label} ≤ₚ ${q.label}。已知 ${prev.label} 是 NP 完全问题，故 ${q.name} 的判定版为 NP 难。结合上面的多项式验证，它是 NP 完全问题。</p>`:''}
+ <div class="note"><strong>考场速记</strong>${esc(q.tip)}</div>
+ ${q.ref?`<div class="sub origin">相关课件　${q.ref}</div>`:''}</section>
+ <div class="routes">${onward.map(p=>next(p.label,'#npc/'+p.id,'secondary')).join('')}${appendix}<a class="plainlink mapback" href="#npc">${icon('graph',15)} 回到图谱</a></div>
+ </div></details>`;
+}
+function mapPage(tools,mode){
+ const more=[...npc,subsetShortcut];
+ let num=0;
+ const group=(heading,ids,link='')=>`<div class="section-title"><h2>${heading}</h2>${link}</div><section class="stack">${ids.map(id=>{let i=more.findIndex(s=>s.id===id);return npcBlock(more[i],i,++num)}).join('')}</section>`;
+ return title('NPC 精讲','14 个问题 / 13 条规约 / 3 道历年大题',tools)+
+ `<div class="atlas-intro"><span>点题名看定义和例子，点箭头看双向证明。</span><a href="#npc/reductions">NPC 证明模板 ${icon('right',14)}</a></div>`+
+ mapBoard(mode)+
+ `<div class="fastlane"><b>历年大题</b><a href="#npc/degree-three">2024 限度数 VC</a><a href="#npc/cover-sets">2023 击中集</a><a href="#npc/bridges">2022 游桥</a></div>
+ <div class="section-title"><h2>逐题详解</h2>${next('先分清 P、NP、NPC','#npc/certificates')}</div>
+ <p class="preamble">图中每条箭头都表示多项式时间规约，也叫归约。以下统一讨论判定版。比如背包问“价值能否达到 V”，求最大价值的优化版则称为 NP 难。</p>
+ <section class="stack" id="concept-list">${npcMap.map(studySteps).join('')}</section>`+
+ group('概念和考卷写法',['certificates','dictionary','reductions'],next('专项练习',bank+'#list/ch8'))+
+ group('课件里的其他常见规约',['graph-trio','sat-is','sat-subset','cost-bounds'])+
+ group('把规约用在期末大题里',['degree-three','cover-sets','bridges'])+
+ `<div class="routes"><a class="plainlink" href="#npc">${icon('graph',16)} 回到图谱</a></div>`;
+}
+function npcBlock(s,i,number){
+ const refs=[['24-1-3','23-1-5'],['24-1-5'],['23-1-4','practice-22'],['practice-23','hw2-2'],['23-6','hw2-1'],['24-6'],['hw2-3'],['hw2-4'],['22-6'],[]][i];
+ return `<details data-index="${s.id}" class="paper"><summary><i>${idx(number)}</i><span>${esc(s.title)}<small>${esc(s.summary)}</small></span>${icon('chevron')}</summary><div class="inner">${s.id==='degree-three'?split():s.id==='graph-trio'?demo():''}${s.blocks.map(b=>`<h3>${esc(b.heading)}</h3>${b.body.map(p=>`<p>${esc(p)}</p>`).join('')}${b.table?table(b.table):''}${b.formula?`<div class="formula">${esc(b.formula)}</div>`:''}${b.takeaway?`<div class="note">${esc(b.takeaway)}</div>`:''}`).join('')}${related(refs)}</div></details>`
 }
 function guide(key,target){
  page=key;
@@ -136,8 +266,7 @@ function guide(key,target){
  if(key==='templates'){
   main.innerHTML=title('大题答题模板','从题干认出方法，按步骤写清算法、正确性与复杂度。',tools)+`<div class="stack">${templates.map((t,i)=>tpl(i,t)).join('')}</div>`;
  }else if(key==='npc'){
-  main.innerHTML=title('NPC 精讲','先会验答案，再学构造和双向证明。',tools)+demo()+
-   `<div class="toc chapter-jump"><a href="#npc/certificates">01 求解与验证</a><a href="#npc/dictionary">02 问题词典</a><a href="#npc/reductions">03 证明模板</a><a href="#npc/cover-sets">2023 击中集</a><a href="#npc/degree-three">2024 拆点证明</a></div>`+`<div class="section-title"><h2>九节学会归约</h2>${next('专项练习',bank+'#list/ch8')}</div><section class="stack">${npc.map(npcBlock).join('')}</section>`;
+  main.innerHTML=mapPage(tools,mapMode);
  }else if(/^ch[1-8]$/.test(key)){
   const qs=sorted.filter(q=>q.topic===n),ls=lectures.filter(x=>x.topic===n);
   main.innerHTML=title(idx(n)+'　'+titles[n],ls.length+' 讲课件　/　'+qs.filter(x=>x.year).length+' 道真题　/　'+qs.length+' 道章节练习',`<button class="secondary" data-seen="${n}">${seen.has(n)?'✓ 已复习':'标为已复习'}</button>${printBtn}`)+
@@ -149,8 +278,9 @@ function guide(key,target){
  }else{page='home';main.innerHTML=home()}
  main.insertAdjacentHTML('beforeend',info);
  if(target&&/^[a-z0-9-]+$/.test(target)){
-  const block=main.querySelector('[data-index="'+target+'"]');
-  if(block){block.open=true;block.scrollIntoView({block:'start'})}
+  const proof=key==='npc'&&target.startsWith('r-')&&document.getElementById(target);
+  const block=proof?proof.closest('details'):main.querySelector('[data-index="'+target+'"]');
+  if(block){block.open=true;(proof||block).scrollIntoView({block:'start'})}
  }else if(page==='npc'||page==='templates')$('.paper').open=true;
  sidebar();
 }
@@ -249,7 +379,9 @@ const index=[
  ['npc','NPC 精讲','NP 完全性 多项式归约',here+'#npc'],
  ...lectures.map((x,i)=>['课程 · '+titles[x.topic],x.title,x.parts.flat().join(' ').replace(/<[^>]+>/g,''),here+'#ch'+x.topic+'/l'+lectures.slice(0,i).filter(s=>s.topic===x.topic).length]),
  ...templates.map((x,i)=>['答题模板',x[1],x.flat(3).join(' '),here+'#templates/t'+i]),
- ...npc.map(x=>['NPC 精讲',x.title,JSON.stringify(x.blocks),here+'#npc/'+x.id]),
+ ...npcMap.map(q=>['问题',q.name+' '+q.abbr,[q.label,q.ask,q.example,q.trap,q.verify].join(' '),here+'#npc/'+q.id]),
+ ...npcMap.slice(1).map(q=>['规约',nm(q.parent).label+' → '+q.label,['归约 规约',nm(q.parent).name,q.name,q.idea,q.build,q.worked,q.forward,q.backward].join(' '),here+'#npc/r-'+q.id]),
+ ...[...npc,subsetShortcut].map(x=>['NPC 精讲',x.title,JSON.stringify(x.blocks),here+'#npc/'+x.id]),
  ...sorted.map(q=>[src(q),q.title,[titles[q.topic],q.type,q.prompt,...(q.options||[]),q.answer,...q.solution].join(' '),qlink(q.id)])
 ];
 dialog.innerHTML=`<div class="searchbar">${icon('find',22)}<input type="search" aria-label="搜索全站" placeholder="搜索知识点、题目或答题模板" autofocus><button class="icon" id="endsearch" aria-label="关闭搜索">${icon('close')}</button></div><div class="results"></div>`;
@@ -283,13 +415,19 @@ document.addEventListener('click',async e=>{
  if(a){
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   if(a.closest('#side'))menu();
-  if(a.hash&&a.href===location.href){e.preventDefault();route()}
+  if((a.hash&&a.href===location.href)||(a.getAttribute('href')?.startsWith('#npc/')&&a.getAttribute('href')===location.hash)){e.preventDefault();route()}
   return;
  }
  let b=e.target.closest('button');if(!b||b.disabled)return;
  let d=b.dataset;
  if('menu' in d)menu(true);
  if('print' in d)window.print();
+ if('map' in d){mapMode=d.map;$('.atlas').outerHTML=mapBoard(mapMode);$('[data-map="'+mapMode+'"]').focus({preventScroll:true})}
+ for(const [tag,make] of Object.entries({bits:truthTable,tri:triangleLab,row:detourLab,cover:subsetLab,job:machineLab,tour:tourLab})){
+  if(!(tag in d))continue;
+  const lab=b.closest('.lab'),j=[...lab.querySelectorAll('button')].indexOf(b),container=lab.parentElement;
+  lab.outerHTML=make(+d[tag]);container.querySelectorAll('.lab button')[j].focus({preventScroll:true});
+ }
  if('graph' in d){$('.graph-demo').outerHTML=demo(+d.graph);$('[data-graph="'+d.graph+'"]').focus({preventScroll:true})}
  if('split' in d){$('.splitdemo').outerHTML=split(+d.split);$('[data-split="'+d.split+'"]').focus({preventScroll:true})}
  if('seen' in d){let n=+d.seen;seen.has(n)?seen.delete(n):seen.add(n);write('seen',[...seen]);sidebar();b.textContent=seen.has(n)?'✓ 已复习':'标为已复习'}

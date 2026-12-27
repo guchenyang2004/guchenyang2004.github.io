@@ -276,3 +276,114 @@ summary i{white-space:nowrap;flex:none}
  .filter-fields{display:grid;grid-template-columns:45px 1fr 69px 77px}
  .filter-fields select{max-width:100%;font-size:12px}
 }
+
+/* Chapter eight — the decision problems and their reductions */
+.atlas-intro,.atlas-top,.fastlane,.routes,.prooftop,.lab-top,.timebar,.tree-foot,.recall,.prooftop a,.atlas-intro a{display:flex;align-items:center;gap:10px}
+.atlas-intro,.prooftop,.atlas-top,.lab-top{justify-content:space-between}
+.atlas-intro{color:var(--text);margin:-5px 0 14px;font-size:14px}
+.atlas-intro a,.prooftop a,.recall a,.fastlane a{color:var(--brand);font-weight:540;font-size:13.5px;gap:6px}
+.atlas-intro a:hover,.prooftop a:hover,.recall a:hover,.fastlane a:hover{text-decoration:underline;text-underline-offset:4px}
+.atlas{position:relative;isolation:isolate;border:1px solid color-mix(in srgb,var(--wire) 33%,var(--line));border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--overlay) 60%,var(--paper))}
+.atlas:before{position:absolute;content:"";inset:0;z-index:-1;background:radial-gradient(color-mix(in srgb,var(--wire) 34%,transparent) .8px,transparent .95px) 50% 50%/16px 16px;mask-image:linear-gradient(180deg,transparent,#222 18%,#222 80%,transparent)}
+.atlas-top{padding:18px 24px 0}
+.atlas-top .eyebrow{font-size:14px}
+.tree{position:relative;height:432px;margin:0 0 6px}
+.tree svg{position:absolute;width:100%;height:100%;display:block;inset:0}
+.edge{color:var(--wire);cursor:pointer}
+.edge path{fill:none;stroke:currentColor;vector-effect:non-scaling-stroke}
+.edge .line{stroke-width:1.9}
+.edge .hit{stroke-width:22;stroke-linecap:round;stroke:transparent;pointer-events:stroke}
+.edge:hover,.edge:focus{color:var(--brand)}
+.edge:hover .line,.edge:focus .line{stroke-width:3.5}
+.node{--tone:var(--brand);text-align:center;position:absolute;transform:translate(-50%,-50%);height:12.44%;width:min(19.6%,146px);display:flex;flex-direction:column;justify-content:center;background:var(--paper);border:1px solid color-mix(in srgb,var(--tone) 38%,var(--line));border-radius:10px;line-height:1.42;box-shadow:0 2px 3px #15245d08;white-space:nowrap}
+.node[data-node=exact],.node[data-node=subset],.node[data-node=machines],.node[data-node=knapsack],.node[data-node=bins]{--tone:var(--good)}
+.node[data-node=maxsat]{--tone:var(--amber)}
+.node[data-node=dhc],.node[data-node=hc],.node[data-node=tsp]{--tone:color-mix(in srgb,var(--brand) 62%,#c24198)}
+.node b{font-weight:660;color:var(--tone);font-size:15px}
+.node span{font-size:12.5px;color:var(--sub);margin-top:1px}
+.node:not([data-node=sat]):before{content:"";pointer-events:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 1px);border:5px solid transparent;border-top:7px solid var(--wire);border-bottom:0}
+.node[data-node=sat]{background:var(--solid);border-color:var(--solid);box-shadow:0 3px 10px #22348619}
+.node[data-node=sat] b,.node[data-node=sat] span{color:white}
+.node:not([data-node=sat]):hover,.node:focus-visible{background:color-mix(in srgb,var(--tone) 6%,var(--paper));border-color:var(--tone)}
+.node[data-node=sat]:hover,.node[data-node=sat]:focus-visible{background:#263faa}
+.node:hover,.node:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 11%,transparent)}
+.tree-foot{padding:13px 24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--text);background:var(--paper)}
+.tree-foot b{flex:none;font-size:14px;color:var(--brand)}
+.fastlane{gap:12px 28px;flex-wrap:wrap;margin:16px 0 0;font-size:14px}
+.preamble{color:var(--text);font-size:14px;margin:-2px 0 16px}
+.concept summary em{margin-left:6px;color:var(--sub);font-size:14px;font-style:normal;font-weight:500}
+.concept .inner{padding:0 clamp(16px,4%,44px) 20px}
+.pitfall,.casebox{border-radius:9px;background:var(--surface);padding:13px 18px;margin:15px 0}
+.pitfall{font-size:14px;line-height:1.85;background:transparent;padding:0}
+.pitfall b,.casebox b{color:var(--brand);font-weight:650;font-size:14px}
+.pitfall b{color:var(--amber);margin-right:10px}
+.casebox p{margin:4px 0}
+.reduction{margin-top:28px;padding:24px 0 0;border-top:1px solid var(--line)}
+.prooftop span{color:var(--brand);font-size:13px;letter-spacing:.07em;font-weight:620}
+.reduction h2{font-size:24px;margin:6px 0}
+.recall{flex-wrap:wrap;margin-top:-4px;gap:6px 18px}
+.routes{flex-wrap:wrap;margin-top:22px;gap:12px 22px}
+.mapback{margin-left:auto}
+.origin{margin-top:14px}
+.lab{background:var(--nav);border:1px solid var(--line);border-radius:12px;padding:16px 22px;margin:20px auto;text-align:center}
+.lab-top{flex-wrap:wrap;margin-bottom:12px}
+.lab-top>b{font-size:14px;color:var(--ink);font-weight:620}
+.lab .tri,.lab .tour{display:block;margin:12px auto;width:min(100%,425px)}
+.lab .tour{width:min(100%,270px)}
+.lab-note{font-size:13.5px;line-height:1.7;color:var(--sub)}
+.lab .verdict{font-size:14px;line-height:1.7;margin-top:8px;font-weight:560}
+.digits,.digits>div{display:flex;justify-content:center;gap:14px}
+.digits{margin:16px auto;gap:6px}
+.digits>div{font-size:13px;align-items:center;flex-direction:column;gap:3px;color:var(--sub)}
+.digits b{font:600 20px/36px var(--mono);width:52px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.lab .yes{color:var(--good)}
+.lab .no{color:var(--bad)}
+.clauses{display:flex;align-items:center;justify-content:center;gap:15px;margin:20px 0 12px;color:var(--sub)}
+.clauses b{font-size:17px;background:var(--goodbg);padding:7px 14px;border-radius:6px;font-weight:590}
+.clauses .no{background:var(--badbg)}
+.timelines{max-width:590px;margin:20px auto}
+.timebar{margin:10px 0}
+.timebar>div{display:flex;flex:1;position:relative;gap:0;background:var(--line);border-radius:6px}
+.timebar>div:after{position:absolute;content:"";border-right:2px dashed var(--bad);top:-5px;bottom:-5px;left:calc(78.26087% - 1px)}
+.timebar span{font-size:14px;line-height:32px;background:var(--soft);color:var(--brand);box-shadow:inset 0 0 0 1px var(--wire);border-radius:5px;font-weight:600}
+.timebar span:first-child{background:var(--solid);color:white;box-shadow:none}
+.timebar em{font-size:13px;font-weight:620;font-style:normal;min-width:48px}
+@media(max-width:700px){
+ .atlas-intro{font-size:13px;flex-wrap:wrap;gap:6px 14px;margin-top:0}
+ .atlas-intro a{font-size:12.5px}
+ .atlas-top{padding:13px 13px 0}
+ .tree{height:362px;margin:6px 0}
+ .node{width:20.9%;border-radius:8px}
+ .node b{font-size:13.5px}.node span{font-size:11px}
+ .node[data-node=sat],.node[data-node=exact],.node[data-node=subset],.node[data-node="3sat"],.node[data-node=maxsat]{width:26.4%}
+ .tree-foot{padding:12px 14px;font-size:12.5px;align-items:baseline;gap:7px}
+ .tree-foot b{font-size:12px}
+ .fastlane{gap:5px 13px;font-size:13px}.fastlane b{width:100%}.fastlane a{font-size:12.5px}
+ .concept summary em{font-size:12px;margin-left:3px}
+ .concept .inner{padding:0 14px 15px}
+ .casebox{padding:12px 13px}
+ .lab{padding:13px 10px}.lab-top{gap:9px}
+ .lab-note,.lab .verdict{font-size:13px}
+ .clauses{gap:7px}.clauses b{font-size:15px;padding:6px 10px}
+ .timebar{gap:5px;font-size:13px}
+ .reduction h2{font-size:20px}
+ .reduction{margin-top:18px;padding-top:18px}
+ .routes{gap:10px 16px}.routes a{font-size:13px}
+ .atlas-top .eyebrow{font-size:13px}
+}
+@media(max-width:425px){
+ .node b{font-size:12px}.node span{font-size:10.5px}
+ .node[data-node=maxsat] b{font-size:11.5px}
+ .lab .switcher button{padding-inline:7px}
+}
+@media(max-width:370px){
+ .node b,.node[data-node=maxsat] b{font-size:11px}.node span{font-size:10px}
+ .timebar span{font-size:11px}
+}
+@media print{
+ .atlas,.lab,.casebox,.timebar{break-inside:avoid}
+ .node[data-node=sat] b,.node[data-node=sat] span,.timebar span:first-child{color:#111}
+ .node[data-node=sat],.timebar span:first-child{background:#eee}
+ .routes,.recall,.atlas-intro,.prooftop a{display:none}
+ .reduction h2{font-size:16pt}
+}
