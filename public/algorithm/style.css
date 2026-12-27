@@ -175,6 +175,7 @@ math[display=block]{padding:14px;background:var(--nav);border-radius:8px}
 .question h2{margin:10px 0}
 .prompt{white-space:pre-line;margin-bottom:16px;font-size:16px}
 .options{display:grid;gap:10px}
+.option:disabled{opacity:1}
 .option{display:flex;gap:12px;line-height:1.65;text-align:left;padding:11px 16px;min-height:49px;opacity:1}
 .option svg{margin-left:auto}
 .option i{font-style:normal;font-weight:600;font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:6px;width:26px;height:26px;line-height:24px;text-align:center;flex-shrink:0}
@@ -475,4 +476,77 @@ summary i{white-space:nowrap;flex:none}
  .sheet-part p,.sheet-tip,.condition{font-size:11pt;line-height:1.65}
  .condition{padding:0;margin:9px 0}
  .gaptext{background:none;color:inherit}
+}
+/* In-place worked answers in the question bank */
+.bank-mode,.solution .answerline,.solution-notes{display:flex;align-items:center}
+.bank-mode{gap:3px;padding:4px;background:var(--surface);border-radius:10px}
+.bank-mode a{padding:6px 12px;border-radius:7px;font-size:13.5px;font-weight:540;white-space:nowrap;color:var(--sub)}
+.bank-mode a.active{background:var(--paper);box-shadow:0 1px 4px #16205815;color:var(--brand);font-weight:620}
+.bank-mode a:hover{color:var(--brand)}
+.solution{padding-top:22px}
+.solution .answerline{background:transparent;padding:0 0 12px;gap:14px;flex-wrap:wrap;border-radius:0}
+.answerline .eyebrow{font-size:14px;letter-spacing:.015em}
+.answerline .plainlink{margin-left:auto;font-size:13px}
+.answerline .feedback{font-size:13px;font-weight:550}
+.feedback.yes{color:var(--good)}
+.feedback.no{color:var(--bad)}
+.solution .copybody{line-height:1.85;color:var(--text)}
+.written .write-label{font-size:19px;margin:4px 0 11px;color:var(--ink)}
+.written .sheet-part{margin:18px 0 21px}
+.written .sheet-part:first-of-type{margin-top:9px}
+.written .sheet-part h3{margin-bottom:6px;line-height:1.6}
+.written .sheet-part p{margin:5px 0}
+.sheet-part p.eqn{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.12em;font-weight:500;line-height:1.6;background:var(--surface);padding:8px 14px;margin:9px 0;border-radius:7px;color:var(--ink)}
+.solution p.short-response{background:var(--overlay);border-radius:8px;font-size:16px;line-height:1.7;font-weight:580;color:var(--brand);padding:12px 15px;margin:2px 0 20px}
+.written.brief .write-label{font-size:15px}
+.written.brief .sheet-part{margin:5px 0 15px}
+.brief .sheet-part:only-of-type h3{display:none}
+.brief .sheet-part h3{font-size:14px;color:var(--sub)}
+.solution-notes{gap:8px 17px;flex-wrap:wrap;justify-content:flex-end;border-top:1px solid var(--line);padding:14px 0 0;color:var(--muted);font-size:12.5px}
+.solution-notes span{margin-right:auto}
+.solution-notes .plainlink{font-size:13px}
+.solution-notes:empty{display:none}
+.draft-review{background:var(--nav);border-radius:8px}
+.draft-review summary{font-size:14px;padding:11px 15px}
+.draft-review p{white-space:pre-wrap;padding:0 15px 12px;font-size:14px;color:var(--text)}
+@media screen and (max-width:700px){
+ body[data-page="bank"] .title{display:block;position:relative}
+ body[data-page="bank"] .title h1{font-size:22px;padding-right:150px;min-height:34px;display:flex;align-items:center}
+ body[data-page="bank"] .title .headacts{position:absolute;right:0;top:0}
+ .bank-mode{padding:3px;gap:1px}
+ .bank-mode a{font-size:12px;padding:5px 7px}
+ .answerline .eyebrow{font-size:13px;gap:5px}
+ .solution .answerline{gap:7px;padding-bottom:6px}
+ .answerline .plainlink{font-size:12px;gap:4px}
+ .answerline .feedback{font-size:11.5px;order:2}
+ .solution{padding-top:15px}
+ .solution .copybody,.written .sheet-part p{font-size:15px;line-height:1.88}
+ .solution .short-response{font-size:15px}
+ .written .write-label{font-size:17px}
+ .written .sheet-part h3{font-size:16px}
+ .written .sheet-part p.eqn{font-size:16px;padding:7px 9px}
+ .question .question-tools{gap:9px 12px;margin-top:15px}
+ .question-tools a,.question-tools button{font-size:12.5px}
+ .question-tools .primary{padding:9px 11px}
+}
+@media screen and (max-width:540px){
+ body[data-page="bank"] .title h1{font-size:19px;line-height:1.5;letter-spacing:-.04em}
+ .solution-notes span{flex-basis:100%}
+ .mobile-chapter{white-space:nowrap}
+ body[data-page="bank"] .title h1{text-wrap:balance}
+ body[data-page="bank"] .title:has(+.filters) p{letter-spacing:-.02em}
+}
+@media screen and (max-width:380px){
+ body[data-page="bank"] .title h1{font-size:18px;padding-right:140px}
+ .bank-mode a{padding:5px 5px}
+ .filter-fields{grid-template-columns:45px minmax(56px,1fr) 62px 72px;gap:5px}
+ .filter-fields select{padding-left:4px}
+}
+@media print{
+ .bank-mode,.solution-notes,.draft-review,.solution .answerline{display:none!important}
+ .solution .sheet-part p{font-size:11pt;line-height:1.65}
+ .solution .sheet-part h3,.written .write-label{font-size:12pt;break-after:avoid}
+ .solution .sheet-part{margin:10px 0}
+ .solution{padding-top:12px}
+ .solution .copybody,.written{line-height:1.6}
 }

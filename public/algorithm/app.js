@@ -50,11 +50,11 @@ function sidebar(){
  const links=isQ?[['all','全部题目','box'],['mark','我的收藏','mark'],['wrong','错题回顾','error']]:[['home','考前速览','box'],['templates','大题模板','file'],['npc','NPC 精讲','graph']];
  const count=key=>key==='all'?questions.length:key==='mark'?questions.filter(q=>saved[q.id]).length:questions.filter(q=>state(q)==='wrong').length;
  const sidePage=isQ?listState.group:page;
- const row=([key,label,symbol])=>`<a class="side-link${active(sidePage===key)}" href="#${isQ?'list/':''}${key}">${icon(symbol)}${label}${isQ?`<small>${count(key)}</small>`:key==='npc'?'<span class="pill">重点</span>':''}</a>`;
+ const row=([key,label,symbol])=>`<a class="side-link${active(sidePage===key)}" href="#${isQ?(reviewMode?'answers/':'list/'):''}${key}">${icon(symbol)}${label}${isQ?`<small>${count(key)}</small>`:key==='npc'?'<span class="pill">重点</span>':''}</a>`;
  const total=isQ?questions.length:8,done=isQ?questions.filter(q=>state(q)!=='new').length:seen.size;
  $('#side').innerHTML=`<div class="sidecap">${isQ?'练习记录':'快速入口'}<button type="button" aria-label="关闭目录" class="icon close-side">${icon('close')}</button></div>
  ${links.map(row).join('')}<div class="sep"></div><div class="sidecap">${isQ?'按章节练习':'课程目录'}</div>
- ${titles.slice(1).map((title,j)=>`<a class="side-link chapter${active(sidePage==='ch'+(j+1))}" href="#${isQ?'list/':''}ch${j+1}"><span>${idx(j+1)}</span>${title}${isQ?`<small>${questions.filter(q=>q.topic===j+1).length}</small>`:seen.has(j+1)?icon('check',15):''}</a>`).join('')}
+ ${titles.slice(1).map((title,j)=>`<a class="side-link chapter${active(sidePage==='ch'+(j+1))}" href="#${isQ?(reviewMode?'answers/':'list/'):''}ch${j+1}"><span>${idx(j+1)}</span>${title}${isQ?`<small>${questions.filter(q=>q.topic===j+1).length}</small>`:seen.has(j+1)?icon('check',15):''}</a>`).join('')}
  <div class="footprogress"><div>${isQ?'已练题目':'已复习章节'}<b>${done} / ${total}</b></div><progress value="${done}" max="${total}"></progress></div>
  <a class="return" href="/">${icon('home',15)} 个人主页</a>`;
  $('.close-side').onclick=()=>menu();
@@ -142,7 +142,7 @@ function answerSheet(t,q,whole=false){
  const hasGaps=!isExam&&JSON.stringify(steps).includes('【');
  const relatedExam=pairs.map(p=>scriptLink('a'+p.id,`<span>${p.year} 秋</span> ${essayNames[p.id]} <small>${p.points} 分</small>`,q?.id===p.id)).join('');
  const intro=isExam?`${src(q)} · ${q.points} 分 · 题面重述`:t.label+' · '+titles[t.ch];
- const chunks=steps.map(([name,body],i)=>`<section class="sheet-part"><h3>${isExam?'':`<span>（${i+1}）</span>`}${esc(name)}</h3>${body.split('\n').map((s,j)=>`<p>${hasGaps?sheetMarkup(s,t.id+'-'+i+'-'+j):esc(s)}</p>`).join('')}</section>`).join('');
+ const chunks=isExam?writtenSteps(steps):steps.map(([name,body],i)=>`<section class="sheet-part"><h3>${isExam?'':`<span>（${i+1}）</span>`}${esc(name)}</h3>${body.split('\n').map((s,j)=>`<p>${hasGaps?sheetMarkup(s,t.id+'-'+i+'-'+j):esc(s)}</p>`).join('')}</section>`).join('');
  const links=q?next('去题库作答',qlink(q.id),'secondary'):t.practice?next('配套练习',qlink(t.practice),'secondary'):'';
  const tools=`<button data-copy class="plainlink">${icon('copy',16)}复制${isExam?'作答':'模板'}</button>`;
  return `<section class="answer-sheet" data-script="${code}">
@@ -351,7 +351,7 @@ function guide(key,target){
  }else if(page==='npc')$('.paper').open=true;
  sidebar();
 }
-let listState={group:'all',src:'all',kind:'all'},activeQ=null,filtered=[],choice=[],revealed=false;
+let reviewMode=false,listState={group:'all',src:'all',kind:'all'},activeQ=null,filtered=[],choice=[],revealed=false;
 const isScored=q=>q.options&&/^[A-Z]+$/.test(q.answer);
 const originHW='https://github.com/Phimos/PKU-Algorithm-Design-2021-Fall/blob/main/assignments/';
 const topicJump=q=>q.topic===8?here+'#npc/'+({'24-6':'degree-three','23-6':'cover-sets','22-6':'bridges','hw2-3':'sat-is','hw2-4':'cost-bounds','hw2-1':'cover-sets','practice-23':'graph-trio','23-1-4':'reductions','22-1-8':'reductions','24-1-5':'dictionary'}[q.id]||'certificates'):here+'#ch'+q.topic;
@@ -366,15 +366,16 @@ function getList(){
  })
 }
 const options=(entries,selected)=>entries.map(([key,value])=>`<option value="${key}" ${selected===key?'selected':''}>${value}</option>`).join('');
-const listUrl=()=>['list',listState.group,listState.src,listState.kind,encodeURIComponent(term)].join('/');
+const listUrl=(show=reviewMode)=>[show?'answers':'list',listState.group,listState.src,listState.kind,encodeURIComponent(term)].join('/');
 function listLink(id){return '#'+listUrl()+'/'+id}
 function bankView(seg){
- let isDirect=seg[0]==='q';
+ reviewMode=seg[0]==='answer'||seg[0]==='answers';
+ let isDirect=seg[0]==='q'||seg[0]==='answer';
  const [,g='all',s='all',k='all',t='',id]=isDirect?[]:seg;
  listState={group:['all','wrong','mark'].includes(g)||/^ch[1-8]$/.test(g)?g:'all',src:['all','exam','2022','2023','2024','hw','mock'].includes(s)?s:'all',kind:['all','mc','long','new','单选','多选','分析','设计','证明'].includes(k)?k:'all'};
  try{term=decodeURIComponent(t).slice(0,120)}catch{term=''}
  const nav={all:'分类题库',mark:'我的收藏',wrong:'错题回顾'};
- main.innerHTML=title(nav[listState.group]||titles[Number(listState.group.slice(2))]+' · 专项练习','35 道历年真题　/　10 道作业改编　/　24 道仿期末题',printBtn)+
+ main.innerHTML=title(nav[listState.group]||titles[Number(listState.group.slice(2))]+' · 专项练习','35 道历年真题　/　10 道作业改编　/　24 道仿期末题','<div id="bank-switch">'+modeToggle()+'</div>'+printBtn)+
  `<div class="filters">
  <div class="filter-tabs">${[['all','全部来源'],['exam','历年真题'],['hw','作业改编'],['mock','仿期末']].map(([v,n])=>`<button data-src="${v}" aria-pressed="${v===listState.src||v==='exam'&&/^20/.test(listState.src)}">${n}</button>`).join('')}</div>
  <div class="filter-fields"><button data-menu class="mobile-chapter" aria-label="选择章节">${icon('list',16)}章节</button><label class="lookup">${icon('find',16)}<input type="search" aria-label="查找题目" placeholder="搜索题目" maxlength="120" value="${esc(term)}"></label>
@@ -391,17 +392,46 @@ function bankView(seg){
 function pick(id){
  filtered=getList();
  activeQ=filtered.find(q=>q.id===id)||filtered[0];
+ $('#bank-switch').innerHTML=modeToggle(activeQ?.id);
  if(!activeQ){
   $('#exercise').innerHTML=`<div class="empty">${icon('sheets',28)}<h3>${term||listState.src!=='all'||listState.kind!=='all'?'没有符合条件的题目':listState.group==='mark'?'还没有收藏题目':listState.group==='wrong'?'暂无错题':'没有符合条件的题目'}</h3>${next('查看全部题目','#list/all','secondary')}</div>`;
   $('#directory').innerHTML='';return;
  }
  let mem=progress[activeQ.id];
- choice=mem?.choice?[...mem.choice]:[];revealed=!!mem;
+ choice=!reviewMode&&mem?.choice?[...mem.choice]:[];revealed=reviewMode||!!mem;
  renderQ();directory();
 }
 function directory(){
  $('#directory').innerHTML=`<div class="section-title" id="list-start"><h2>题目目录</h2><span class="sub">共 ${filtered.length} 题</span></div>
  <div class="qlist">${filtered.map(q=>`<a class="${active(q===activeQ)}" href="${listLink(q.id)}"><span class="dot ${state(q)}" aria-label="${state(q)==='pass'?'已掌握':state(q)==='wrong'?'错题':'未作答'}">${state(q)==='pass'?'✓':state(q)==='wrong'?'×':''}</span><small>${esc(src(q))}</small><b>${esc(q.title)}</b><span>${titles[q.topic]}</span><small>${q.type}</small>${saved[q.id]?icon('mark',14):'<i></i>'}</a>`).join('')}</div>`
+}
+function writtenSteps(steps,brief=false){
+ const hasParts=steps.some(([h])=>/^[（(]\d/.test(h));
+ return steps.map(([heading,body],index)=>{
+  const number=brief||hasParts?'':`<span>（${index+1}）</span>`;
+  return `<section class="sheet-part"><h3>${number}${esc(heading)}</h3>${body.split('\n').map(s=>{
+   const equation=/^[A-Z0-9a-zΑ-Ω∑∣|][^。]{1,100}[。．，,]?$/.test(s)&&/[=＝≤≥]/.test(s)&&!/[一-龥]/.test(s);
+   return `<p${equation?' class="eqn"':''}>${esc(s)}</p>`;
+  }).join('')}</section>`;
+ }).join('');
+}
+function templateFor(q){
+ const match=templates.find(t=>t.refs.includes(q.id))||templates.find(t=>t.id===({'practice-11':'t9','practice-12':'t0','practice-15':'t2','practice-20':'t16','practice-21':'t17','practice-23':'t7','practice-24':'t8'}[q.id]||(/hw2-[1-5]/.test(q.id)?'t7':'')));
+ return match?next('通用模板',here+'#templates/'+match.id):'';
+}
+function modelAnswer(q,mem){
+ const mc=!!q.options,grade=mc&&isScored(q)&&mem?.choice&&!reviewMode,canScore=isScored(q);
+ const short=mc?(canScore?'选 '+q.answer.split('').join('、')+'。':q.discussion):'';
+ const intro=mc?'判断依据':q.type==='证明'?'证明':'解';
+ const hint=grade?`<span class="feedback ${mem.ok?'yes':'no'}">${mem.ok?'回答正确':'所选 '+mem.choice.join('、')}</span>`:'';
+ return `<article class="solution" data-solution="${q.id}"><div class="answerline"><div class="eyebrow">${icon('file',15)} 卷面参考作答</div>${hint}<button class="plainlink" data-copy>${icon('copy',15)}复制作答</button></div>
+ <div class="copybody" role="region" aria-label="卷面作答正文">
+ ${mc?`<p class="short-response" role="status"><b>答</b>　${esc(short)}</p>`:''}
+ <div class="written ${mc?'brief':''}"><h2 class="write-label">${intro}</h2>${writtenSteps(q.solution,mc)}</div></div>
+ <div class="solution-notes">${q.course?`<span>${esc(q.course)}</span>`:''}${templateFor(q)}${examScripts[q.id]?next('单题打印版',here+'#templates/a'+q.id):''}</div></article>`;
+}
+function modeToggle(id){
+ return `<div class="bank-mode" role="group" aria-label="题库阅读模式">${['独立做题','连续看答案'].map((text,j)=>`<a href="#${listUrl(!!j)}${id?'/'+id:''}" class="${active(reviewMode===!!j)}" ${reviewMode===!!j?'aria-current="page"':''}>${text}</a>`).join('')}</div>`;
 }
 function renderQ(){
  let q=activeQ,p=filtered.indexOf(q),mem=progress[q.id],auto=isScored(q);
@@ -418,15 +448,13 @@ function renderQ(){
  <div class="qmeta">${label(src(q))} <span>${titles[q.topic]} · ${q.type}${q.points?' · '+q.points+' 分':''}</span>
  <button class="icon bookmark" data-save title="收藏题目" aria-label="收藏题目" aria-pressed="${!!saved[q.id]}">${icon('mark',21)}</button></div>
  <h2>${esc(q.title)}</h2><div class="prompt">${esc(q.prompt)}</div>
- ${ops?`<div class="options">${ops}</div>`:`<textarea aria-label="我的作答" class="draft" placeholder="在这里写思路或答案，草稿仅保存在本机…" rows="4">${esc(drafts[q.id])}</textarea>`}
- <div class="actions">${revealed?`<button class="secondary" data-retry>重新作答</button>`:`${auto?`<button class="primary" data-submit ${choice.length?'':'disabled'}>提交答案</button>`:''}<button class="${auto?'plainlink':'primary'}" data-reveal>${auto?'直接看解析':'查看参考解答'}</button>`}
+ ${ops?`<div class="options">${ops}</div>`:reviewMode?'':revealed?drafts[q.id]?`<details class="draft-review"><summary>对照我的草稿${icon('chevron',15)}</summary><p>${esc(drafts[q.id])}</p></details>`:'':`<textarea aria-label="我的作答" class="draft" placeholder="写下你的作答，草稿只保存在这台设备上…" rows="4">${esc(drafts[q.id])}</textarea>`}
+ <div class="actions question-tools">${revealed?`<button class="secondary" data-retry>${reviewMode?'独立作答':'重新作答'}</button>`:`${auto?`<button class="primary" data-submit ${choice.length?'':'disabled'}>提交答案</button>`:''}<button class="${auto?'plainlink':'primary'}" data-reveal>${auto?'查看答案与依据':'查看卷面答案'}</button>`}
  ${hasGrade?`<span class="grade ${state(q)}">${mem.ok?'✓ 已掌握':'待复习'}</span>`:''}
- ${examScripts[q.id]?next('卷面示范',here+'#templates/a'+q.id):''}
+ ${!revealed&&examScripts[q.id]?next('单题打印版',here+'#templates/a'+q.id):''}
  <a class="plainlink revisit" href="${needle?topicJump(q):here+'#ch'+q.topic}">${icon('book',16)} 回看${needle?'NPC 精讲':'知识点'}</a></div>
- ${revealed?`<div class="solution"><div class="answerline" role="status">${auto&&mem?.choice?mem.ok?'回答正确 · ':'再看一遍 · ':''}${auto?'参考答案　'+q.answer:q.options?'本题有歧义，建议按条件讨论':esc(q.answer)}</div>
- ${q.solution.map(v=>`<p class="${v.startsWith('课件定位')?'sources':''}">${esc(v)}</p>`).join('')}
- <div class="actions bottom">${!auto||!mem?.choice?`<button data-rate="pass" class="secondary">${icon('check',15)} 已掌握</button><button data-rate="wrong" class="secondary">加入错题</button>`:''}${p+1<filtered.length?next('下一题',listLink(filtered[p+1].id),'primary'):next('回题库','#list/all','secondary')}</div></div>`:''}
- <div class="byline">${source}<span>${q.options?'选择题按参考解析练习':'大题对照解析后自行标记'}</span></div>
+ ${revealed?`${modelAnswer(q,mem)}<div class="actions bottom">${!auto||!mem?.choice?`<button data-rate="pass" class="secondary">${icon('check',15)} 已掌握</button><button data-rate="wrong" class="secondary">加入错题</button>`:''}${p+1<filtered.length?next('下一题',listLink(filtered[p+1].id),'primary'):next('回到首题','#'+listUrl()+'/'+filtered[0].id,'secondary')}</div>`:''}
+ <div class="byline">${source}<span>参考作答 · 非官方答案</span></div>
  </section>`;
  if($('.draft'))$('.draft').oninput=e=>{drafts[q.id]=e.target.value;write('drafts',drafts)};
 }
@@ -451,7 +479,7 @@ const index=[
  ...npcMap.map(q=>['问题',q.name+' '+q.abbr,[q.label,q.ask,q.example,q.trap,q.verify].join(' '),here+'#npc/'+q.id]),
  ...npcMap.slice(1).map(q=>['规约',nm(q.parent).label+' → '+q.label,['归约 规约',nm(q.parent).name,q.name,q.idea,q.build,q.worked,q.forward,q.backward].join(' '),here+'#npc/r-'+q.id]),
  ...[...npc,subsetShortcut].map(x=>['NPC 精讲',x.title,JSON.stringify(x.blocks),here+'#npc/'+x.id]),
- ...sorted.map(q=>[src(q),q.title,[titles[q.topic],q.type,q.prompt,...(q.options||[]),q.answer,...q.solution].join(' '),qlink(q.id)])
+ ...sorted.map(q=>[src(q),q.title,[titles[q.topic],q.type,q.prompt,...(q.options||[]),q.answer,...q.solution.flat()].join(' '),qlink(q.id)])
 ];
 dialog.innerHTML=`<div class="searchbar">${icon('find',22)}<input type="search" aria-label="搜索全站" placeholder="搜索知识点、题目或答题模板" autofocus><button class="icon" id="endsearch" aria-label="关闭搜索">${icon('close')}</button></div><div class="results"></div>`;
 function search(query){
@@ -476,8 +504,8 @@ function route(){
  document.title=($('main h1')?.textContent||'知识与模板')+' · 算分手册';
 }
 function showAnswer(){
- const box=$('.answerline');
- if(box&&box.getBoundingClientRect().top>window.innerHeight-100)box.scrollIntoView({block:'start'});
+ const box=$('.solution');
+ if(box&&(box.getBoundingClientRect().top>window.innerHeight*.58||box.getBoundingClientRect().top<62))box.scrollIntoView({block:'start'});
 }
 document.addEventListener('click',async e=>{
  let a=e.target.closest('a');
@@ -511,9 +539,9 @@ document.addEventListener('click',async e=>{
   cells.forEach(el=>{el.textContent=el.dataset.hint;storeField(el)});toast('已恢复模板')
  }
  if('copy' in d){
-  const content=b.closest('.answer-sheet').querySelector('.copybody');
+  const content=b.closest('.answer-sheet,.solution').querySelector('.copybody');
   try{await navigator.clipboard.writeText(content.innerText);toast('卷面正文已复制')}
-  catch{let range=document.createRange();range.selectNodeContents(content);getSelection().removeAllRanges();getSelection().addRange(range);toast('已选中模板，可手动复制')}
+  catch{let range=document.createRange();range.selectNodeContents(content);getSelection().removeAllRanges();getSelection().addRange(range);toast('正文已选中，可手动复制')}
  }
  if('src' in d){listState.src=d.src;location.hash=listUrl()}
  if('dir' in d)$('#list-start')?.scrollIntoView({block:'start'});
@@ -524,7 +552,7 @@ document.addEventListener('click',async e=>{
  if('submit' in d){record(choice.join('')===activeQ.answer,[...choice]);showAnswer()}
  if('rate' in d){record(d.rate==='pass',null);toast(d.rate==='pass'?'已标为掌握':'已加入错题')}
  if('reveal' in d){revealed=true;renderQ();showAnswer()}
- if('retry' in d){revealed=false;choice=[];renderQ();$('#exercise').scrollIntoView({block:'start'})}
+ if('retry' in d){if(reviewMode){location.hash=listUrl(false)+'/'+activeQ.id;return}revealed=false;choice=[];renderQ();$('#exercise').scrollIntoView({block:'start'})}
 });
 document.addEventListener('toggle',e=>{
  if(e.target.matches('main details')&&$('[data-all]'))$('[data-all]').textContent=$('main details:not([open])')?'展开全部':'收起全部'
