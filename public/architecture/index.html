@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#f7faff">
   <meta name="description" content="高等计算机体系结构复习手册。中英双语考点、张杰老师本科班小测与期末样题改编、逐步解析和补充练习。">
   <title>高等计算机体系结构 · ArchNotes</title>
+  <base href="/architecture/">
   <script>
-    if(location.pathname.endsWith('/architecture')){const b=document.createElement('base');b.href=location.pathname+'/';document.head.append(b)}
+    if(location.protocol==='file:')document.querySelector('base').href=new URL('.',location.href).href
     try{if(localStorage.getItem('arch-notes:theme')==='dark') document.documentElement.dataset.theme='dark'}catch{}
   </script>
   <link rel="icon" href="logo.svg">

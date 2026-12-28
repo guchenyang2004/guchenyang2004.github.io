@@ -207,7 +207,7 @@ window.PRACTICE = [
     trap: "忽略每次进入 L2 的查询时间会误算成 2 ns。给出全局缺失率时，也不要把 L1 缺失率再乘一遍。"
   },
   {
-    id: "s20", topic: "dram", title: "行冲突首字延迟与一整行的传输时间",
+    id: "s20", topic: "dram", title: "行冲突首字延迟与 64 B 的传输时间",
     source: "易错点专项", kind: "自编练习",
     q: "一个 DDR 通道时钟为 1 600 MHz，每个传输沿提供 64 bit。请求读 64 B，目标 Bank 打开了另一行，当前可立即 PRE。tRP、tRCD、CL 均为 16 个完整时钟周期。忽略其他限制，求理论带宽、行冲突的首数据延迟、传送 64 B 占用总线的时间，以及从发 PRE 到最后一个数据传输时隙结束的总时间。若为行命中，总时间是多少？",
     en: "A DDR channel runs at a 1,600 MHz clock and transfers 64 bits per edge. A 64-byte request conflicts with the open row. PRE can issue now. tRP, tRCD and CL are 16 full clock cycles each. Ignore all other constraints. Find peak bandwidth, conflict latency to first data, burst occupancy and time through the end of the final transfer slot. Repeat the total for a row hit.",
