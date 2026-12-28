@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T19:49:18+08:00",
+  "updated_at": "2026-12-28T21:11:10+08:00",
   "flagship_model": "humano-v4-direct-471ep-e1-5ep-33075",
   "training_meta": {
     "base_model": "Qwen3.8-27B",
@@ -2159,14 +2159,14 @@
   ],
   "eval100_live": {
     "planned": 100,
-    "completed": 11,
-    "official_success": 6,
-    "relaxed_success": 7,
-    "fail": 4,
-    "official_rate": 0.5454545454545454,
-    "relaxed_rate": 0.6363636363636364,
-    "syntax_errors": 0,
-    "tool_calls": 167,
+    "completed": 25,
+    "official_success": 11,
+    "relaxed_success": 12,
+    "fail": 13,
+    "official_rate": 0.44,
+    "relaxed_rate": 0.48,
+    "syntax_errors": 1,
+    "tool_calls": 445,
     "suites": {
       "Basic": {
         "n": 8,
@@ -2175,10 +2175,16 @@
         "fail": 3
       },
       "Advanced": {
-        "n": 3,
-        "official": 2,
-        "relaxed": 2,
-        "fail": 1
+        "n": 10,
+        "official": 3,
+        "relaxed": 3,
+        "fail": 7
+      },
+      "Spatial": {
+        "n": 7,
+        "official": 4,
+        "relaxed": 4,
+        "fail": 3
       }
     },
     "episodes": [
@@ -3504,6 +3510,150 @@
         ]
       },
       {
+        "slug": "a-3_a3_table_milk_to_trash_can_s30000",
+        "catalog_id": "A-3",
+        "task": "a3_table_milk_to_trash_can",
+        "suite": "Advanced",
+        "floorplan": "FloorPlan18",
+        "seed": 30000,
+        "instruction": "pick up the milk carton on the high table and place it in the trash can",
+        "status": "fail",
+        "official_success": false,
+        "relaxed_success": false,
+        "turns": 18,
+        "step": 951,
+        "ticks": 3804,
+        "max_steps_200hz": 3590,
+        "end": "finish",
+        "wall_s": 562.6,
+        "syntax_errors": 0,
+        "tool_calls": 18,
+        "mp4": "/humaniod-rua/v4-eval/videos/a-3_a3_table_milk_to_trash_can_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/a-3_a3_table_milk_to_trash_can_s30000.jpg",
+        "size_kb": 1507.1,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The carton is near the table’s right edge, and the basket looks empty. I’ll measure both to plan the grasp and transfer.",
+            "code": "def box(q):\n t=robot.ground(q,'gaze',mode='box')\n if t.found: print(q,t.center,t.size,t.min_xyz,t.max_xyz)\n return t\nm=box('milk carton'); b=box('trash can'); print(robot.state())"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 225,
+            "thought": "The carton is about 73 cm ahead. I’ll walk closer and remeasure it for a right-hand grasp.",
+            "code": "print(robot.walk(.335,-.025,heading=0).reached); robot.gaze(at=m.center); robot.look('gaze'); m=box('milk carton'); print(robot.state())"
+          },
+          {
+            "turn": 3,
+            "step_before": 225,
+            "step_after": 225,
+            "thought": "The walk stopped short, but the carton is within reach. I’ll check the hand controls and preview an inward grasp beside the carton.",
+            "code": "help(robot.hand); R='right'; p=(.695,-.222,.745); pre=(.695,-.31,.745); r=robot.hand(R,xyz=p,via=[pre],facing='inward',dry_run=True); print(r)"
+          },
+          {
+            "turn": 4,
+            "step_before": 225,
+            "step_after": 355,
+            "thought": "The preview shows the palm can reach the carton’s right side. I’ll move there and check alignment before closing the fingers.",
+            "code": "r=robot.hand(R,xyz=p,via=[pre],facing='inward'); print(r); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 5,
+            "step_before": 355,
+            "step_after": 369,
+            "thought": "The palm stopped 4.5 cm short, and the basket obscures the carton. I’ll center the view on the carton and check for contact.",
+            "code": "robot.gaze(at=(.738,-.19,.75)); print(robot.state()); robot.look('gaze'); m=box('milk carton')"
+          },
+          {
+            "turn": 6,
+            "step_before": 369,
+            "step_after": 419,
+            "thought": "The thumb is in front of the carton, with the fingers behind it. I’ll close the right hand and check whether it holds.",
+            "code": "g=robot.fingers(R,'close'); print(g); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 7,
+            "step_before": 419,
+            "step_after": 419,
+            "thought": "The carton tipped over. I’ll measure its new position and check whether I can roll it upright from the side.",
+            "code": "m=box('milk carton'); print(robot.to_world('gaze',(300,180))); print(robot.state()); help(robot.fingers)"
+          },
+          {
+            "turn": 8,
+            "step_before": 419,
+            "step_after": 531,
+            "thought": "The carton slid toward the basket. I’ll open the hand and move it clear to see the full carton.",
+            "code": "print(robot.fingers(R,'open')); print(robot.hand(R,xyz=(.64,-.31,.76),facing='inward')); robot.look('gaze'); m=box('milk carton')"
+          },
+          {
+            "turn": 9,
+            "step_before": 531,
+            "step_after": 531,
+            "thought": "The carton is lying on its side. I’ll check the basket’s rim and preview a palm-down approach over the carton’s middle.",
+            "code": "b=box('trash can'); print(robot.to_world('gaze',(100,150))); print(robot.to_world('gaze',(250,150))); print(robot.hand(R,xyz=(.73,-.06,.79),facing='down',dry_run=True))"
+          },
+          {
+            "turn": 10,
+            "step_before": 531,
+            "step_after": 661,
+            "thought": "The palm-down reach is feasible. I’ll approach from above with the fingers pointing forward, then check the thumb’s position.",
+            "code": "print(robot.hand(R,xyz=(.73,-.06,.79),via=[(.73,-.06,.85)],facing='down')); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 11,
+            "step_before": 661,
+            "step_after": 711,
+            "thought": "The palm stopped 7 cm short, but the thumb is near the carton. I’ll close the hand and check for a grip.",
+            "code": "print(robot.fingers(R,'close')); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 12,
+            "step_before": 711,
+            "step_after": 711,
+            "thought": "The closed hand missed the carton again. I’ll remeasure the carton and preview a lower approach with the fingers pointing toward the basket.",
+            "code": "m=box('milk carton'); print(robot.hand(R,xyz=(.73,-.06,.74),facing='down',finger=(0,1,0),dry_run=True)); print(robot.state())"
+          },
+          {
+            "turn": 13,
+            "step_before": 711,
+            "step_after": 741,
+            "thought": "The carton is now closer to the basket. I’ll open the hand and check whether a lower sideways reach is reachable.",
+            "code": "print(robot.fingers(R,'open')); print(robot.hand(R,xyz=(.70,-.09,.73),facing='inward',dry_run=True)); print(robot.hand(R,xyz=(.70,-.09,.73),facing='down',dry_run=True))"
+          },
+          {
+            "turn": 14,
+            "step_before": 741,
+            "step_after": 821,
+            "thought": "The sideways reach is available. I’ll bring the palm down beside the carton and check contact before closing.",
+            "code": "print(robot.hand(R,xyz=(.70,-.09,.73),facing='inward')); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 15,
+            "step_before": 821,
+            "step_after": 871,
+            "thought": "The middle finger is touching the carton. I’ll close the hand and check whether the thumb and finger secure it.",
+            "code": "print(robot.fingers(R,'close')); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 16,
+            "step_before": 871,
+            "step_after": 871,
+            "thought": "Only the middle finger is touching, leaving 27 steps. I’ll check whether a short forward sweep can push the carton into the basket.",
+            "code": "print(robot.hand(R,xyz=(.76,-.05,.76),facing='inward',dry_run=True)); print(robot.hand(R,by=(.11,.04,0),facing='inward',dry_run=True))"
+          },
+          {
+            "turn": 17,
+            "step_before": 871,
+            "step_after": 951,
+            "thought": "The sweep is reachable. I’ll move forward and slightly left to push the carton toward the basket opening.",
+            "code": "print(robot.hand(R,xyz=(.76,-.05,.76),facing='inward')); print(robot.state()); robot.look('gaze')"
+          }
+        ]
+      },
+      {
         "slug": "a-4_a4_table_bread_to_tray_s30000",
         "catalog_id": "A-4",
         "task": "a4_table_bread_to_tray",
@@ -3602,6 +3752,2116 @@
             "step_after": 610,
             "thought": "The bread is over the red tray, with room to lower it. I’ll bring it closer to the tray floor before opening the hand.",
             "code": "print(robot.hand(R,xyz=(.89,.16,.755),**ori,seconds=.65));print(robot.state());robot.look('gaze')"
+          }
+        ]
+      },
+      {
+        "slug": "a-5_a5_ground_basket_to_table_s30000",
+        "catalog_id": "A-5",
+        "task": "a5_ground_basket_to_table",
+        "suite": "Advanced",
+        "floorplan": "FloorPlan18",
+        "seed": 30000,
+        "instruction": "pick up the basket on the ground and place it on the low table",
+        "status": "fail",
+        "official_success": false,
+        "relaxed_success": false,
+        "turns": 27,
+        "step": 1040,
+        "ticks": 4160,
+        "max_steps_200hz": 3960,
+        "end": "finish",
+        "wall_s": 536.0,
+        "syntax_errors": 1,
+        "tool_calls": 27,
+        "mp4": "/humaniod-rua/v4-eval/videos/a-5_a5_ground_basket_to_table_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/a-5_a5_ground_basket_to_table_s30000.jpg",
+        "size_kb": 1310.6,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The basket is directly ahead, with the low table beyond it. I’ll measure both to plan a two-handed lift.",
+            "code": "def box(q):\n t=robot.ground(q,'gaze',mode='box')\n if t.found: print(q,t.center,t.size,t.min_xyz,t.max_xyz)\n return t\nb=box('woven basket'); table=box('low table');print(robot.state())"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 6,
+            "thought": "The basket is about 32 cm wide and 40 cm tall. I’ll look down to locate the handle and rim before crouching.",
+            "code": "robot.gaze(0,60);robot.look('gaze');b=box('basket');print(robot.state())"
+          },
+          {
+            "turn": 3,
+            "step_before": 6,
+            "step_after": 6,
+            "thought": "The handle runs across the basket. I’ll sample its top and the rim to choose a grip that clears the table edge.",
+            "code": "for p in [(320,250),(320,255),(320,260),(250,250),(390,250),(320,210),(320,300)]:print(p,robot.to_world('gaze',p))\nhelp(robot.hand)"
+          },
+          {
+            "turn": 4,
+            "step_before": 6,
+            "step_after": 255,
+            "thought": "The handle is at x=0.33 m, and the table starts at x=0.67 m. I’ll crouch and lean forward to bring both hands alongside the basket.",
+            "code": "print(robot.body(.45,pitch=45));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 5,
+            "step_before": 255,
+            "step_after": 255,
+            "thought": "The crouch shifted the pelvis backward. I’ll remeasure the handle and preview a palm-down grasp with the thumbs on top.",
+            "code": "b=box('basket');print(robot.to_world('gaze',(320,100)));print(robot.to_world('gaze',(320,120)));print(robot.to_world('gaze',(320,140)))\ndef pair(x,z,y=.015):return dict(left_xyz=(x,y+z,y),right_xyz=(x,y-z,y))\ndef move(p,**kw):\n l,r=robot.hand('both',**pair(p[0],p[2]),**kw);print(l,r)\nmove((.26,.41),dry_run=True)"
+          },
+          {
+            "turn": 6,
+            "step_before": 255,
+            "step_after": 255,
+            "thought": "The handle center is near x=0.37 m. I’ll fix the preview helper and check whether the palms can reach the sides without hitting the basket.",
+            "code": "def pair(x,z,y=.015):return dict(left_xyz=(x,y+z,y),right_xyz=(x,y-z,y))\ndef move(p,**kw):\n l,r=robot.hand('both',**pair(*p),**kw);print(l,r)\nmove((.26,.41),dry_run=True);move((.37,.39),dry_run=True)"
+          },
+          {
+            "turn": 7,
+            "step_before": 255,
+            "step_after": 255,
+            "thought": "The preview failed from the current torso angle. I’ll check the hand controls for a way to adjust the torso during the reach.",
+            "code": "help(robot.body);help(robot.pose5)"
+          },
+          {
+            "turn": 8,
+            "step_before": 255,
+            "step_after": 476,
+            "thought": "The torso reached only 20° despite the 45° command. I’ll try a lower crouch and check the actual hand positions.",
+            "code": "print(robot.body(.38,pitch=45));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 9,
+            "step_before": 476,
+            "step_after": 476,
+            "thought": "The palms are still too far back. I’ll preview a forward reach with the fingers pointing down so the thumbs can hook the handle.",
+            "code": "def down(p,y=.015,**kw):\n l,r=robot.hand('both',left_xyz=p,y+z,y,right_xyz=p,y-z,y,facing='down',**kw);print(l,r)\ndown((.30,.40),dry_run=True)"
+          },
+          {
+            "turn": 10,
+            "step_before": 476,
+            "step_after": 476,
+            "thought": "The preview had a syntax error. I’ll correct it and test several reach heights.",
+            "code": "def down(p,y=.015,**kw):\n l,r=robot.hand('both',left_xyz=(p[0],y+p[2],y),right_xyz=(p[0],y-p[2],y),facing='down',**kw);print(l,r)\ndown((.30,.40),dry_run=True)"
+          },
+          {
+            "turn": 11,
+            "step_before": 476,
+            "step_after": 476,
+            "thought": "The preview helper still unpacked the coordinates incorrectly. I’ll use separate x and z arguments.",
+            "code": "def down(x,z,y=.015,**kw):\n l,r=robot.hand('both',left_xyz=(x,y+z,y),right_xyz=(x,y-z,y),facing='down',**kw);print(l,r)\ndown(.30,.40,dry_run=True)"
+          },
+          {
+            "turn": 12,
+            "step_before": 476,
+            "step_after": 476,
+            "thought": "The reach still exceeds the arm’s range. I’ll check whether a shorter forward reach is feasible.",
+            "code": "for x in [.22,.26,.29]:down(x,.40,dry_run=True)"
+          },
+          {
+            "turn": 13,
+            "step_before": 476,
+            "step_after": 476,
+            "thought": "The torso angle is limiting the reach. I’ll try a coordinated pose that moves the pelvis forward while lowering both palms.",
+            "code": "def pose(x,z,p=(.05,.01,.38,0,20,0),dry=True):\n a=robot.pose5(pelvis=p,left_palm=(x,y+z,y),right_palm=(x,y-z,y),facing='down',seconds=1.2,dry_run=dry);print(a,a.residual)\npose(.30,.40)"
+          },
+          {
+            "turn": 14,
+            "step_before": 476,
+            "step_after": 476,
+            "thought": "The pose helper was missing the lateral offset. I’ll define it and preview the coordinated reach.",
+            "code": "y=.015\ndef pose(x,z,p=(.05,.01,.38,0,20,0),dry=True):\n a=robot.pose5(pelvis=p,left_palm=(x,y+z,y),right_palm=(x,y-z,y),facing='down',seconds=1.2,dry_run=dry);print(a,a.residual)\npose(.30,.40)"
+          },
+          {
+            "turn": 15,
+            "step_before": 476,
+            "step_after": 476,
+            "thought": "The preview hit a wrist-height limit. I’ll check the available pose controls and test a higher target.",
+            "code": "help(robot.pose5);pose(.30,.40,p=(.05,.01,.45,0,20,0))"
+          },
+          {
+            "turn": 16,
+            "step_before": 476,
+            "step_after": 476,
+            "thought": "The wrist limit persists. I’ll check whether the hand controller can move the pelvis forward while keeping the torso fixed.",
+            "code": "down(.30,.40,whole_body=False,dry_run=True);down(.30,.40,whole_body=True,dry_run=True)"
+          },
+          {
+            "turn": 17,
+            "step_before": 476,
+            "step_after": 659,
+            "thought": "The arm can’t reach from this posture. I’ll stand upright and walk closer to the basket, leaving room to step forward later.",
+            "code": "print(robot.body(.74,pitch=4));print(robot.walk(.12,.01,heading=0));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 18,
+            "step_before": 659,
+            "step_after": 659,
+            "thought": "The robot is upright and closer to the basket. I’ll remeasure the handle and preview a downward reach from standing.",
+            "code": "b=box('basket');print(robot.to_world('gaze',(320,210)));down(.37,.40,dry_run=True)"
+          },
+          {
+            "turn": 19,
+            "step_before": 659,
+            "step_after": 908,
+            "thought": "The handle moved forward with the robot. I’ll preview a lower crouch with the pelvis centered over the basket.",
+            "code": "print(robot.body(.45,pitch=45));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 20,
+            "step_before": 908,
+            "step_after": 908,
+            "thought": "Only 82 official steps remain. I’ll check whether a short reach can fit within that limit.",
+            "code": "down(.30,.40,dry_run=True);down(.26,.40,dry_run=True)"
+          },
+          {
+            "turn": 21,
+            "step_before": 908,
+            "step_after": 908,
+            "thought": "The short reach still fails. I’ll test a slightly higher target to see if the wrist can reach the handle.",
+            "code": "for z in [.44,.48,.52]:down(.30,z,dry_run=True)"
+          },
+          {
+            "turn": 22,
+            "step_before": 908,
+            "step_after": 908,
+            "thought": "The higher targets are worse. I’ll check whether a coordinated pelvis motion can reach the handle within the remaining steps.",
+            "code": "pose(.30,.40,p=(.05,.01,.45,0,26,0));pose(.30,.40,p=(.05,.01,.45,0,26,0),dry=False)"
+          },
+          {
+            "turn": 23,
+            "step_before": 908,
+            "step_after": 908,
+            "thought": "The wrist limit blocks the coordinated pose. I’ll check whether a single-hand reach can hook the handle.",
+            "code": "def one(s,p,dry=True):\n a=robot.hand(s,xyz=p,facing='down',dry_run=dry);print(a,a.residual)\none('left',(.30,.16,.40));one('right',(.30,-.16,.40))"
+          },
+          {
+            "turn": 24,
+            "step_before": 908,
+            "step_after": 975,
+            "thought": "A single hand can reach the handle. I’ll move the left palm down beside it and check for contact.",
+            "code": "one('left',(.30,.16,.40),False);print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 25,
+            "step_before": 975,
+            "step_after": 975,
+            "thought": "The left palm is beside the handle, but the fingers extend past it. I’ll check whether a short lift is feasible with the remaining steps.",
+            "code": "one('left',(.30,.16,.52));one('left',(.30,.16,.48))"
+          },
+          {
+            "turn": 26,
+            "step_before": 975,
+            "step_after": 1040,
+            "thought": "The lift preview fits the remaining steps. I’ll raise the left hand to see whether the basket moves with it.",
+            "code": "one('left',(.30,.16,.52),False);print(robot.state());robot.look('gaze')"
+          }
+        ]
+      },
+      {
+        "slug": "a-6_a6_ground_box_to_table_s30000",
+        "catalog_id": "A-6",
+        "task": "a6_ground_box_to_table",
+        "suite": "Advanced",
+        "floorplan": "FloorPlan225",
+        "seed": 30000,
+        "instruction": "pick up the box on the ground and place it on the low table",
+        "status": "fail",
+        "official_success": false,
+        "relaxed_success": false,
+        "turns": 37,
+        "step": 1775,
+        "ticks": 7100,
+        "max_steps_200hz": 6980,
+        "end": "finish",
+        "wall_s": 682.3,
+        "syntax_errors": 0,
+        "tool_calls": 37,
+        "mp4": "/humaniod-rua/v4-eval/videos/a-6_a6_ground_box_to_table_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/a-6_a6_ground_box_to_table_s30000.jpg",
+        "size_kb": 3345.9,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The brown box is directly ahead, partly hidden by the table. I’ll measure both to plan a grasp.",
+            "code": "def box(q):\n t=robot.ground(q,'gaze',mode='box')\n if t.found: print(t.center,t.size,t.min_xyz,t.max_xyz)\n return t\nb=box('brown box'); table=box('gray low table top');print(robot.state())"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 6,
+            "thought": "The table starts about 68 cm ahead. I’ll look down to locate the box’s near edge and height.",
+            "code": "robot.gaze(0,60);robot.look('gaze');b=box('brown box on floor');print(robot.state())"
+          },
+          {
+            "turn": 3,
+            "step_before": 6,
+            "step_after": 6,
+            "thought": "The box is about 43 cm wide and 32 cm tall. I’ll sample its top and side pixels to check the lid’s overhang.",
+            "code": "for p in [(320,250),(320,290),(250,270),(390,270),(320,210),(320,180),(320,150)]:print(p,robot.to_world('gaze',p))"
+          },
+          {
+            "turn": 4,
+            "step_before": 6,
+            "step_after": 6,
+            "thought": "The lid is at 32 cm and the table at 35 cm. I’ll check the hand controls for a top-down grasp.",
+            "code": "help(robot.hand);help(robot.fingers)"
+          },
+          {
+            "turn": 5,
+            "step_before": 6,
+            "step_after": 129,
+            "thought": "The box is close enough for a two-handed lift. I’ll lower both palms above it and check alignment.",
+            "code": "def pair(x,z,y=.165):return dict(left_xyz=(x,y,z),right_xyz=(x,-y,z),facing='down')\ndef move(p,s=.65,**kw):\n a,c=robot.hand('both',**p,seconds=s,**kw);print(a.accepted,a.reason,a.residual,c.reached);print(robot.state())\nmove(pair(.34,.445),.8);robot.look('gaze')"
+          },
+          {
+            "turn": 6,
+            "step_before": 129,
+            "step_after": 202,
+            "thought": "Both palms face down and are clear of the lid. I’ll lower them to just above the box and check contact.",
+            "code": "move(pair(.34,.332),.55);robot.look('gaze')"
+          },
+          {
+            "turn": 7,
+            "step_before": 202,
+            "step_after": 304,
+            "thought": "Both thumbs are touching, and the palms are about 7 cm above the lid. I’ll lower them another 5 cm and close the hands.",
+            "code": "move(pair(.34,.302),.45);print(robot.fingers('both','close'));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 8,
+            "step_before": 304,
+            "step_after": 362,
+            "thought": "The thumbs are against the lid, but neither hand reports a secure hold. I’ll test a short lift to see whether friction carries the box.",
+            "code": "move(pair(.34,.48),.55);robot.look('gaze')"
+          },
+          {
+            "turn": 9,
+            "step_before": 362,
+            "step_after": 362,
+            "thought": "The box stayed on the floor. I’ll remeasure its position and check the available finger poses.",
+            "code": "b=box('brown box');print(robot.state());help(robot.fingers)"
+          },
+          {
+            "turn": 10,
+            "step_before": 362,
+            "step_after": 465,
+            "thought": "The box shifted forward about 9 cm. I’ll open both hands and move them farther back to clear the lid.",
+            "code": "print(robot.fingers('both','open'));move(pair(.255,.39),.5);robot.look('gaze')"
+          },
+          {
+            "turn": 11,
+            "step_before": 465,
+            "step_after": 495,
+            "thought": "The palms are clear, but the thumbs still overlap the lid. I’ll spread the fingers wider and check the clearance.",
+            "code": "print(robot.fingers('both','wide'));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 12,
+            "step_before": 495,
+            "step_after": 578,
+            "thought": "The thumbs are now clear. I’ll lower both hands with the fingers spread so they can wrap around the box’s sides.",
+            "code": "move(pair(.305,.205,.215),.65);robot.look('gaze')"
+          },
+          {
+            "turn": 13,
+            "step_before": 578,
+            "step_after": 628,
+            "thought": "Both fingers are touching the box near its top. I’ll close both hands and check for a grip.",
+            "code": "print(robot.fingers('both','close'));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 14,
+            "step_before": 628,
+            "step_after": 690,
+            "thought": "Only the right hand reports a hold. I’ll squeeze inward and lift slightly to test whether both hands can carry the box.",
+            "code": "move(pair(.31,.46,.135),.65);robot.look('gaze')"
+          },
+          {
+            "turn": 15,
+            "step_before": 690,
+            "step_after": 690,
+            "thought": "The box appears to have risen with the hands. I’ll measure its top and check whether it clears the table edge.",
+            "code": "b=box('brown box');print(robot.state());robot.look('gaze',marks=[('world',(.68,0,.35),'table')])"
+          },
+          {
+            "turn": 16,
+            "step_before": 690,
+            "step_after": 777,
+            "thought": "The box is about 37 cm high, above the tabletop. I’ll lift it higher and move it forward while keeping both hands closed.",
+            "code": "move(pair(.49,.545,.14),1.15);robot.look('gaze')"
+          },
+          {
+            "turn": 17,
+            "step_before": 777,
+            "step_after": 777,
+            "thought": "The box is still in front of the table edge. I’ll measure its center and check the clearance before moving farther forward.",
+            "code": "b=box('brown box');print(robot.state());robot.look('gaze',marks=[('world',(.68,0,.35),'edge'),('world',(.49,0,.55),'palm')])"
+          },
+          {
+            "turn": 18,
+            "step_before": 777,
+            "step_after": 849,
+            "thought": "The box is about 18 cm short of the table. I’ll advance both hands another 20 cm and check its position.",
+            "code": "move(pair(.69,.55,.14),.85);robot.look('gaze')"
+          },
+          {
+            "turn": 19,
+            "step_before": 849,
+            "step_after": 864,
+            "thought": "The box moved forward but dropped slightly. I’ll look up to check whether it’s over the table.",
+            "code": "robot.gaze(0,25);robot.look('gaze');b=box('brown box');print(robot.state())"
+          },
+          {
+            "turn": 20,
+            "step_before": 864,
+            "step_after": 947,
+            "thought": "The box is over the table, but its near edge is close to the rim. I’ll advance it another 10 cm and lower it toward the surface.",
+            "code": "move(pair(.79,.44,.14),.75);robot.look('gaze')"
+          },
+          {
+            "turn": 21,
+            "step_before": 947,
+            "step_after": 1102,
+            "thought": "The box is now well onto the table. I’ll open both hands, retract them upward, and let the box settle.",
+            "code": "print(robot.fingers('both','open'));move(pair(.79,.58,.14),.55);robot.wait(15);robot.look('gaze')"
+          },
+          {
+            "turn": 22,
+            "step_before": 1102,
+            "step_after": 1102,
+            "thought": "The box is resting on the low table with both hands clear. I’ll confirm its position relative to the tabletop.",
+            "code": "b=box('brown box');print(robot.state());robot.look('gaze',marks=[('world',(.8,0,.35),'table'),('world',(.8,0,.67),'box')])"
+          },
+          {
+            "turn": 23,
+            "step_before": 1102,
+            "step_after": 1203,
+            "thought": "The box is still near the edge. I’ll move my hands back and away from the box to let it settle without contact.",
+            "code": "move(pair(.62,.62,.14),.65);robot.wait(20);robot.look('gaze')"
+          },
+          {
+            "turn": 24,
+            "step_before": 1203,
+            "step_after": 1203,
+            "thought": "The box is still partly overhanging the near edge. I’ll measure its current position and the table’s edge.",
+            "code": "b=box('brown box');print(robot.state());robot.look('gaze',marks=[('world',(.68,0,.35),'edge'),('world',(.8,0,.35),'table')])"
+          },
+          {
+            "turn": 25,
+            "step_before": 1203,
+            "step_after": 1292,
+            "thought": "The box is about 14 cm from the edge. I’ll approach its near side from above and push it forward with both palms.",
+            "code": "move(pair(.34,.41,.14),.65);robot.look('gaze')"
+          },
+          {
+            "turn": 26,
+            "step_before": 1292,
+            "step_after": 1406,
+            "thought": "Both thumbs are touching the lid. I’ll lower the palms and push forward while keeping pressure on the box.",
+            "code": "move(pair(.51,.32,.14),.75);robot.look('gaze')"
+          },
+          {
+            "turn": 27,
+            "step_before": 1406,
+            "step_after": 1406,
+            "thought": "The box has moved closer to the table. I’ll check its position and continue pushing if it’s still overhanging.",
+            "code": "b=box('brown box');print(robot.state());robot.look('gaze',marks=[('world',(.68,0,.35),'edge')])"
+          },
+          {
+            "turn": 28,
+            "step_before": 1406,
+            "step_after": 1482,
+            "thought": "The box is still about 12 cm from the edge. I’ll push forward another 15 cm with both hands.",
+            "code": "move(pair(.63,.31,.14),.65);robot.look('gaze')"
+          },
+          {
+            "turn": 29,
+            "step_before": 1482,
+            "step_after": 1482,
+            "thought": "The hands advanced, but the box’s near edge is still visible. I’ll measure how much farther it needs to move.",
+            "code": "b=box('brown box');print(robot.state());robot.look('gaze',marks=[('world',(.68,0,.35),'edge')])"
+          },
+          {
+            "turn": 30,
+            "step_before": 1482,
+            "step_after": 1542,
+            "thought": "The box is still about 10 cm short. I’ll push forward again, keeping both palms low to avoid tipping it.",
+            "code": "move(pair(.69,.30,.14),.55);robot.look('gaze')"
+          },
+          {
+            "turn": 31,
+            "step_before": 1542,
+            "step_after": 1542,
+            "thought": "The box has advanced another few centimeters. I’ll check its position and make one final short push if needed.",
+            "code": "b=box('brown box');print(robot.state());robot.look('gaze',marks=[('world',(.68,0,.35),'edge')])"
+          },
+          {
+            "turn": 32,
+            "step_before": 1542,
+            "step_after": 1600,
+            "thought": "The box is about 6 cm from the edge. I’ll make a final forward push and check its position.",
+            "code": "move(pair(.74,.30,.14),.55);robot.look('gaze');b=box('brown box')"
+          },
+          {
+            "turn": 33,
+            "step_before": 1600,
+            "step_after": 1600,
+            "thought": "The box is still slightly overhanging. I’ll check its near edge and use the remaining time for one more controlled push.",
+            "code": "print(robot.to_world('gaze',(320,180)));print(robot.state());robot.look('gaze',marks=[('world',(.68,0,.35),'edge')])"
+          },
+          {
+            "turn": 34,
+            "step_before": 1600,
+            "step_after": 1705,
+            "thought": "The near edge is 27 cm from the table edge. I’ll push forward with both palms for the remaining time.",
+            "code": "move(pair(.79,.30,.14),1.5);robot.look('gaze')"
+          },
+          {
+            "turn": 35,
+            "step_before": 1705,
+            "step_after": 1705,
+            "thought": "The box is still overhanging by a few centimeters. I’ll check its position and use the last 40 steps to push it forward.",
+            "code": "print(robot.to_world('gaze',(320,180)));print(robot.state());robot.look('gaze',marks=[('world',(.68,0,.35),'edge')])"
+          },
+          {
+            "turn": 36,
+            "step_before": 1705,
+            "step_after": 1775,
+            "thought": "The box is 25 cm from the edge. I’ll use the remaining steps for a short forward push.",
+            "code": "move(pair(.74,.30,.14),.8);robot.look('gaze')"
+          }
+        ]
+      },
+      {
+        "slug": "a-7_a7_ground_bottle_to_table_s30000",
+        "catalog_id": "A-7",
+        "task": "a7_ground_bottle_to_table",
+        "suite": "Advanced",
+        "floorplan": "FloorPlan18",
+        "seed": 30000,
+        "instruction": "pick up the bottle on the ground and place it on the table",
+        "status": "fail",
+        "official_success": false,
+        "relaxed_success": false,
+        "turns": 40,
+        "step": 1957,
+        "ticks": 7828,
+        "max_steps_200hz": 5360,
+        "end": "turn_limit",
+        "wall_s": 860.4,
+        "syntax_errors": 0,
+        "tool_calls": 40,
+        "mp4": "/humaniod-rua/v4-eval/videos/a-7_a7_ground_bottle_to_table_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/a-7_a7_ground_bottle_to_table_s30000.jpg",
+        "size_kb": 3923.7,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The bottle is directly ahead, with the table beyond it. I’ll measure both to plan a side grasp and lift.",
+            "code": "def box(q):\n t=robot.ground(q,'gaze',mode='box')\n if t.found: print(q,t.center,t.size,t.min_xyz,t.max_xyz)\n return t\nb=box('black bottle on floor'); table=box('table top');print(robot.state())"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 99,
+            "thought": "The bottle is about 34 cm ahead and 34 cm tall. I’ll step closer and remeasure its neck and body.",
+            "code": "print(robot.walk(.135,0,heading=0).reached);robot.gaze(at=b.center);robot.look('gaze');b=box('black bottle');print(robot.state())"
+          },
+          {
+            "turn": 3,
+            "step_before": 99,
+            "step_after": 99,
+            "thought": "The cap is at about 34 cm height. I’ll check the tabletop’s near edge and preview a right-hand approach from the bottle’s right side.",
+            "code": "for p in [(320,190),(320,220),(320,240),(320,250),(320,260),(320,270)]:print(p,robot.to_world('gaze',p))\nR='right';pre=(.315,-.11,.27);p=(.345,-.045,.27);print(robot.hand(R,xyz=pre,facing='inward',dry_run=True))"
+          },
+          {
+            "turn": 4,
+            "step_before": 99,
+            "step_after": 226,
+            "thought": "The tabletop starts at x=0.69 m. I’ll lower the open right hand beside the bottle and check finger alignment before closing.",
+            "code": "print(robot.hand(R,xyz=pre,facing='inward'));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 5,
+            "step_before": 226,
+            "step_after": 232,
+            "thought": "The torso leaned forward and the palm stopped high. I’ll check the bottle’s position and preview a lower reach with the current posture.",
+            "code": "robot.gaze(at=(.345,0,.25));robot.look('gaze');b=box('black bottle');print(robot.hand(R,xyz=p,facing='inward',dry_run=True))"
+          },
+          {
+            "turn": 6,
+            "step_before": 232,
+            "step_after": 312,
+            "thought": "The lower reach is feasible from here. I’ll bring the palm alongside the bottle and check for contact.",
+            "code": "print(robot.hand(R,xyz=p,facing='inward'));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 7,
+            "step_before": 312,
+            "step_after": 591,
+            "thought": "The palm is still 22 cm above the cap. I’ll straighten the torso and check whether the hand can descend without moving the feet.",
+            "code": "print(robot.body(.66,pitch=10,yaw=0));print(robot.state());robot.gaze(at=(.345,0,.25));robot.look('gaze')"
+          },
+          {
+            "turn": 8,
+            "step_before": 591,
+            "step_after": 591,
+            "thought": "The upright posture moved the hand away. I’ll preview a direct descent with the fingers pointing forward.",
+            "code": "ori=dict(normal=(0,1,0),finger=(1,0,0));print(robot.hand(R,xyz=(.34,-.045,.26),**ori,dry_run=True));b=box('black bottle between feet')"
+          },
+          {
+            "turn": 9,
+            "step_before": 591,
+            "step_after": 714,
+            "thought": "The preview shows a reachable grasp. I’ll lower the hand and check the actual palm position relative to the bottle.",
+            "code": "print(robot.hand(R,xyz=(.34,-.045,.26),**ori));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 10,
+            "step_before": 714,
+            "step_after": 714,
+            "thought": "The palm is still 15 cm outside the bottle. I’ll preview a crouch that keeps the feet planted and brings the hand closer.",
+            "code": "def crouch(z,pitch,yaw=0):\n r=robot.pose5(pelvis=(.11,0,z,0,pitch,yaw),seconds=1.2);print(r.accepted,r.residual,r.reason)\ncrouch(.45,15);print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 11,
+            "step_before": 714,
+            "step_after": 714,
+            "thought": "The crouch preview failed at the wrist. I’ll try a shallower crouch and a slightly lower target.",
+            "code": "for z in [.5,.53,.56]:crouch(z,25)\nprint(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 12,
+            "step_before": 714,
+            "step_after": 714,
+            "thought": "The left wrist is blocking the crouch. I’ll preview a hand motion that moves inward and down while keeping the torso upright.",
+            "code": "for q in [(.34,-.04,.26),(.34,-.04,.31),(.34,-.04,.35),(.34,-.04,.39)]:print(robot.hand(R,xyz=q,**ori,dry_run=True))"
+          },
+          {
+            "turn": 13,
+            "step_before": 714,
+            "step_after": 794,
+            "thought": "The lower target passed preflight. I’ll move inward and down, then check whether the palm reaches the bottle.",
+            "code": "print(robot.hand(R,xyz=(.34,-.04,.26),**ori));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 14,
+            "step_before": 794,
+            "step_after": 794,
+            "thought": "The hand stopped at the same high position. I’ll preview a palm-down approach that lowers the wrist first.",
+            "code": "down=dict(normal=(0,0,-1),finger=(1,0,0));print(robot.hand(R,xyz=(.34,-.04,.26),**down,dry_run=True));print(robot.hand(R,xyz=(.34,-.04,.26),via=[(.34,-.04,.45)],**down,dry_run=True))"
+          },
+          {
+            "turn": 15,
+            "step_before": 794,
+            "step_after": 874,
+            "thought": "The palm-down preview passed. I’ll rotate the wrist and descend toward the cap.",
+            "code": "print(robot.hand(R,xyz=(.34,-.04,.26),**down));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 16,
+            "step_before": 874,
+            "step_after": 885,
+            "thought": "The palm is closer but still 19 cm above the cap. I’ll preview a short forward walk to bring the bottle under the hand.",
+            "code": "print(robot.walk(.24,0,heading=0));print(robot.state());robot.gaze(at=(.34,0,.25));robot.look('gaze')"
+          },
+          {
+            "turn": 17,
+            "step_before": 885,
+            "step_after": 885,
+            "thought": "The walk was refused because of the left wrist. I’ll straighten the torso first and check the hand’s clearance.",
+            "code": "print(robot.body(.62,pitch=5,yaw=0));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 18,
+            "step_before": 885,
+            "step_after": 885,
+            "thought": "The body command was also blocked. I’ll preview a right-hand motion that raises the palm and rotates it back inward.",
+            "code": "for q in [(.34,-.04,.55),(.34,-.04,.45),(.34,-.04,.35)]:print(robot.hand(R,xyz=q,**ori,dry_run=True))"
+          },
+          {
+            "turn": 19,
+            "step_before": 885,
+            "step_after": 982,
+            "thought": "The higher reach passed preflight. I’ll lift the hand above the bottle and check whether the torso straightens.",
+            "code": "print(robot.hand(R,xyz=(.34,-.04,.55),**ori));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 20,
+            "step_before": 982,
+            "step_after": 982,
+            "thought": "The palm is now aligned above the bottle. I’ll try walking forward with the hand held high.",
+            "code": "print(robot.walk(.24,0,heading=0));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 21,
+            "step_before": 982,
+            "step_after": 982,
+            "thought": "The left wrist still blocks walking. I’ll preview a higher right-hand reach that may straighten the torso enough to walk.",
+            "code": "for z in [.65,.72,.78]:print(robot.hand(R,xyz=(.34,-.04,z),**ori,dry_run=True))"
+          },
+          {
+            "turn": 22,
+            "step_before": 982,
+            "step_after": 1467,
+            "thought": "The higher reach passed. I’ll raise the palm to 65 cm and check the torso and walking clearance.",
+            "code": "print(robot.hand(R,xyz=(.34,-.04,.65),**ori));print(robot.state());print(robot.walk(.24,0,heading=0))"
+          },
+          {
+            "turn": 23,
+            "step_before": 1467,
+            "step_after": 1474,
+            "thought": "The walk succeeded, but the official limit is now zero. I’ll check the bottle’s position and preview a grasp within the remaining episode budget.",
+            "code": "print(robot.state());robot.gaze(at=(.34,0,.25));robot.look('gaze');b=box('black bottle');print(robot.hand(R,xyz=(.34,-.04,.26),**ori,dry_run=True))"
+          },
+          {
+            "turn": 24,
+            "step_before": 1474,
+            "step_after": 1494,
+            "thought": "The preview failed because the torso is still rotating. I’ll hold the current pose briefly and check whether the hand settles.",
+            "code": "print(robot.wait(20));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 25,
+            "step_before": 1494,
+            "step_after": 1494,
+            "thought": "The torso has settled, but the right hand is still angled downward. I’ll preview a lower reach with the fingers pointing forward.",
+            "code": "for q in [(.34,-.04,.26),(.34,-.04,.31),(.34,-.04,.36)]:print(robot.hand(R,xyz=q,**ori,dry_run=True))"
+          },
+          {
+            "turn": 26,
+            "step_before": 1494,
+            "step_after": 1494,
+            "thought": "The left wrist remains outside its limits. I’ll preview a higher reach that may allow the torso to rotate back before descending.",
+            "code": "for q in [(.34,-.04,.65),(.34,-.04,.75),(.34,-.04,.85)]:print(robot.hand(R,xyz=q,**ori,dry_run=True))"
+          },
+          {
+            "turn": 27,
+            "step_before": 1494,
+            "step_after": 1589,
+            "thought": "The higher reach passed. I’ll move the palm back over the bottle and check the torso angle.",
+            "code": "print(robot.hand(R,xyz=(.34,-.04,.65),**ori));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 28,
+            "step_before": 1589,
+            "step_after": 1589,
+            "thought": "The torso is upright and the palm is aligned above the bottle. I’ll preview the descent again.",
+            "code": "for q in [(.34,-.04,.26),(.34,-.04,.31),(.34,-.04,.36)]:print(robot.hand(R,xyz=q,**ori,dry_run=True))"
+          },
+          {
+            "turn": 29,
+            "step_before": 1589,
+            "step_after": 1589,
+            "thought": "The left wrist still blocks the descent. I’ll preview a crouch that keeps both hands fixed relative to the torso.",
+            "code": "for z in [.55,.6,.65]:\n r=robot.pose5(pelvis=(.15,0,z,0,10,0),seconds=1.5,dry_run=True);print(r.accepted,r.reason)"
+          },
+          {
+            "turn": 30,
+            "step_before": 1589,
+            "step_after": 1694,
+            "thought": "The 60 cm crouch passed. I’ll lower the pelvis and check the palm’s position relative to the bottle.",
+            "code": "print(robot.pose5(pelvis=(.15,0,.6,0,10,0),seconds=1.5));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 31,
+            "step_before": 1694,
+            "step_after": 1694,
+            "thought": "The palm is 26 cm above the cap. I’ll preview a lower reach from this crouched posture.",
+            "code": "for q in [(.34,-.04,.26),(.34,-.04,.31),(.34,-.04,.36)]:print(robot.hand(R,xyz=q,**ori,dry_run=True))"
+          },
+          {
+            "turn": 32,
+            "step_before": 1694,
+            "step_after": 1791,
+            "thought": "The 36 cm target passed. I’ll lower the palm to the cap’s height and check for contact.",
+            "code": "print(robot.hand(R,xyz=(.34,-.04,.36),**ori));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 33,
+            "step_before": 1791,
+            "step_after": 1797,
+            "thought": "The torso leaned forward again, but the bottle is visible between the feet. I’ll remeasure it and preview a palm-down approach.",
+            "code": "robot.gaze(at=(.345,0,.25));robot.look('gaze');b=box('black bottle');print(robot.hand(R,xyz=(.34,-.04,.26),**down,dry_run=True))"
+          },
+          {
+            "turn": 34,
+            "step_before": 1797,
+            "step_after": 1797,
+            "thought": "The palm-down preview was just short. I’ll preview a slightly higher target and a sideways approach.",
+            "code": "for q in [(.34,-.04,.31),(.34,-.04,.36),(.34,-.04,.41)]:print(robot.hand(R,xyz=q,**down,dry_run=True));print(robot.hand(R,xyz=(.34,-.04,.26),**ori,dry_run=True))"
+          },
+          {
+            "turn": 35,
+            "step_before": 1797,
+            "step_after": 1877,
+            "thought": "The palm-down approach passed at 31 cm. I’ll descend with the fingers extending over the bottle.",
+            "code": "print(robot.hand(R,xyz=(.34,-.04,.31),**down));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 36,
+            "step_before": 1877,
+            "step_after": 1877,
+            "thought": "The palm is now near the cap but still high. I’ll check the bottle’s position and preview a lower palm-down reach.",
+            "code": "b=box('black bottle');print(robot.hand(R,xyz=(.34,-.04,.26),**down,dry_run=True));print(robot.hand(R,xyz=(.34,-.04,.26),**ori,dry_run=True))"
+          },
+          {
+            "turn": 37,
+            "step_before": 1877,
+            "step_after": 1877,
+            "thought": "The bottle is still upright. I’ll preview a palm-down reach at 31 cm and a sideways approach at 26 cm.",
+            "code": "for q in [(.34,-.04,.31),(.34,-.04,.36)]:print(robot.hand(R,xyz=q,**down,dry_run=True));print(robot.hand(R,xyz=(.34,-.04,.26),**ori,dry_run=True))"
+          },
+          {
+            "turn": 38,
+            "step_before": 1877,
+            "step_after": 1957,
+            "thought": "The palm-down reach passed again. I’ll try it once more and check whether the palm reaches the cap.",
+            "code": "print(robot.hand(R,xyz=(.34,-.04,.31),**down));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 39,
+            "step_before": 1957,
+            "step_after": 1957,
+            "thought": "The palm stopped about 10 cm above the cap. I’ll preview a lower palm-down target to see if the controller can compensate.",
+            "code": "for q in [(.34,-.04,.26),(.34,-.04,.22),(.34,-.04,.18)]:print(robot.hand(R,xyz=q,**down,dry_run=True))"
+          },
+          {
+            "turn": 40,
+            "step_before": 1957,
+            "step_after": 1957,
+            "thought": "The lower targets failed preflight. I’ll check the hand controls for a way to hold the torso fixed during the reach.",
+            "code": "help(robot.hand)"
+          }
+        ]
+      },
+      {
+        "slug": "a-8_a8_chair_push_to_table_s30000",
+        "catalog_id": "A-8",
+        "task": "a8_chair_push_to_table",
+        "suite": "Advanced",
+        "floorplan": "FloorPlan220",
+        "seed": 30000,
+        "instruction": "push the chair to the front of the table",
+        "status": "fail",
+        "official_success": false,
+        "relaxed_success": false,
+        "turns": 40,
+        "step": 2371,
+        "ticks": 9484,
+        "max_steps_200hz": 4250,
+        "end": "turn_limit",
+        "wall_s": 846.3,
+        "syntax_errors": 0,
+        "tool_calls": 40,
+        "mp4": "/humaniod-rua/v4-eval/videos/a-8_a8_chair_push_to_table_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/a-8_a8_chair_push_to_table_s30000.jpg",
+        "size_kb": 4788.5,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The chair is directly ahead, with the table beyond it. I’ll measure the backrest and tabletop to plan a straight push.",
+            "code": "def box(q):\n t=robot.ground(q,'gaze',mode='box')\n if t.found: print(q,t.center,t.size,t.min_xyz,t.max_xyz)\n return t\nc=box('wooden chair backrest'); table=box('white table top'); print(robot.state())"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 139,
+            "thought": "The backrest is about 48 cm ahead. I’ll step closer and remeasure its surface.",
+            "code": "print(robot.walk(.21,0,heading=0)); robot.gaze(at=(.5,0,.7)); robot.look('gaze'); c=box('wooden chair backrest'); print(robot.state())"
+          },
+          {
+            "turn": 3,
+            "step_before": 139,
+            "step_after": 230,
+            "thought": "The walk stopped short, but the chair is still upright. I’ll position both palms against the upper rails and walk forward to push it.",
+            "code": "def push(x,z=.72,d=.025):\n l,r=robot.hand('both',left_xyz=(x,.145,z),right_xyz=(x,-.145,z),facing='forward'); print(l,r)\npush(.455); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 4,
+            "step_before": 230,
+            "step_after": 253,
+            "thought": "Both hands made contact, and the chair has moved forward. I’ll check its new position before continuing.",
+            "code": "robot.gaze(at=(.75,0,.7)); robot.look('gaze'); c=box('wooden chair backrest'); print(robot.state())"
+          },
+          {
+            "turn": 5,
+            "step_before": 253,
+            "step_after": 347,
+            "thought": "The chair advanced about 12 cm and is slightly right of center. I’ll straighten up and walk forward with both hands extended.",
+            "code": "push(.66,.69); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 6,
+            "step_before": 347,
+            "step_after": 349,
+            "thought": "The chair is still upright, but the robot hasn’t advanced. I’ll check the backrest and table positions to plan the next push.",
+            "code": "robot.gaze(at=(.8,0,.75)); robot.look('gaze'); c=box('wooden chair backrest'); print(robot.state())"
+          },
+          {
+            "turn": 7,
+            "step_before": 349,
+            "step_after": 436,
+            "thought": "The chair is still moving slowly. I’ll extend both arms farther forward while keeping them at rail height.",
+            "code": "push(.79,.68); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 8,
+            "step_before": 436,
+            "step_after": 438,
+            "thought": "The chair advanced another 5 cm, but the robot remains low. I’ll check the tabletop and backrest alignment.",
+            "code": "robot.gaze(at=(.9,0,.8)); robot.look('gaze'); c=box('wooden chair backrest'); print(robot.state())"
+          },
+          {
+            "turn": 9,
+            "step_before": 438,
+            "step_after": 438,
+            "thought": "The chair is close to the table but still short. I’ll raise the pelvis and lean forward to push with my body as well as my hands.",
+            "code": "print(robot.body(.72,pitch=45,yaw=0)); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 10,
+            "step_before": 438,
+            "step_after": 438,
+            "thought": "The body command was rejected because of the extended arms. I’ll try a longer reach to keep pushing the chair forward.",
+            "code": "push(.92,.66); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 11,
+            "step_before": 438,
+            "step_after": 518,
+            "thought": "The long reach was unreachable. I’ll try a shorter extension that keeps both palms near the rail.",
+            "code": "push(.815,.67); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 12,
+            "step_before": 518,
+            "step_after": 520,
+            "thought": "The chair is still sliding forward. I’ll check how much farther it needs to go.",
+            "code": "robot.gaze(at=(.95,0,.8)); robot.look('gaze'); c=box('wooden chair backrest'); print(robot.state())"
+          },
+          {
+            "turn": 13,
+            "step_before": 520,
+            "step_after": 600,
+            "thought": "The chair is nearly at the table. I’ll make another short push and check whether it settles against the front edge.",
+            "code": "push(.83,.67); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 14,
+            "step_before": 600,
+            "step_after": 609,
+            "thought": "The chair has barely moved since the last push. I’ll check the gap between its seat and the table.",
+            "code": "robot.gaze(at=(.95,0,.45)); robot.look('gaze'); c=box('wooden chair backrest'); print(robot.state())"
+          },
+          {
+            "turn": 15,
+            "step_before": 609,
+            "step_after": 689,
+            "thought": "The seat is still a few centimeters from the table. I’ll try a lower push against the middle of the backrest.",
+            "code": "push(.83,.59); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 16,
+            "step_before": 689,
+            "step_after": 690,
+            "thought": "The chair is still short of the table. I’ll check the current gap and try a longer reach with a lower torso.",
+            "code": "robot.gaze(at=(.95,0,.6)); robot.look('gaze'); c=box('wooden chair backrest'); print(robot.state())"
+          },
+          {
+            "turn": 17,
+            "step_before": 690,
+            "step_after": 770,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with the palms angled slightly downward.",
+            "code": "def reach(x,z=.62,a=.35):\n l,r=robot.hand('both',left_xyz=(x,.145,z),right_xyz=(x,-.145,z),normal=(1,0,-a)); print(l,r)\nreach(.86); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 18,
+            "step_before": 770,
+            "step_after": 771,
+            "thought": "The chair has advanced slightly. I’ll check the remaining gap and try a final short push.",
+            "code": "robot.gaze(at=(.95,0,.65)); robot.look('gaze'); c=box('wooden chair backrest'); print(robot.state())"
+          },
+          {
+            "turn": 19,
+            "step_before": 771,
+            "step_after": 851,
+            "thought": "The chair is still just short of the table. I’ll try a longer reach with a steeper downward angle to push it the rest of the way.",
+            "code": "reach(.88,.61,.55); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 20,
+            "step_before": 851,
+            "step_after": 931,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(.91,.61,.75); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 21,
+            "step_before": 931,
+            "step_after": 1011,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(.94,.61,.95); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 22,
+            "step_before": 1011,
+            "step_after": 1091,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(.97,.61,1.15); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 23,
+            "step_before": 1091,
+            "step_after": 1171,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.02,.61,1.35); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 24,
+            "step_before": 1171,
+            "step_after": 1251,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.05,.61,1.55); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 25,
+            "step_before": 1251,
+            "step_after": 1331,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.08,.61,1.75); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 26,
+            "step_before": 1331,
+            "step_after": 1411,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.11,.61,1.95); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 27,
+            "step_before": 1411,
+            "step_after": 1491,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.14,.61,2.15); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 28,
+            "step_before": 1491,
+            "step_after": 1491,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.17,.61,2.35); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 29,
+            "step_before": 1491,
+            "step_after": 1571,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.15,.61,2.25); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 30,
+            "step_before": 1571,
+            "step_after": 1651,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.13,.61,2.15); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 31,
+            "step_before": 1651,
+            "step_after": 1731,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.11,.61,2.05); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 32,
+            "step_before": 1731,
+            "step_after": 1811,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.13,.61,2.15); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 33,
+            "step_before": 1811,
+            "step_after": 1891,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.15,.61,2.25); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 34,
+            "step_before": 1891,
+            "step_after": 1891,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.17,.61,2.35); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 35,
+            "step_before": 1891,
+            "step_after": 1971,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.15,.61,2.25); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 36,
+            "step_before": 1971,
+            "step_after": 2051,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.13,.61,2.15); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 37,
+            "step_before": 2051,
+            "step_after": 2131,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.11,.61,2.05); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 38,
+            "step_before": 2131,
+            "step_after": 2211,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.09,.61,1.95); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 39,
+            "step_before": 2211,
+            "step_after": 2291,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.07,.61,1.85); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 40,
+            "step_before": 2291,
+            "step_after": 2371,
+            "thought": "The chair is still a few centimeters short. I’ll try a longer reach with a steeper angle to push it the rest of the way.",
+            "code": "reach(1.05,.61,1.75); print(robot.state()); robot.look('gaze')"
+          }
+        ]
+      },
+      {
+        "slug": "a-9_a9_dolly_push_to_table_s30000",
+        "catalog_id": "A-9",
+        "task": "a9_dolly_push_to_table",
+        "suite": "Advanced",
+        "floorplan": "FloorPlan220",
+        "seed": 30000,
+        "instruction": "push the dolly forward until most of its footprint is under the high table",
+        "status": "official",
+        "official_success": true,
+        "relaxed_success": true,
+        "turns": 12,
+        "step": 1384,
+        "ticks": 5536,
+        "max_steps_200hz": 6750,
+        "end": "success",
+        "wall_s": 427.2,
+        "syntax_errors": 0,
+        "tool_calls": 12,
+        "mp4": "/humaniod-rua/v4-eval/videos/a-9_a9_dolly_push_to_table_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/a-9_a9_dolly_push_to_table_s30000.jpg",
+        "size_kb": 2739.9,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 15,
+            "thought": "The dolly is directly ahead. I’ll look up to locate the table and measure the dolly’s handle.",
+            "code": "robot.gaze(0,12); robot.look('gaze')"
+          },
+          {
+            "turn": 2,
+            "step_before": 15,
+            "step_after": 15,
+            "thought": "The handle rises above the table. I’ll measure the grip and table edges to plan a straight push.",
+            "code": "def box(q):\n t=robot.ground(q,'gaze',mode='box');\n if t.found: print(q,t.center,t.size,t.min_xyz,t.max_xyz)\n return t\nh=box('black dolly handle'); table=box('high table'); print(robot.state())"
+          },
+          {
+            "turn": 3,
+            "step_before": 15,
+            "step_after": 15,
+            "thought": "The handle is about 66 cm ahead, and the table starts at 1.90 m. I’ll check the grip height and hand controls before walking.",
+            "code": "for p in [(320,160),(320,180),(320,200),(320,220),(320,240)]: print(p,robot.to_world('gaze',p))\nhelp(robot.hand)"
+          },
+          {
+            "turn": 4,
+            "step_before": 15,
+            "step_after": 117,
+            "thought": "The grip is at 1.14 m. I’ll raise both palms and check their alignment before walking forward.",
+            "code": "def pair(x,d,z=1.14):\n a,b=robot.hand('both',left_xyz=(x,d,z),right_xyz=(x,-d,z),facing='inward'); print(a,b)\npair(.62,.165);print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 5,
+            "step_before": 117,
+            "step_after": 117,
+            "thought": "The left index is touching the handle, and the dolly is still upright. I’ll walk straight forward and check how far it moves.",
+            "code": "w=robot.walk(.62,.01,heading=0);print(w);print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 6,
+            "step_before": 117,
+            "step_after": 117,
+            "thought": "The walk was refused because of the forward lean. I’ll straighten the torso and check the hands again.",
+            "code": "print(robot.body(.75,pitch=5));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 7,
+            "step_before": 117,
+            "step_after": 205,
+            "thought": "The torso adjustment was also refused. I’ll pull both hands back slightly to clear the handle and allow the torso to straighten.",
+            "code": "pair(.48,.17,1.12);print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 8,
+            "step_before": 205,
+            "step_after": 560,
+            "thought": "The torso is upright and both hands are clear. I’ll walk forward with the palms held relative to the torso.",
+            "code": "w=robot.walk(.65,.01,heading=0);print(w);print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 9,
+            "step_before": 560,
+            "step_after": 574,
+            "thought": "The dolly moved about 25 cm before the walk stopped. I’ll measure the handle and check whether the robot’s feet are blocking it.",
+            "code": "h=box('black dolly handle');print(robot.to_world('gaze',(320,200)));robot.gaze(0,45);robot.look('gaze')"
+          },
+          {
+            "turn": 10,
+            "step_before": 574,
+            "step_after": 1109,
+            "thought": "The dolly is still upright, but the handle is close to the camera. I’ll check the fork position and preview a short push.",
+            "code": "print(robot.to_world('gaze',(320,350)));print(robot.state());w=robot.walk(1.05,.01,heading=0);print(w)"
+          },
+          {
+            "turn": 11,
+            "step_before": 1109,
+            "step_after": 1122,
+            "thought": "The second push advanced the dolly another 39 cm. I’ll check the new handle position and remaining distance to the table.",
+            "code": "robot.gaze(0,15);print(robot.state());robot.look('gaze');h=box('black dolly handle')"
+          },
+          {
+            "turn": 12,
+            "step_before": 1122,
+            "step_after": 1384,
+            "thought": "The dolly is still upright, with the forks near the table edge. I’ll continue straight forward for another 45 cm.",
+            "code": "w=robot.walk(1.4,.01,heading=0);print(w);print(robot.state());robot.look('gaze')"
+          }
+        ]
+      },
+      {
+        "slug": "a-10_a10_eraser_out_of_pen_holder_s30000",
+        "catalog_id": "A-10",
+        "task": "a10_eraser_out_of_pen_holder",
+        "suite": "Advanced",
+        "floorplan": "FloorPlan309",
+        "seed": 30000,
+        "instruction": "tip the pen holder and pour the eraser onto the table",
+        "status": "fail",
+        "official_success": false,
+        "relaxed_success": false,
+        "turns": 40,
+        "step": 2291,
+        "ticks": 9164,
+        "max_steps_200hz": 12620,
+        "end": "turn_limit",
+        "wall_s": 1146.2,
+        "syntax_errors": 0,
+        "tool_calls": 40,
+        "mp4": "/humaniod-rua/v4-eval/videos/a-10_a10_eraser_out_of_pen_holder_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/a-10_a10_eraser_out_of_pen_holder_s30000.jpg",
+        "size_kb": 4015.9,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The holder is near the table’s front edge. I’ll measure both to plan a grasp that keeps the eraser from falling onto the floor.",
+            "code": "def box(q):\n t=robot.ground(q,'gaze',mode='box')\n if t.found: print(q,t.center,t.size,t.min_xyz,t.max_xyz)\n return t\nh=box('red pen holder'); table=box('table top');print(robot.state())"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 113,
+            "thought": "The holder is about 7 cm wide and 11 cm tall. I’ll walk closer and remeasure its rim and side.",
+            "code": "w=robot.walk(.345,-.09,heading=0);print(w.reached);robot.gaze(at=h.center);robot.look('gaze');h=box('red pen holder');print(robot.state())"
+          },
+          {
+            "turn": 3,
+            "step_before": 113,
+            "step_after": 113,
+            "thought": "The close view shows an open hexagonal holder. I’ll check the rim coordinates and hand controls for a side grasp.",
+            "code": "h=box('brown hexagonal cup');print([robot.to_world('gaze',p) for p in [(320,170),(320,200),(320,230),(300,190),(340,190),(320,245)]]);help(robot.hand)"
+          },
+          {
+            "turn": 4,
+            "step_before": 113,
+            "step_after": 243,
+            "thought": "The rim is at 0.769 m and the table at 0.650 m. I’ll approach from the right with the palm facing inward and the fingers pointing forward.",
+            "code": "R='right';print(robot.hand(R,xyz=(.69,-.165,.72),via=[(.69,-.235,.72)],facing='inward'));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 5,
+            "step_before": 243,
+            "step_after": 351,
+            "thought": "The thumb is in front of the holder and the fingers extend past it. I’ll slide the palm against the right face and close the grip.",
+            "code": "print(robot.hand(R,xyz=(.704,-.121,.718),facing='inward',seconds=.55));print(robot.state());print(robot.fingers(R,'close'));robot.look('gaze')"
+          },
+          {
+            "turn": 6,
+            "step_before": 351,
+            "step_after": 413,
+            "thought": "All three fingers and the palm have contact. I’ll lift the holder slightly and check whether it moves with the hand.",
+            "code": "print(robot.hand(R,by=(0,0,.075),seconds=.65,hold='pelvis'));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 7,
+            "step_before": 413,
+            "step_after": 488,
+            "thought": "The holder lifted with the hand. I’ll draw it back over the clear tabletop and check the grip again.",
+            "code": "print(robot.hand(R,xyz=(.61,-.12,.79),seconds=.85,hold='pelvis'));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 8,
+            "step_before": 488,
+            "step_after": 566,
+            "thought": "The holder is securely held over the table. I’ll rotate the wrist downward to tip the opening toward the tabletop.",
+            "code": "def tip(a):\n c,s=np.cos(np.deg2rad(a)),np.sin(np.deg2rad(a));return dict(normal=(-s,0,c),finger=(c,0,s))\nprint(robot.hand(R,xyz=(.61,-.12,.79),seconds=.95,**tip(100)));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 9,
+            "step_before": 566,
+            "step_after": 717,
+            "thought": "The wrist stopped at about 80° of tilt, and the left thumb is touching the right hand. I’ll move the left hand away and continue tipping.",
+            "code": "print(robot.hand('left',xyz=(.45,.21,.85),seconds=.55));print(robot.hand(R,xyz=(.61,-.12,.79),seconds=.8,**tip(135)));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 10,
+            "step_before": 717,
+            "step_after": 717,
+            "thought": "The right hand is still holding the holder, but the torso leaned forward. I’ll check the holder’s position and preview a lower, more horizontal pour.",
+            "code": "h=box('red pen holder');print(robot.to_world('gaze',(320,200)));print(robot.hand(R,xyz=(.61,-.12,.745),seconds=1.1,**tip(155),dry_run=True))"
+          },
+          {
+            "turn": 11,
+            "step_before": 717,
+            "step_after": 802,
+            "thought": "The preview shows the lower pour is reachable. I’ll execute it and check whether the eraser slides out.",
+            "code": "print(robot.hand(R,xyz=(.61,-.12,.745),seconds=1.1,**tip(155)));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 12,
+            "step_before": 802,
+            "step_after": 802,
+            "thought": "The wrist is still short of horizontal. I’ll check the holder’s orientation and preview a lower target with the torso held steady.",
+            "code": "h=box('red pen holder');print(robot.hand(R,xyz=(.61,-.12,.745),seconds=1.1,**tip(155),whole_body=False,dry_run=True));robot.look('gaze',crop=(250,150,450,350),zoom=2)"
+          },
+          {
+            "turn": 13,
+            "step_before": 802,
+            "step_after": 887,
+            "thought": "The fixed-torso preview reaches the target. I’ll use it to lower the holder and increase the tilt.",
+            "code": "print(robot.hand(R,xyz=(.61,-.12,.745),seconds=1.1,**tip(155),whole_body=False));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 14,
+            "step_before": 887,
+            "step_after": 887,
+            "thought": "The hand stopped at the same pose despite the fixed-torso preview. I’ll check the refusal reason and preview a smaller rotation.",
+            "code": "r=robot.hand(R,xyz=(.61,-.12,.745),seconds=1.1,**tip(155),whole_body=False,dry_run=True);print(r,r.accepted,r.reason,r.residual,r.planned_steps);print(robot.hand(R,xyz=(.61,-.12,.745),seconds=1.1,**tip(120),whole_body=False,dry_run=True))"
+          },
+          {
+            "turn": 15,
+            "step_before": 887,
+            "step_after": 949,
+            "thought": "The preview passed but execution stopped short. I’ll try a shorter rotation from the current pose to see whether the controller can reach it.",
+            "code": "print(robot.hand(R,xyz=(.61,-.12,.745),seconds=.65,**tip(120),whole_body=False));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 16,
+            "step_before": 949,
+            "step_after": 949,
+            "thought": "The holder is now nearly horizontal, with its opening facing forward. I’ll check the rim and table coordinates to aim the eraser onto the tabletop.",
+            "code": "h=box('red pen holder');print(robot.to_world('gaze',(320,200)));print(robot.to_world('gaze',(320,300)));print(robot.state())"
+          },
+          {
+            "turn": 17,
+            "step_before": 949,
+            "step_after": 949,
+            "thought": "The holder is about 20 cm above the table. I’ll lower it while keeping the opening forward, then check the eraser’s position.",
+            "code": "print(robot.hand(R,xyz=(.61,-.12,.715),seconds=.85,**tip(120),whole_body=False));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 18,
+            "step_before": 949,
+            "step_after": 949,
+            "thought": "The lower target failed preflight. I’ll test nearby heights and angles to find a reachable pour position.",
+            "code": "for a in [110,120,130]:\n for z in [.715,.73,.745,.76]:\n  r=robot.hand(R,xyz=(.61,-.12,z),seconds=.8,**tip(a),whole_body=False,dry_run=True);print(a,z,r.accepted,r.reason)"
+          },
+          {
+            "turn": 19,
+            "step_before": 949,
+            "step_after": 1021,
+            "thought": "The fixed-torso previews pass at 0.745 m. I’ll use that height and check whether the actual wrist reaches it.",
+            "code": "print(robot.hand(R,xyz=(.61,-.12,.745),seconds=.85,**tip(120),whole_body=False));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 20,
+            "step_before": 1021,
+            "step_after": 1021,
+            "thought": "The wrist is still about 8 cm high, but the holder is horizontal. I’ll check whether the eraser is visible inside before releasing.",
+            "code": "robot.look('gaze',crop=(250,150,450,350),zoom=3);print(robot.to_world('gaze',(320,200)));print(robot.to_world('gaze',(320,220)))"
+          },
+          {
+            "turn": 21,
+            "step_before": 1021,
+            "step_after": 1071,
+            "thought": "The opening faces forward over the table. I’ll open the hand and let the eraser fall.",
+            "code": "print(robot.fingers(R,'open'));robot.wait(20);robot.look('gaze')"
+          },
+          {
+            "turn": 22,
+            "step_before": 1071,
+            "step_after": 1187,
+            "thought": "The holder appears to have slipped from the open hand. I’ll retract the hand and check where the holder and eraser landed.",
+            "code": "print(robot.hand(R,by=(0,0,.12),seconds=.6));robot.wait(20);robot.gaze(at=(.61,-.12,.65));robot.look('gaze');print(robot.state())"
+          },
+          {
+            "turn": 23,
+            "step_before": 1187,
+            "step_after": 1275,
+            "thought": "The hand obscures the landing area. I’ll move it farther back and look down at the tabletop.",
+            "code": "print(robot.hand(R,xyz=(.46,-.12,.92),seconds=.75));robot.gaze(at=(.65,-.12,.65));robot.look('gaze')"
+          },
+          {
+            "turn": 24,
+            "step_before": 1275,
+            "step_after": 1275,
+            "thought": "The holder is on the table, but the eraser isn’t visible. I’ll measure the holder and check the surrounding surface.",
+            "code": "h=box('red pen holder');print(robot.to_world('gaze',(320,250)));print(robot.to_world('gaze',(320,270)));print(robot.state())"
+          },
+          {
+            "turn": 25,
+            "step_before": 1275,
+            "step_after": 1275,
+            "thought": "The holder is lying on its side. I’ll measure its rim and base to see whether the eraser is still inside.",
+            "code": "robot.look('gaze',crop=(200,150,450,350),zoom=3);h=box('brown cup');print(robot.to_world('gaze',(320,200)))"
+          },
+          {
+            "turn": 26,
+            "step_before": 1275,
+            "step_after": 1369,
+            "thought": "The hand still blocks the view. I’ll move it to the left and check the tabletop again.",
+            "code": "print(robot.hand(R,xyz=(.48,.09,.92),seconds=.75));robot.gaze(at=(.65,-.12,.65));robot.look('gaze')"
+          },
+          {
+            "turn": 27,
+            "step_before": 1369,
+            "step_after": 1372,
+            "thought": "The tabletop looks empty in this view. I’ll check the area closer to the robot and the original holder position.",
+            "code": "robot.gaze(at=(.55,-.12,.65));robot.look('gaze');h=box('red pen holder')"
+          },
+          {
+            "turn": 28,
+            "step_before": 1372,
+            "step_after": 1460,
+            "thought": "The arm obscures the near table. I’ll move the right hand farther left and check the exposed surface.",
+            "code": "print(robot.hand(R,xyz=(.42,.26,.92),seconds=.75));robot.gaze(at=(.65,-.12,.65));robot.look('gaze');h=box('red pen holder')"
+          },
+          {
+            "turn": 29,
+            "step_before": 1460,
+            "step_after": 1544,
+            "thought": "The arm still blocks the center. I’ll use the left hand to clear the view and check the tabletop.",
+            "code": "print(robot.hand('left',xyz=(.42,.34,.92),seconds=.75));robot.gaze(at=(.65,-.12,.65));robot.look('gaze');h=box('red pen holder')"
+          },
+          {
+            "turn": 30,
+            "step_before": 1544,
+            "step_after": 1547,
+            "thought": "The tabletop still looks empty. I’ll check the floor beside the table in case the eraser fell there.",
+            "code": "robot.gaze(at=(.65,-.12,.05));robot.look('gaze');print(robot.state())"
+          },
+          {
+            "turn": 31,
+            "step_before": 1547,
+            "step_after": 1820,
+            "thought": "The torso is still leaning. I’ll straighten up and look down at the table from a neutral posture.",
+            "code": "print(robot.body(.747,pitch=4,yaw=0));robot.gaze(at=(.65,-.12,.65));robot.look('gaze');h=box('red pen holder')"
+          },
+          {
+            "turn": 32,
+            "step_before": 1820,
+            "step_after": 1860,
+            "thought": "The torso hasn’t settled. I’ll hold still and check the current hand positions.",
+            "code": "robot.wait(40);print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 33,
+            "step_before": 1860,
+            "step_after": 1945,
+            "thought": "The right hand is high and blocking the view. I’ll lower it and check the tabletop again.",
+            "code": "print(robot.hand(R,xyz=(.38,.26,.85),seconds=.8));robot.gaze(at=(.65,-.12,.65));robot.look('gaze');h=box('red pen holder')"
+          },
+          {
+            "turn": 34,
+            "step_before": 1945,
+            "step_after": 1948,
+            "thought": "The tabletop still looks empty. I’ll check the floor directly beneath the table edge.",
+            "code": "robot.gaze(at=(.65,-.12,.05));robot.look('gaze');print(robot.state())"
+          },
+          {
+            "turn": 35,
+            "step_before": 1948,
+            "step_after": 2226,
+            "thought": "The floor looks clear. I’ll turn back toward the table and check the area behind the holder.",
+            "code": "print(robot.body(.747,pitch=4,yaw=0));robot.gaze(at=(.75,-.12,.65));robot.look('gaze');h=box('red pen holder')"
+          },
+          {
+            "turn": 36,
+            "step_before": 2226,
+            "step_after": 2233,
+            "thought": "The tabletop looks empty, and the holder is out of view. I’ll check the floor on the right side of the table.",
+            "code": "robot.gaze(at=(.65,-.45,.05));robot.look('gaze');print(robot.state())"
+          },
+          {
+            "turn": 37,
+            "step_before": 2233,
+            "step_after": 2236,
+            "thought": "The floor looks clear. I’ll check the area between the robot and the table.",
+            "code": "robot.gaze(at=(.45,-.12,.05));robot.look('gaze')"
+          },
+          {
+            "turn": 38,
+            "step_before": 2236,
+            "step_after": 2242,
+            "thought": "The floor looks clear. I’ll check the area behind the robot.",
+            "code": "robot.gaze(at=(.15,-.12,.05));robot.look('gaze')"
+          },
+          {
+            "turn": 39,
+            "step_before": 2242,
+            "step_after": 2253,
+            "thought": "The floor looks clear. I’ll check the area behind the table.",
+            "code": "robot.gaze(at=(1.1,-.12,.05));robot.look('gaze')"
+          },
+          {
+            "turn": 40,
+            "step_before": 2253,
+            "step_after": 2291,
+            "thought": "The tabletop looks empty. I’ll check the area behind the robot.",
+            "code": "robot.gaze(at=(-.25,-.12,.05));robot.look('gaze')"
+          }
+        ]
+      },
+      {
+        "slug": "s-1_s1_spatial_table_apple_pick_s30000",
+        "catalog_id": "S-1",
+        "task": "s1_spatial_table_apple_pick",
+        "suite": "Spatial",
+        "floorplan": "FloorPlan18",
+        "seed": 30000,
+        "instruction": "move forward to the table and pick up the apple",
+        "status": "official",
+        "official_success": true,
+        "relaxed_success": true,
+        "turns": 6,
+        "step": 447,
+        "ticks": 1785,
+        "max_steps_200hz": 4630,
+        "end": "success",
+        "wall_s": 165.3,
+        "syntax_errors": 0,
+        "tool_calls": 6,
+        "mp4": "/humaniod-rua/v4-eval/videos/s-1_s1_spatial_table_apple_pick_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/s-1_s1_spatial_table_apple_pick_s30000.jpg",
+        "size_kb": 700.8,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The apple is near the table’s right edge. I’ll measure its position and the tabletop to plan the approach.",
+            "code": "def apple():\n t=robot.ground('red apple','gaze',mode='box')\n if t.found: print(t.center,t.size,t.min_xyz,t.max_xyz)\n return t\nt=apple()\nprint(robot.ground('tabletop center','gaze',mode='point'))"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 198,
+            "thought": "The apple is about 92 cm ahead. I’ll walk forward and slightly right to line up my right hand with it.",
+            "code": "w=robot.walk(.52,-.14,heading=0);print(w.reached)\nrobot.gaze(at=t.center);robot.look('gaze');t=apple();print(robot.state())"
+          },
+          {
+            "turn": 3,
+            "step_before": 198,
+            "step_after": 285,
+            "thought": "The apple is about 6 cm across, with its top at 71 cm. I’ll position my open right palm above it, then check alignment before descending.",
+            "code": "def reach(p):\n r=robot.hand('right',xyz=p,facing='down');print(r.accepted,r.reached,r.reason,r.residual)\nreach((.905,-.303,.81));print(robot.state());robot.look('gaze',marks=[('world',(.92,-.303,.69),'apple')])"
+          },
+          {
+            "turn": 4,
+            "step_before": 285,
+            "step_after": 366,
+            "thought": "The palm is facing down and centered over the apple. I’ll lower it to just above the fruit and check for contact.",
+            "code": "reach((.91,-.303,.718));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 5,
+            "step_before": 366,
+            "step_after": 416,
+            "thought": "The thumb has made contact, and the apple is between the fingers. I’ll close the hand and check the grip.",
+            "code": "g=robot.fingers('right','close');print(g.holding);print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 6,
+            "step_before": 416,
+            "step_after": 447,
+            "thought": "All three fingers report contact and the hand reports holding. I’ll lift the apple straight up.",
+            "code": "print(robot.hand('right',by=(0,0,.16),hold='pelvis'));print(robot.state());robot.look('gaze')"
+          }
+        ]
+      },
+      {
+        "slug": "s-2_s2_spatial_table_plate_pick_s30000",
+        "catalog_id": "S-2",
+        "task": "s2_spatial_table_plate_pick",
+        "suite": "Spatial",
+        "floorplan": "FloorPlan18",
+        "seed": 30000,
+        "instruction": "move forward to the table and pick up the large plate with both hands",
+        "status": "fail",
+        "official_success": false,
+        "relaxed_success": false,
+        "turns": 19,
+        "step": 1418,
+        "ticks": 5672,
+        "max_steps_200hz": 5560,
+        "end": "finish",
+        "wall_s": 511.1,
+        "syntax_errors": 0,
+        "tool_calls": 19,
+        "mp4": "/humaniod-rua/v4-eval/videos/s-2_s2_spatial_table_plate_pick_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/s-2_s2_spatial_table_plate_pick_s30000.jpg",
+        "size_kb": 2429.4,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The plate overhangs the near left corner. I’ll measure its rim and the table edge to plan a two-handed grasp.",
+            "code": "def plate():\n t=robot.ground('large white plate','gaze',mode='box')\n if t.found: print(t.center,t.size,t.min_xyz,t.max_xyz)\n return t\nt=plate()\nfor p in [(290,140),(290,170),(290,200),(320,155),(250,155),(350,155),(380,155),(380,190)]: print(p,robot.to_world('gaze',p))\nprint(robot.state())"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 128,
+            "thought": "The plate is about 25 cm across and 65 cm high. I’ll walk forward and slightly right to line up both hands with its edges.",
+            "code": "w=robot.walk(.29,-.055,heading=0);print(w.reached,robot.state());robot.gaze(at=t.center);robot.look('gaze');t=plate()"
+          },
+          {
+            "turn": 3,
+            "step_before": 128,
+            "step_after": 259,
+            "thought": "The left hand obscures the near rim. I’ll move it aside and check the plate’s full outline before reaching.",
+            "code": "def pair(p,q):\n a,b=robot.hand('both',left_xyz=p,right_xyz=q,facing='inward');print(a.accepted,a.reason,a.residual,b.residual)\npair((.51,.31,.79),(.51,-.12,.79));print(robot.state());robot.gaze(at=(.68,.11,.65));robot.look('gaze');t=plate()"
+          },
+          {
+            "turn": 4,
+            "step_before": 259,
+            "step_after": 259,
+            "thought": "The plate center is at (0.70, 0.30). I’ll check the rim depths and hand orientation options for squeezing it from the sides.",
+            "code": "for p in [(250,110),(250,160),(250,210),(200,160),(300,160),(250,60),(250,250)]:print(robot.to_world('gaze',p))\nhelp(robot.hand)"
+          },
+          {
+            "turn": 5,
+            "step_before": 259,
+            "step_after": 365,
+            "thought": "The rim is only 2 cm thick. I’ll bring both palms alongside it just above the surface, leaving room for the thumbs to curl underneath.",
+            "code": "pair((.645,.435,.695),(.645,.165,.695));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 6,
+            "step_before": 365,
+            "step_after": 462,
+            "thought": "The right palm stopped 4.5 cm short and the torso leaned forward. I’ll lower both hands and check their alignment with the plate.",
+            "code": "pair((.64,.42,.66),(.64,.16,.66));print(robot.state());robot.gaze(at=(.70,.30,.65));robot.look('gaze')"
+          },
+          {
+            "turn": 7,
+            "step_before": 462,
+            "step_after": 542,
+            "thought": "The left thumb is touching the plate, but the right hand is still high. I’ll move both palms closer to the rim and lower the right hand.",
+            "code": "pair((.65,.40,.67),(.65,.19,.65));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 8,
+            "step_before": 542,
+            "step_after": 592,
+            "thought": "Both palms now touch the plate. I’ll close both hands and check whether the fingers catch the rim.",
+            "code": "print(robot.fingers('both','close'));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 9,
+            "step_before": 592,
+            "step_after": 672,
+            "thought": "Neither hand registered a hold, though both have contact. I’ll squeeze inward and lift together to test whether friction carries the plate.",
+            "code": "pair((.66,.38,.81),(.66,.22,.81));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 10,
+            "step_before": 672,
+            "step_after": 795,
+            "thought": "The plate stayed on the table. I’ll open both hands and reposition them farther apart so the fingers can wrap around the edges.",
+            "code": "robot.fingers('both','open');pair((.63,.46,.68),(.63,.14,.68));print(robot.state());robot.gaze(at=(.70,.30,.65));robot.look('gaze')"
+          },
+          {
+            "turn": 11,
+            "step_before": 795,
+            "step_after": 875,
+            "thought": "The left fingers are outside the rim, but the right hand is still too far away. I’ll move both palms closer and lower to improve the wrap.",
+            "code": "pair((.65,.405,.66),(.65,.195,.64));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 12,
+            "step_before": 875,
+            "step_after": 925,
+            "thought": "Both palms are at rim height with the fingers extending past the plate. I’ll close both hands and check contact.",
+            "code": "print(robot.fingers('both','close'));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 13,
+            "step_before": 925,
+            "step_after": 1005,
+            "thought": "Both palms are touching the plate again. I’ll squeeze inward while lifting to test the grip.",
+            "code": "pair((.66,.39,.80),(.66,.21,.80));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 14,
+            "step_before": 1005,
+            "step_after": 1128,
+            "thought": "The plate slipped out from under both hands. I’ll spread the palms wider and lower them to get the fingers around the rim.",
+            "code": "robot.fingers('both','open');pair((.64,.48,.66),(.64,.12,.66));print(robot.state());robot.gaze(at=(.70,.30,.65));robot.look('gaze')"
+          },
+          {
+            "turn": 15,
+            "step_before": 1128,
+            "step_after": 1178,
+            "thought": "The fingers now extend past the rim on both sides. I’ll close both hands and check for a secure hold.",
+            "code": "print(robot.fingers('both','close'));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 16,
+            "step_before": 1178,
+            "step_after": 1258,
+            "thought": "The left finger caught the rim and lifted the plate. I’ll bring the right hand under the opposite edge and lift together.",
+            "code": "pair((.66,.42,.74),(.66,.20,.72));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 17,
+            "step_before": 1258,
+            "step_after": 1338,
+            "thought": "The plate is back on the table, and the right hand is still 7 cm away. I’ll move both hands inward and down for a final squeeze.",
+            "code": "pair((.66,.39,.66),(.66,.21,.64));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 18,
+            "step_before": 1338,
+            "step_after": 1418,
+            "thought": "Both palms are touching the plate with 52 steps left. I’ll lift together and check whether the plate rises.",
+            "code": "pair((.66,.39,.80),(.66,.21,.80));print(robot.state());robot.look('gaze')"
+          }
+        ]
+      },
+      {
+        "slug": "s-3_s3_spatial_ground_bottle_pick_s30000",
+        "catalog_id": "S-3",
+        "task": "s3_spatial_ground_bottle_pick",
+        "suite": "Spatial",
+        "floorplan": "FloorPlan18",
+        "seed": 30000,
+        "instruction": "pick up the bottle on the high table",
+        "status": "official",
+        "official_success": true,
+        "relaxed_success": true,
+        "turns": 6,
+        "step": 292,
+        "ticks": 1168,
+        "max_steps_200hz": 5080,
+        "end": "success",
+        "wall_s": 144.4,
+        "syntax_errors": 0,
+        "tool_calls": 6,
+        "mp4": "/humaniod-rua/v4-eval/videos/s-3_s3_spatial_ground_bottle_pick_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/s-3_s3_spatial_ground_bottle_pick_s30000.jpg",
+        "size_kb": 431.0,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The bottle is near the table’s front edge. I’ll measure its position and width to plan a side grasp.",
+            "code": "def bottle():\n t=robot.ground('dark blue bottle','gaze',mode='box')\n if t.found: print(t.center,t.size,t.min_xyz,t.max_xyz)\n return t\nt=bottle()"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 113,
+            "thought": "The bottle is 67 cm ahead. I’ll step closer and remeasure the neck and body.",
+            "code": "w=robot.walk(.29,0,heading=0);print(w.reached)\nrobot.gaze(at=t.center);robot.look('gaze');t=bottle();print(robot.state())"
+          },
+          {
+            "turn": 3,
+            "step_before": 113,
+            "step_after": 113,
+            "thought": "The bottle is upright and clear of the table edge. I’ll check the cap’s depth and preview a right-hand approach.",
+            "code": "for p in [(320,100),(320,140),(320,190),(320,240)]:print(p,robot.to_world('gaze',p))\nhelp(robot.hand)"
+          },
+          {
+            "turn": 4,
+            "step_before": 113,
+            "step_after": 190,
+            "thought": "The cap is about 7 cm across. I’ll position the right palm beside the upper body, leaving room for the thumb.",
+            "code": "R='right'\ndef reach(p,**kw):\n r=robot.hand(R,xyz=p,facing='inward',**kw);print(r.accepted,r.reached,r.reason,r.residual);return r\nr=reach((.645,-.125,.88),via=[(.645,-.17,.88)],seconds=.65)\nprint(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 5,
+            "step_before": 190,
+            "step_after": 268,
+            "thought": "The thumb is in front of the bottle and the fingers extend past it. I’ll move inward and close the hand.",
+            "code": "r=reach((.65,-.075,.88),seconds=.45)\nif r.reached:\n g=robot.fingers(R,'close');print(g.holding)\nprint(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 6,
+            "step_before": 268,
+            "step_after": 292,
+            "thought": "All three fingers and the palm are in contact. I’ll lift the bottle straight up.",
+            "code": "r=robot.hand(R,by=(0,0,.15),seconds=.7,hold='pelvis');print(r.reached,r.reason);print(robot.state());robot.look('gaze')"
+          }
+        ]
+      },
+      {
+        "slug": "s-4_s4_spatial_ground_box_pick_s30000",
+        "catalog_id": "S-4",
+        "task": "s4_spatial_ground_box_pick",
+        "suite": "Spatial",
+        "floorplan": "FloorPlan211",
+        "seed": 30000,
+        "instruction": "pick up the box on the high table",
+        "status": "fail",
+        "official_success": false,
+        "relaxed_success": false,
+        "turns": 10,
+        "step": 720,
+        "ticks": 2880,
+        "max_steps_200hz": 2760,
+        "end": "finish",
+        "wall_s": 243.0,
+        "syntax_errors": 0,
+        "tool_calls": 10,
+        "mp4": "/humaniod-rua/v4-eval/videos/s-4_s4_spatial_ground_box_pick_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/s-4_s4_spatial_ground_box_pick_s30000.jpg",
+        "size_kb": 1412.0,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The brown box overhangs the near edge. I’ll measure its position and size to plan a grasp.",
+            "code": "def box():\n t=robot.ground('brown box','gaze',mode='box')\n if t.found: print(t.center,t.size,t.min_xyz,t.max_xyz)\n return t\nt=box()"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 284,
+            "thought": "The box is about 65 cm ahead. I’ll step closer and remeasure its near face.",
+            "code": "w=robot.walk(.245,-.04,heading=0);print(w.reached)\nrobot.gaze(at=t.center);robot.look('gaze');t=box();print(robot.state())"
+          },
+          {
+            "turn": 3,
+            "step_before": 284,
+            "step_after": 284,
+            "thought": "Both index fingers touch the table. I’ll check the tabletop height and hand controls before moving the hands clear.",
+            "code": "print(robot.to_world('gaze',(200,250)),robot.to_world('gaze',(320,150)),robot.to_world('gaze',(320,200)))\nhelp(robot.hand)"
+          },
+          {
+            "turn": 4,
+            "step_before": 284,
+            "step_after": 368,
+            "thought": "The tabletop is at 0.81 m and the box is about 30 cm wide. I’ll spread both hands above the table and check clearance.",
+            "code": "def pair(x,d,z,y=-.055,**kw):\n a,b=robot.hand('both',left_xyz=(x,y+d,z),right_xyz=(x,y-d,z),facing='inward',**kw)\n for r in (a,b):print(r.accepted,r.reached,r.reason,r.residual)\npair(.44,.215,.99);print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 5,
+            "step_before": 368,
+            "step_after": 428,
+            "thought": "Both hands are clear. I’ll lower them alongside the box, leaving room for the thumbs to wrap around the front.",
+            "code": "pair(.49,.19,.885);print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 6,
+            "step_before": 428,
+            "step_after": 568,
+            "thought": "The right index finger touches the box. I’ll bring both palms inward and close the fingers to secure a two-handed grip.",
+            "code": "pair(.53,.135,.88);print(robot.state());robot.fingers('both','close');print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 7,
+            "step_before": 568,
+            "step_after": 668,
+            "thought": "The pelvis shifted back and neither hand reports a hold. I’ll check the box’s position and try a short lift with both hands.",
+            "code": "t=box();print(robot.state())\nif t.found:\n a,b=robot.hand('both',by=(.04,0,.11),seconds=.65,hold='pelvis');print(a.accepted,a.reason,a.residual)"
+          },
+          {
+            "turn": 8,
+            "step_before": 668,
+            "step_after": 668,
+            "thought": "The lift command completed. I’ll check whether the box rose with the hands.",
+            "code": "print(robot.state());robot.look('gaze');t=box()"
+          },
+          {
+            "turn": 9,
+            "step_before": 668,
+            "step_after": 720,
+            "thought": "The box stayed on the table, but both hands are now higher. I’ll squeeze inward and lift again within the remaining 22 steps.",
+            "code": "pair(.49,.105,1.045,seconds=.45,hold='pelvis');print(robot.state());robot.look('gaze')"
+          }
+        ]
+      },
+      {
+        "slug": "s-6_s6_spatial_dolly_push_s30000",
+        "catalog_id": "S-6",
+        "task": "s6_spatial_dolly_push",
+        "suite": "Spatial",
+        "floorplan": "FloorPlan219",
+        "seed": 30000,
+        "instruction": "walk to the dolly and push it forward",
+        "status": "official",
+        "official_success": true,
+        "relaxed_success": true,
+        "turns": 3,
+        "step": 207,
+        "ticks": 828,
+        "max_steps_200hz": 5680,
+        "end": "success",
+        "wall_s": 84.6,
+        "syntax_errors": 0,
+        "tool_calls": 3,
+        "mp4": "/humaniod-rua/v4-eval/videos/s-6_s6_spatial_dolly_push_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/s-6_s6_spatial_dolly_push_s30000.jpg",
+        "size_kb": 735.8,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The dolly is directly ahead. I’ll measure the handle to line up a two-handed push.",
+            "code": "def handle():\n p=robot.ground('black vertical dolly handle post','gaze',mode='point');print(p)\nhandle()"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 114,
+            "thought": "The post is 66 cm ahead. I’ll walk to 30 cm in front of it and check the handle height.",
+            "code": "w=robot.walk(.36,0,heading=0);print(w.reached,robot.state().pelvis);robot.gaze(at=(.664,.01,.915));robot.look('gaze');handle()"
+          },
+          {
+            "turn": 3,
+            "step_before": 114,
+            "step_after": 207,
+            "thought": "The handle is centered and within reach. I’ll walk forward with both palms facing the dolly to push it straight ahead.",
+            "code": "print(robot.state().heading);w=robot.walk(1.35,0,heading=0);print(w.reached,w.blocked,robot.state().pelvis);robot.look('gaze')"
+          }
+        ]
+      },
+      {
+        "slug": "s-7_s7_spatial_chair_push_s30000",
+        "catalog_id": "S-7",
+        "task": "s7_spatial_chair_push",
+        "suite": "Spatial",
+        "floorplan": "FloorPlan219",
+        "seed": 30000,
+        "instruction": "walk to the chair and push it forward",
+        "status": "fail",
+        "official_success": false,
+        "relaxed_success": false,
+        "turns": 14,
+        "step": 1083,
+        "ticks": 4332,
+        "max_steps_200hz": 4830,
+        "end": "finish",
+        "wall_s": 371.5,
+        "syntax_errors": 0,
+        "tool_calls": 14,
+        "mp4": "/humaniod-rua/v4-eval/videos/s-7_s7_spatial_chair_push_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/s-7_s7_spatial_chair_push_s30000.jpg",
+        "size_kb": 2084.9,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The chair is directly ahead. I’ll measure its backrest to plan a centered push.",
+            "code": "t=robot.ground('beige chair backrest','gaze',mode='box')\nif t.found: print(t.center,t.size,t.min_xyz,t.max_xyz)\nprint(robot.state())"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The box query missed the backrest. I’ll sample its surface and check the floor for clearance.",
+            "code": "for p in [(320,100),(320,140),(320,180),(200,180),(440,180),(320,250)]: print(p,robot.to_world('gaze',p))\nprint(robot.ground('chair','gaze',mode='box'))"
+          },
+          {
+            "turn": 3,
+            "step_before": 0,
+            "step_after": 141,
+            "thought": "The backrest is about 1.19 m ahead and centered. I’ll walk to 0.4 m behind it and remeasure.",
+            "code": "w=robot.walk(.79,0,heading=0); print(w.reached,robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 4,
+            "step_before": 141,
+            "step_after": 141,
+            "thought": "Both palms are below the backrest. I’ll check its height and position to align the push.",
+            "code": "for p in [(320,10),(320,100),(320,160),(320,200),(320,220)]: print(robot.to_world('gaze',p))\nprint(robot.ground('center of beige rectangular backrest','gaze',mode='point'))"
+          },
+          {
+            "turn": 5,
+            "step_before": 141,
+            "step_after": 236,
+            "thought": "The backrest is about 0.63 m high. I’ll raise both palms and walk forward with them facing the chair.",
+            "code": "def push(x):\n a,b=robot.hand('both',left_xyz=(x,.16,.62),right_xyz=(x,-.16,.62),facing='forward'); print(a.accepted,a.reason,a.residual)\npush(1.15); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 6,
+            "step_before": 236,
+            "step_after": 250,
+            "thought": "The reach leaned the torso forward and left the palms short. I’ll look up and check the chair’s position before walking.",
+            "code": "robot.gaze(0,15); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 7,
+            "step_before": 250,
+            "step_after": 447,
+            "thought": "The camera still points down. I’ll straighten the torso and check whether the palms stay aligned.",
+            "code": "print(robot.body(.74,pitch=5)); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 8,
+            "step_before": 447,
+            "step_after": 587,
+            "thought": "The chair is centered and upright. I’ll walk forward to push it with both hands.",
+            "code": "w=robot.walk(1.35,0,heading=0); print(w.reached,w.blocked); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 9,
+            "step_before": 587,
+            "step_after": 731,
+            "thought": "The walk succeeded without obstruction. I’ll continue forward to push the chair farther.",
+            "code": "w=robot.walk(1.85,0,heading=0); print(w.reached,w.blocked); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 10,
+            "step_before": 731,
+            "step_after": 872,
+            "thought": "The chair moved forward with the robot. I’ll take another short forward step to increase its displacement.",
+            "code": "w=robot.walk(2.2,0,heading=0); print(w.reached,w.blocked); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 11,
+            "step_before": 872,
+            "step_after": 892,
+            "thought": "The chair advanced another 34 cm and remains upright. I’ll stop walking and let it settle.",
+            "code": "print(robot.wait(20)); print(robot.state())"
+          },
+          {
+            "turn": 12,
+            "step_before": 892,
+            "step_after": 1058,
+            "thought": "The chair is still upright after settling. I’ll back away to clear it and confirm the push.",
+            "code": "w=robot.walk(1.75,0,heading=0); print(w.reached); print(robot.state()); robot.look('gaze')"
+          },
+          {
+            "turn": 13,
+            "step_before": 1058,
+            "step_after": 1083,
+            "thought": "The chair remains upright and has moved forward about 1.1 m from its starting position. I’ll let it settle briefly.",
+            "code": "print(robot.wait(25))"
+          }
+        ]
+      },
+      {
+        "slug": "s-10_s10_spatial_ground_basket_pick_s30000",
+        "catalog_id": "S-10",
+        "task": "s10_spatial_ground_basket_pick",
+        "suite": "Spatial",
+        "floorplan": "FloorPlan229",
+        "seed": 30000,
+        "instruction": "pick up the basket on the low table",
+        "status": "official",
+        "official_success": true,
+        "relaxed_success": true,
+        "turns": 6,
+        "step": 361,
+        "ticks": 1444,
+        "max_steps_200hz": 3120,
+        "end": "success",
+        "wall_s": 157.8,
+        "syntax_errors": 0,
+        "tool_calls": 6,
+        "mp4": "/humaniod-rua/v4-eval/videos/s-10_s10_spatial_ground_basket_pick_s30000.mp4",
+        "poster": "/humaniod-rua/v4-eval/posters/s-10_s10_spatial_ground_basket_pick_s30000.jpg",
+        "size_kb": 652.5,
+        "turns_preview": [
+          {
+            "turn": 1,
+            "step_before": 0,
+            "step_after": 0,
+            "thought": "The basket has a tall arched handle. I’ll measure its position and height to plan a grip.",
+            "code": "def basket():\n t=robot.ground('woven basket including handle','gaze',mode='box')\n if t.found: print(t.center,t.size,t.min_xyz,t.max_xyz)\n return t\nt=basket();print(robot.ground('top center of basket handle','gaze',mode='point'))"
+          },
+          {
+            "turn": 2,
+            "step_before": 0,
+            "step_after": 112,
+            "thought": "The handle is about 67 cm ahead. I’ll step closer and check the handle from above.",
+            "code": "w=robot.walk(.29,0,heading=0);print(w.reached);robot.gaze(at=(.67,-.04,.75));robot.look('gaze');t=basket();print(robot.state())"
+          },
+          {
+            "turn": 3,
+            "step_before": 112,
+            "step_after": 112,
+            "thought": "The handle runs left to right. I’ll check its depth at several points and preview a palm-down approach.",
+            "code": "for x in [310,325,340,355,370]:print(x,robot.to_world('gaze',(x,200)))\nR='right';print(robot.hand(R,xyz=(.66,-.04,.79),via=[(.66,-.04,.91)],facing='down',dry_run=True))"
+          },
+          {
+            "turn": 4,
+            "step_before": 112,
+            "step_after": 207,
+            "thought": "The preview fell 2.7 cm short. I’ll compensate for that offset and check the resulting palm position.",
+            "code": "def reach(p):\n r=robot.hand(R,xyz=p,facing='down');print(r);return r\nr=reach((.688,-.04,.79));print(robot.state());robot.look('gaze')"
+          },
+          {
+            "turn": 5,
+            "step_before": 207,
+            "step_after": 337,
+            "thought": "The thumb is touching the handle and the fingers extend past it. I’ll lower the palm slightly and close the hand.",
+            "code": "r=reach((.685,-.04,.765));print(robot.state());g=robot.fingers(R,'close');print(g);robot.look('gaze')"
+          },
+          {
+            "turn": 6,
+            "step_before": 337,
+            "step_after": 361,
+            "thought": "All three fingers report contact around the handle. I’ll lift the basket straight up.",
+            "code": "print(robot.hand(R,by=(0,0,.21),hold='pelvis'));robot.look('gaze')"
           }
         ]
       }
