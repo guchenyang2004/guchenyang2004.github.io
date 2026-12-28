@@ -13,6 +13,12 @@ window.CHOICES = [
       "0.4875",
       "0.345"
     ],
+    "optionsEn": [
+      "0.560",
+      "2.900",
+      "0.4875",
+      "0.345"
+    ],
     "answer": 3,
     "why": [
       "直接拿指令数占比加权 IPC，误把指令占比当成时间占比。",
@@ -35,6 +41,12 @@ window.CHOICES = [
     "q": "某段代码原本占总耗时的 60%。优化后这段代码的性能提升 50%，其余代码耗时不变。整个程序的性能提升百分之几？",
     "en": "A region accounts for 60% of the original execution time. Its performance improves by 50%, with the rest unchanged. What is the percentage increase in overall performance?",
     "options": [
+      "25%",
+      "20%",
+      "30%",
+      "42.86%"
+    ],
+    "optionsEn": [
       "25%",
       "20%",
       "30%",
@@ -67,6 +79,12 @@ window.CHOICES = [
       "32.5%",
       "40%"
     ],
+    "optionsEn": [
+      "30%",
+      "13/36",
+      "32.5%",
+      "40%"
+    ],
     "answer": 1,
     "why": [
       "代入得到新总时间 0.155，达不到 10 倍加速。",
@@ -93,6 +111,12 @@ window.CHOICES = [
       "C₃₁，C₃₀",
       "C₃₁ ⊕ C₃₀，C₃₁",
       "C₃₁ ∨ C₃₀，C₃₁"
+    ],
+    "optionsEn": [
+      "C₃₁, C₃₁ ⊕ C₃₀",
+      "C₃₁, C₃₀",
+      "C₃₁ ⊕ C₃₀, C₃₁",
+      "C₃₁ ∨ C₃₀, C₃₁"
     ],
     "answer": 2,
     "why": [
@@ -121,6 +145,12 @@ window.CHOICES = [
       "RISC 的规则编码通常会让基本指令译码更加复杂。",
       "典型的 load/store 设计让整型加法从寄存器取得两个源操作数。"
     ],
+    "optionsEn": [
+      "RISC typically uses fewer instruction formats.",
+      "RISC typically offers fewer addressing modes.",
+      "The regular encoding of RISC instructions typically makes basic instruction decoding more complex.",
+      "In a typical load/store design, an integer ADD instruction takes both source operands from registers."
+    ],
     "answer": 2,
     "why": [
       "较少且规则的格式方便复用字段提取逻辑。",
@@ -148,6 +178,12 @@ window.CHOICES = [
       "1.2 ns，0.833 条/ns",
       "6.0 ns，0.167 条/ns"
     ],
+    "optionsEn": [
+      "6.0 ns, 0.833 instructions/ns",
+      "4.1 ns, 0.833 instructions/ns",
+      "1.2 ns, 0.833 instructions/ns",
+      "6.0 ns, 0.167 instructions/ns"
+    ],
     "answer": 0,
     "why": [
       "每条指令要走 5 拍，每拍 1.2 ns。流水线填满后，每拍都能完成 1 条。",
@@ -170,6 +206,12 @@ window.CHOICES = [
     "q": "五级流水线中，add x7, x6, x10 后紧跟 beq x22, x7, L1。分支在 ID 比较，add 在 EX 末产生结果，下一拍可前递到 ID，无同拍 EX→ID 通路。仅计算 x7 相关引起的停顿，需要几拍？",
     "en": "In a five-stage pipeline, add x7, x6, x10 is followed by beq x22, x7, L1. The branch compares in ID. The add result is available at the end of EX and can be forwarded to ID in the next cycle only. How many data stalls does x7 cause?",
     "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "optionsEn": [
       "0",
       "1",
       "2",
@@ -202,6 +244,12 @@ window.CHOICES = [
       "3",
       "1"
     ],
+    "optionsEn": [
+      "0",
+      "2",
+      "3",
+      "1"
+    ],
     "answer": 3,
     "why": [
       "第二条 Load 与使用者紧邻，两者原定在同一拍分别处于 MEM 与 EX，结果来不及。",
@@ -228,6 +276,12 @@ window.CHOICES = [
       "这属于加深流水线，仍然可以进一步采用超标量设计。",
       "这已成为由编译器打包多个并行操作的 VLIW。",
       "只有支持乱序执行，才能在一个周期内发射多条指令。"
+    ],
+    "optionsEn": [
+      "The processor can issue two instructions per new clock cycle.",
+      "The pipeline is now deeper. The processor could also be made superscalar.",
+      "The processor now uses VLIW, with the compiler bundling multiple parallel operations into a single instruction.",
+      "Issuing multiple instructions per cycle requires out-of-order execution."
     ],
     "answer": 1,
     "why": [
@@ -256,6 +310,12 @@ window.CHOICES = [
       "第 8 拍，第 4 拍",
       "第 9 拍，第 6 拍"
     ],
+    "optionsEn": [
+      "cycle 8, cycle 5",
+      "cycle 7, cycle 4",
+      "cycle 8, cycle 4",
+      "cycle 9, cycle 6"
+    ],
     "answer": 0,
     "why": [
       "两种排程都能达到这组下界。顺序发射会被 B 挡住，乱序发射可以先安排独立工作。",
@@ -278,6 +338,12 @@ window.CHOICES = [
     "q": "依次执行 mul r6, r4, r5 → sub r4, r6, r5 → add r5, r4, r6。r4、r5 的初值各有独立物理寄存器。三个目的均分配全新寄存器，期间不回收。重命名后的三条指令显式引用了多少个不同的物理寄存器？",
     "en": "Rename mul r6, r4, r5, then sub r4, r6, r5, then add r5, r4, r6. The initial r4 and r5 have distinct physical registers. Each destination gets a fresh register with no reuse. How many distinct physical names appear in the renamed instructions?",
     "options": [
+      "3",
+      "4",
+      "6",
+      "5"
+    ],
+    "optionsEn": [
       "3",
       "4",
       "6",
@@ -310,6 +376,12 @@ window.CHOICES = [
       "就绪的年轻指令可以先执行，但须等更老的指令提交后才能提交。",
       "写回 ROB 项与更新体系结构状态一定发生在同一拍。"
     ],
+    "optionsEn": [
+      "An instruction can bypass the head of the ROB and commit as soon as its result is ready.",
+      "Both execution and commit must follow program order.",
+      "A ready younger instruction may execute before older instructions but must commit after them.",
+      "Writing a result to a ROB entry and updating architectural state always occur in the same cycle."
+    ],
     "answer": 2,
     "why": [
       "年轻指令可先完成，遇到更老指令的异常时仍可能被撤销。",
@@ -336,6 +408,12 @@ window.CHOICES = [
       "按序发射，指令可乱序进入执行并乱序写回。",
       "只要有空闲功能单元，WAW 就不会阻止发射。",
       "年轻指令算完后，即使老指令尚未读取同名源，也可以直接写回。"
+    ],
+    "optionsEn": [
+      "The issuer can skip a stalled older instruction when allocating functional units.",
+      "Instructions issue in order but may begin execution and write back out of order.",
+      "A WAW hazard cannot block issue if a suitable functional unit is available.",
+      "A younger instruction can write back as soon as it finishes, even if an older instruction has yet to read the same register as a source."
     ],
     "answer": 1,
     "why": [
@@ -364,6 +442,12 @@ window.CHOICES = [
       "I2 必须拿到 I1 的结果，才能用它计算 r2。",
       "I2 必须等待 I1 把结果提交到体系结构寄存器后才能执行。"
     ],
+    "optionsEn": [
+      "I3 must wait for I1 to write back before writing its own result.",
+      "I3 must wait for I2 to read the old value of r1 before producing the new value.",
+      "I2 must obtain the result of I1 before it can use that value to compute r2.",
+      "I2 must wait for I1 to commit its result to the architectural register file before it can execute."
+    ],
     "answer": 2,
     "why": [
       "I1 和 I3 可以使用不同的目的标签，WAW 名相关得以消除。",
@@ -386,6 +470,12 @@ window.CHOICES = [
     "q": "每轮将 s1 置 0，先测试 bge a5, s1, body，其中 a5 = 4。每次进 body 后 s1 加一再测试，退出后重新开始。只统计这条 bge，使用独占的 1 位上次结果预测器。稳态准确率是多少？",
     "en": "Each round starts with s1 = 0 and tests bge a5, s1, body with a5 = 4. The body increments s1 and returns to the test. The round restarts on exit. For this bge alone, what steady-state accuracy does a private 1-bit last-outcome predictor achieve?",
     "options": [
+      "2/3",
+      "5/6",
+      "3/5",
+      "4/5"
+    ],
+    "optionsEn": [
       "2/3",
       "5/6",
       "3/5",
@@ -418,6 +508,12 @@ window.CHOICES = [
       "4/7",
       "1"
     ],
+    "optionsEn": [
+      "6/7",
+      "5/7",
+      "4/7",
+      "1"
+    ],
     "answer": 0,
     "why": [
       "稳定后每轮以 10 开始，六次 T 都猜对，末尾 N 猜错。",
@@ -444,6 +540,12 @@ window.CHOICES = [
       "ROB 只能维护缓存状态，无法维护程序可见的寄存器状态。",
       "只要分支预测准确率超过一半，存储权限检查就会失效。",
       "被撤销的指令可能已改变缓存等微体系结构状态，并影响后续访问时延。"
+    ],
+    "optionsEn": [
+      "Wrong-path instructions always commit their results to architectural registers.",
+      "The ROB can maintain only cache state and cannot preserve program-visible register state.",
+      "Memory permission checks fail whenever branch prediction accuracy exceeds 50%.",
+      "Squashed instructions may have changed microarchitectural state, such as cache contents, affecting subsequent access times."
     ],
     "answer": 3,
     "why": [
@@ -472,6 +574,12 @@ window.CHOICES = [
       "只要存在跨核噪声，共享缓存就不可能带来时序泄露。",
       "两者的唯一区别是有没有使用分支预测。"
     ],
+    "optionsEn": [
+      "Only private caches can give rise to timing side channels.",
+      "A covert-channel sender deliberately transmits information, whereas a side-channel victim typically leaks information unintentionally.",
+      "Any cross-core noise makes timing leakage through a shared cache impossible.",
+      "The only difference is whether branch prediction is involved."
+    ],
     "answer": 1,
     "why": [
       "共享缓存等资源也可能因竞争而产生可观察的时延差异。",
@@ -494,6 +602,12 @@ window.CHOICES = [
     "q": "理想 CPI 为 2.5。每条指令取指一次，20% 的指令另有一次数据访问。I-Cache 和 D-Cache 缺失率分别为 2%、6%，每次缺失额外耗费原来的 120 拍。主频翻倍，缺失的绝对时延不变，理想 CPI 不变，停顿不重叠。新 CPI 为多少？",
     "en": "Base CPI is 2.5. Each instruction requires a fetch and 20% also access data. I-cache and D-cache miss rates are 2% and 6%. Each miss costs 120 extra cycles initially. The clock frequency doubles, with fixed miss latency in seconds, unchanged base CPI and no overlap. What is the new CPI?",
     "options": [
+      "6.34",
+      "12.68",
+      "10.18",
+      "21.70"
+    ],
+    "optionsEn": [
       "6.34",
       "12.68",
       "10.18",
@@ -526,6 +640,12 @@ window.CHOICES = [
       "4，4",
       "8，4"
     ],
+    "optionsEn": [
+      "2, 2",
+      "4, 2",
+      "4, 4",
+      "8, 4"
+    ],
     "answer": 1,
     "why": [
       "直接映射下块 0 和块 4 都只能占第 0 行，无法同时驻留。",
@@ -548,6 +668,12 @@ window.CHOICES = [
     "q": "同一组已满。候选块 X、Y、Z、W 的下一次使用分别在第 3、8、12 次后续访问和无穷远（不再访问）。即使 W 曾经访问最频繁，离线最优替换算法 OPT 应淘汰哪块？",
     "en": "A full set contains X, Y, Z and W. Their next uses are at future access numbers 3, 8, 12 and never, respectively. W was the most frequently used block in the past. Which block should offline OPT evict?",
     "options": [
+      "X",
+      "Y",
+      "Z",
+      "W"
+    ],
+    "optionsEn": [
       "X",
       "Y",
       "Z",
@@ -580,6 +706,12 @@ window.CHOICES = [
       "Early Restart 通过改变块映射规则来降低冲突缺失率。",
       "采用 L2 可直接消除所有 L1 强制缺失。"
     ],
+    "optionsEn": [
+      "VIPT overlaps cache set lookup with the TLB lookup to shorten the hit path.",
+      "Critical Word First reduces the number of distinct cache blocks a program accesses.",
+      "Early Restart reduces conflict misses by changing the block mapping policy.",
+      "Adding an L2 cache eliminates all compulsory misses in L1."
+    ],
     "answer": 0,
     "why": [
       "虚拟地址的页内偏移可直接选组，等 TLB 返回物理页号后再核对物理标签。",
@@ -606,6 +738,12 @@ window.CHOICES = [
       "4 位，64 KiB",
       "6 位，64 KiB",
       "6 位，256 KiB"
+    ],
+    "optionsEn": [
+      "4 bits, 16 KiB",
+      "4 bits, 64 KiB",
+      "6 bits, 64 KiB",
+      "6 bits, 256 KiB"
     ],
     "answer": 1,
     "why": [
@@ -634,6 +772,12 @@ window.CHOICES = [
       "关闭当前行并使位线重新均衡，为下一次激活做准备。",
       "承担每次破坏性读取后全部的单元数据恢复工作。"
     ],
+    "optionsEn": [
+      "It selects the target column in the new row and returns the data directly.",
+      "It opens the new row while keeping the current row in the same row buffer.",
+      "It closes the current row and equalizes the bitlines in preparation for the next activation.",
+      "It performs all the work of restoring cell contents after each destructive read."
+    ],
     "answer": 2,
     "why": [
       "选择列并返回数据是 READ 命令的工作。",
@@ -660,6 +804,12 @@ window.CHOICES = [
       "4 个，16 颗",
       "1 个，16 颗",
       "2 个，8 颗"
+    ],
+    "optionsEn": [
+      "1 rank, 8 chips per rank",
+      "4 ranks, 16 chips per rank",
+      "1 rank, 16 chips per rank",
+      "2 ranks, 8 chips per rank"
     ],
     "answer": 2,
     "why": [
@@ -688,6 +838,12 @@ window.CHOICES = [
       "即使长时间没有读写，DRAM 也可能因漏电而丢失数据。",
       "DRAM 读出时会扰动单元电荷，感应放大器会参与恢复。"
     ],
+    "optionsEn": [
+      "DDR uses the clockless interface of asynchronous DRAM to transfer data on both edges.",
+      "A typical SRAM cell uses six transistors, while a conventional DRAM cell uses one transistor and one capacitor.",
+      "DRAM can lose data through charge leakage even when there are no reads or writes for an extended period.",
+      "Reading DRAM disturbs the charge in a cell, and the sense amplifier helps restore it."
+    ],
     "answer": 0,
     "why": [
       "DDR SDRAM 采用同步接口，数据在数据选通信号的两个边沿传输。",
@@ -714,6 +870,12 @@ window.CHOICES = [
       "无请求，(M, I)",
       "BusRdX，(E, I)",
       "BusRdX，(M, I)"
+    ],
+    "optionsEn": [
+      "BusRd, (S, S)",
+      "No request, (M, I)",
+      "BusRdX, (E, I)",
+      "BusRdX, (M, I)"
     ],
     "answer": 3,
     "why": [
@@ -742,6 +904,12 @@ window.CHOICES = [
       "P1 直接从主存读，最终为 (E, M)。",
       "P1 发 BusRd，最终为 (S, M)。"
     ],
+    "optionsEn": [
+      "P1 issues BusRdX. The final states are (M, I).",
+      "P1 issues BusRd and P2 responds with Flush. The final states are (S, S).",
+      "P1 reads directly from main memory. The final states are (E, M).",
+      "P1 issues BusRd. The final states are (S, M)."
+    ],
     "answer": 1,
     "why": [
       "P1 只要读取数据，没有要求独占写权限。",
@@ -764,6 +932,12 @@ window.CHOICES = [
     "q": "共享变量 x、y、z 初值均为 0。P1 依次执行 A（x=1）、B（y=z），P2 依次执行 C（y=2）、D（z=x）。沿用题设，将每条赋值视为一步原子操作。在 SC 下哪组最终值 (x, y, z) 不可能出现？",
     "en": "Shared x, y and z start at zero. P1 executes A (x=1) then B (y=z). P2 executes C (y=2) then D (z=x). Treat each assignment as one atomic step. Which final (x, y, z) is impossible under sequential consistency?",
     "options": [
+      "(1, 2, 1)",
+      "(1, 0, 0)",
+      "(1, 1, 1)",
+      "(1, 2, 0)"
+    ],
+    "optionsEn": [
       "(1, 2, 1)",
       "(1, 0, 0)",
       "(1, 1, 1)",
@@ -796,6 +970,12 @@ window.CHOICES = [
       "(1, 2, 0, 0)",
       "(1, 2, 2, 0)"
     ],
+    "optionsEn": [
+      "(1, 0, 0, 0)",
+      "(1, 2, 2, 1)",
+      "(1, 2, 0, 0)",
+      "(1, 2, 2, 0)"
+    ],
     "answer": 2,
     "why": [
       "P2 读自己的 y 一定能得到 2。即使写还未排出，也可从本核写缓冲转发。",
@@ -822,6 +1002,12 @@ window.CHOICES = [
       "主机将请求写入 CQ，设备读出后把处理结果写入 SQ。",
       "主机先写 SQ，设备传完数据后由主机自行生成 CQ 完成项。",
       "设备在主机写入命令前，先替主机更新 SQ 尾指针门铃。"
+    ],
+    "optionsEn": [
+      "The host writes a command to the SQ and notifies the device. The device processes it and writes a completion entry to the CQ.",
+      "The host writes a request to the CQ. The device reads it and writes the result to the SQ.",
+      "The host writes to the SQ and then creates its own CQ entry once the device finishes transferring data.",
+      "The device updates the SQ tail doorbell on behalf of the host before the host writes the command."
     ],
     "answer": 0,
     "why": [
@@ -850,6 +1036,12 @@ window.CHOICES = [
       "2 读 1 写",
       "0 读 2 写"
     ],
+    "optionsEn": [
+      "1 read, 1 write",
+      "2 reads, 2 writes",
+      "2 reads, 1 write",
+      "0 reads, 2 writes"
+    ],
     "answer": 1,
     "why": [
       "还必须处理校验块，以便阵列保留恢复能力。",
@@ -877,6 +1069,12 @@ window.CHOICES = [
       "256 MiB，671 s",
       "128 MiB，671 s"
     ],
+    "optionsEn": [
+      "256 MiB, 336 s",
+      "128 MiB, 336 s",
+      "256 MiB, 671 s",
+      "128 MiB, 671 s"
+    ],
     "answer": 0,
     "why": [
       "总页数为 2²⁶，映射表有 2²⁸ 字节。双通道将理想扫描时间减半至约 336 秒。",
@@ -903,6 +1101,12 @@ window.CHOICES = [
       "等待期间 Warp A 所有寄存器都必须先写回主存。",
       "Warp B 的执行缩短了 Warp A 这次访存本身的物理延迟。",
       "调度器利用不同 Warp 间的线程级并行隐藏访存延迟。"
+    ],
+    "optionsEn": [
+      "A younger instruction in warp A has bypassed the stalled older instruction.",
+      "All registers belonging to warp A must first be saved to main memory during the stall.",
+      "Executing warp B reduces the latency of warp A’s memory access itself.",
+      "The scheduler uses thread-level parallelism across warps to hide memory latency."
     ],
     "answer": 3,
     "why": [

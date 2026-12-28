@@ -113,7 +113,7 @@ function library(id){
  routeBase=[page,topic,filter].join('/');
  if(active&&page!=='saved'&&page!=='mix'){state.last=active.id;state.lastPath=routeBase+'/'+active.id;save()}
  const name=page==='topic'?topics[topic][0]:pages[page];
- const lead={learn:'中英对照阅读，先独立解释，再核对易错点和例子。',past:'根据张杰老师本科班小测与期末样题改编。尚无可核实的研究生班整卷。',extra:'围绕易错步骤与课程实验自编，题干支持中英文切换。',saved:'答错的题自动加入，复习后可手动移出。记录只保存在当前浏览器。',topic:topics[topic]?.[1],mix:'从往年题和补充练习抽取 10 道选择题，每次作答后查看解析。'}[page];
+ const lead={learn:'中英对照阅读，先独立解释，再核对易错点和例子。',past:'根据张杰老师本科班小测与期末样题改编。尚无可核实的研究生班整卷。',extra:'围绕易错步骤与课程实验自编，题干与选项支持中英文切换。',saved:'答错的题自动加入，复习后可手动移出。记录只保存在当前浏览器。',topic:topics[topic]?.[1],mix:'从往年题和补充练习抽取 10 道选择题，每次作答后查看解析。'}[page];
  const title='<div class="libhead"><div><h1>'+name+'</h1><p>'+lead+'</p></div>'+(page==='mix'?btn('mix',icon('shuffle')+'重新抽题','btn secondary'):btn('sources',icon('book',16)+'资料来源','plain'))+'</div>';
  const tabs=categories.length>1?'<div class="filters">'+categories.map(k=>link([page,topic,k].join('/'),(page==='topic'&&k==='all'?'全部':types[k])+' <span>'+filtered(scope,k).length+'</span>',k===filter?'on':'')).join('')+'</div>':'';
  const select=page==='mix'?'':'<label class="selector">'+icon('grid',16)+'<select aria-label="切换专题" id="topicselect">'+(page!=='topic'?'<option value="all">全部专题</option>':'')+Object.entries(topics).map(([k,t])=>'<option value="'+k+'" '+(topic===k?'selected':'')+'>'+t[0]+'</option>').join('')+'</select>'+icon('down',15)+'</label>';
@@ -148,8 +148,9 @@ const shortTitle={branch:'分支预测',pipe:'流水线',perf:'性能与 ISA',oo
 function read(){
  const x=active;if(!x)return;
  const home=page==='home',n=home?0:list.indexOf(x),saved=state.star.includes(x.id),master=state.known.includes(x.id),isWrong=state.wrong.includes(x.id);
- const solved=attempt.show,lang=state.lang,tag=typeOf(x),text=lang==='zh'?x.q:x.en;
- const langToggle='<div class="lang">'+btn('zh','中',lang==='zh'?'chosen':'','中文题干')+btn('en','EN',lang==='en'?'chosen':'','英文题干')+'</div>';
+ const solved=attempt.show,lang=state.lang,text=lang==='en'?x.en:x.q;
+ const scope=x.options?'题干与选项':'题干';
+ const langToggle='<div class="lang">'+btn('zh','中',lang==='zh'?'chosen':'','中文'+scope)+btn('en','EN',lang==='en'?'chosen':'','英文'+scope)+'</div>';
  const label='<span class="tag">'+shortTitle[x.topic]+'</span><span class="subtype">'+(x.zh?'双语考点':x.options?'单选题':'大题')+'</span>';
  let html='<div class="readerbar">'+label+'<span class="spacer"></span>'+(!x.zh?langToggle:'')+btn('star',icon('bookmark',19),'iconbtn '+(saved?'filled':''),saved?'取消收藏':'收藏')+'</div>';
  if(!home)html+='<div class="itemtitle"><span>'+num(n+1)+' / '+num(list.length)+'</span><h2>'+x.title+'</h2></div>';
@@ -160,7 +161,8 @@ function read(){
  }else{
   html+='<p class="question" lang="'+lang+'">'+esc(text)+'</p>'+table(x.given);
   if(x.options){
-    html+='<div class="options">'+x.options.map((opt,i)=>{
+    const options=lang==='en'?x.optionsEn:x.options;
+    html+='<div class="options" lang="'+lang+'">'+options.map((opt,i)=>{
       const status=solved?(i===x.answer?'good':i===attempt.pick?'bad':''):'';
       return '<button data-action="pick:'+i+'" '+(solved?'disabled':'')+' class="option '+status+'"><b>'+letter(i)+'</b><span>'+esc(opt)+'</span>'+(status?icon(status==='good'?'ok':'close'):'')+'</button>'
     }).join('')+'</div>';
