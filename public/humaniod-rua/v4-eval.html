@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Humaniod-RUA · v4 Flagship 突破评测与 eval100 实时视频</title>
+  <link rel="stylesheet" href="/humaniod-rua/app.css?v=1225" />
+  <style>
+    .hero-kpi {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin: 18px 0 24px;
+    }
+    .kpi {
+      background: #111724; border: 1px solid #24314a; border-radius: 14px; padding: 16px 18px;
+    }
+    .kpi.highlight {
+      background: linear-gradient(135deg, #102620 0%, #111a2c 100%);
+      border-color: #2c8a64;
+    }
+    .kpi .k { font-size: 12px; color: #96a8c6; text-transform: uppercase; letter-spacing: .04em; }
+    .kpi .v { font-size: 28px; font-weight: 800; color: #f2f6fc; margin: 6px 0 4px; }
+    .kpi.highlight .v { color: #6fe5b3; }
+    .kpi .s { font-size: 12.5px; color: #a7b8cd; line-height: 1.45; }
+
+    .panel {
+      background: #101622; border: 1px solid #222d42; border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 24px;
+    }
+    .panel h2 { margin: 0 0 10px; font-size: 18px; color: #f2f6fc; }
+    .panel .sub { margin: 0 0 14px; font-size: 13.5px; color: #9ab0ce; line-height: 1.55; }
+    .table-wrap { overflow-x: auto; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.cmp th, table.cmp td {
+      padding: 9px 11px; border-bottom: 1px solid #1e283b; text-align: right; white-space: nowrap;
+    }
+    table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+    table.cmp thead th { color: #93a7c4; font-weight: 600; background: #141c2c; }
+    table.cmp tr.flagship { background: rgba(44, 138, 100, 0.14); }
+    table.cmp tr.flagship th, table.cmp tr.flagship td { color: #e8fff5; font-weight: 700; }
+    .ok-txt { color: #6fe5b3; font-weight: 700; }
+    .warn-txt { color: #ffd071; font-weight: 700; }
+    .fail-txt { color: #ff8a7a; font-weight: 700; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; align-items: center; }
+    .fbtn {
+      background: #141b29; border: 1px solid #28354e; color: #c7d5ec;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
+      transition: all .15s ease;
+    }
+    .fbtn:hover { border-color: #5b8cff; color: #fff; }
+    .fbtn.active { background: #1e3157; border-color: #6b9bff; color: #fff; }
+
+    .vid-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 18px;
+    }
+    @media (max-width: 520px) { .vid-grid { grid-template-columns: 1fr; } }
+    .vcard {
+      background: #101622; border: 1px solid #222d42; border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .vcard.official { border-color: #216e4e; }
+    .vcard.relaxed { border-color: #7c5e1f; }
+    .vcard.fail { border-color: #5e2c2c; }
+    .vhead { padding: 13px 15px 10px; }
+    .vmeta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .vbadge {
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      letter-spacing: .02em;
+    }
+    .vbadge.official { background: #103526; color: #6fe5b3; border: 1px solid #257a57; }
+    .vbadge.relaxed { background: #36290e; color: #ffd071; border: 1px solid #8a6922; }
+    .vbadge.fail { background: #381818; color: #ff8a7a; border: 1px solid #7f3535; }
+    .vtag {
+      font-size: 11.5px; padding: 2px 8px; border-radius: 999px;
+      background: #172033; color: #a7b8d4; border: 1px solid #26334c;
+    }
+    .vtitle { margin: 0 0 4px; font-size: 15.5px; color: #f2f6fc; font-weight: 700; }
+    .vinst { margin: 0; font-size: 12.5px; color: #9cb0ce; line-height: 1.45; }
+
+    .vplayer {
+      position: relative; aspect-ratio: 16 / 9; background: #070b12; cursor: pointer;
+      border-top: 1px solid #1d2638; border-bottom: 1px solid #1d2638;
+    }
+    .vplayer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vplayer video { width: 100%; height: 100%; display: block; background: #000; }
+    .vplay-ov {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      background: rgba(7, 11, 18, 0.32); transition: background .15s ease;
+    }
+    .vplayer:hover .vplay-ov { background: rgba(7, 11, 18, 0.16); }
+    .vplay-btn {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: rgba(16, 22, 34, 0.86); border: 2px solid #6fe5b3;
+      display: grid; place-items: center;
+    }
+    .vplay-btn::after {
+      content: ""; margin-left: 4px;
+      border-style: solid; border-width: 10px 0 10px 18px;
+      border-color: transparent transparent transparent #6fe5b3;
+    }
+    .vplay-hint {
+      font-size: 12px; color: #eaf2ff; background: rgba(11, 17, 28, 0.82);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .vfoot { padding: 10px 15px 13px; font-size: 12px; color: #95a9c7; }
+    .vstats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; font-family: ui-monospace, monospace; }
+    details.vtrace { margin-top: 4px; }
+    details.vtrace summary { cursor: pointer; color: #7ca7ff; font-size: 12.5px; font-weight: 600; }
+    .vturn {
+      margin-top: 8px; padding: 8px 10px; background: #0c111b;
+      border: 1px solid #1e283b; border-radius: 8px; font-size: 12px;
+    }
+    .vturn pre {
+      margin: 5px 0 0; white-space: pre-wrap; word-break: break-word;
+      color: #cfe0ff; font-family: ui-monospace, monospace; font-size: 11.5px;
+    }
+  </style>
+</head>
+<body data-page="v4-eval">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/humaniod-rua/"><span class="brand-dot"></span>Humaniod-RUA · Unitree G1 Rollouts</a>
+      <nav class="nav">
+        <a href="/humaniod-rua/">总览首页</a>
+        <a class="active" href="/humaniod-rua/v4-eval.html">🔥 v4 Flagship 评测</a>
+        <a href="/humaniod-rua/direct-v4.html">方案 B Direct v4 示例</a>
+        <a href="/humaniod-rua/teacher.html">教师全任务库</a>
+        <a href="/humaniod-rua/student.html">学生过关展示</a>
+        <a href="/humaniod-rua/diagnosis.html">失败与修复诊断</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>🔥 Scheme B Direct v4 Flagship · 未见房间闭环突破与 eval100 实时视频</h1>
+      <p>纯 Python 代码控制（<code>HEXASHELL_HUMANO_WBC=hybrid</code>）+ 纯 SFT（无 RL、无 VLA 动作分块、30 个官方测试房间严格隔离）。在同口径 <code>eval48_smooth</code> 48 题未见房间评测中，<strong>Official SR 从 v2 历史最高 14.58%（7/48）跃升至 37.50%（18/48，2.57×）</strong>；下方同步滚动公开正在实测的 <strong>100 全任务（eval100）连续 25 FPS 视频（成功与失败全部原样放出）</strong>。</p>
+    </section>
+
+    <section class="hero-kpi" id="kpi-row"></section>
+
+    <section class="panel">
+      <h2>1. eval48_smooth 同口径 48 题未见房间对比（v4 Direct vs v2 历史最佳）</h2>
+      <p class="sub" id="train-meta"></p>
+      <div class="table-wrap">
+        <table class="cmp" id="eval48-table">
+          <thead>
+            <tr>
+              <th>模型</th>
+              <th>完成</th>
+              <th>Official SR</th>
+              <th>Relaxed SR</th>
+              <th>平均轮数</th>
+              <th>工具语法错误</th>
+              <th>平均耗时</th>
+              <th>Infra 错误</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:18px 0 10px;font-size:15px;color:#dce6f7;">按 8 大 Suite 拆解（v4 Direct E1-full 已打通 7/8 Suites）</h3>
+      <div class="table-wrap">
+        <table class="cmp" id="suite-table">
+          <thead>
+            <tr>
+              <th>Suite</th>
+              <th>v4 E1-full (471ep Ep4)</th>
+              <th>v4 E3-349ep (2ep)</th>
+              <th>v4 E1-preview (2ep)</th>
+              <th>Smooth v2-concise (660ep)</th>
+              <th>Smooth v2-none (660ep)</th>
+              <th>v2-none+VQA (660ep)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <details style="margin-top:14px;">
+        <summary style="cursor:pointer;color:#7ca7ff;font-weight:600;font-size:13.5px;">展开查看 v4 E1-full（471ep Ep4）全部 48 题逐题成绩</summary>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="cmp" id="eval48-detail">
+            <thead>
+              <tr><th>任务</th><th>Suite</th><th>Seed</th><th>房间</th><th>Official</th><th>Relaxed</th><th>轮数</th><th>步数 (200Hz)</th><th>结束原因</th><th>耗时</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+        <h2>2. eval100 实时未见房间连续 25 FPS 视频库（成功 &amp; 失败全公开）</h2>
+        <span id="live-stamp" style="font-size:12.5px;color:#8fa6c8;"></span>
+      </div>
+      <p class="sub">模型：<code>humano-v4-direct-471ep-e1-5ep-33075</code>（Epoch 4 Best，<code>val_cell_nll=0.5312</code>），正在本地 4090 + 摩尔 <code>31027</code> 双分片滚动执行 100 题全集。每条视频为 Isaac Sim 第一人称连续 25 FPS 渲染 + 实时指令/思考/Python 代码 HUD，点击封面按需加载。</p>
+      <div class="filters" id="status-filters"></div>
+      <div class="filters" id="suite-filters"></div>
+      <div class="vid-grid" id="vid-grid"></div>
+    </section>
+
+    <footer>
+      <span>Humaniod-RUA · Scheme B Direct v4 · Qwen3.8-27B BF16 LoRA on Moore 8×S5000</span>
+      <span>1280×720 H.264 25 FPS · 成功与失败轨迹原样公开</span>
+    </footer>
+  </main>
+
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const pct = (r) => r == null ? '—' : (100 * r).toFixed(2) + '%';
+    const score = (ok, n, r) => n ? `${ok}/${n} (${pct(r)})` : '—';
+    let activeVideo = null;
+    let statusFilter = 'all';
+    let suiteFilter = 'all';
+
+    fetch('/humaniod-rua/v4-eval/data.json?v=' + Math.floor(Date.now() / 60000))
+      .then(r => r.json())
+      .then(data => {
+        const flagship = data.eval48_models[0];
+        const live = data.eval100_live;
+        const tm = data.training_meta;
+
+        document.getElementById('kpi-row').innerHTML = `
+          <div class="kpi highlight">
+            <div class="k">eval48_smooth · Official SR</div>
+            <div class="v">${pct(flagship.total.official_rate)}</div>
+            <div class="s"><strong>${flagship.total.official_success}/48</strong> 官方严格时限通过 · 较 v2 (14.58%) <strong>2.57× (+22.92 pp)</strong></div>
+          </div>
+          <div class="kpi">
+            <div class="k">eval48_smooth · 覆盖 Suite</div>
+            <div class="v">7 / 8 Suites</div>
+            <div class="s">Basic 83.3% · Adv 66.7% · Cond 50.0% · Spatial/Goal 33.3% · Obj/Move 16.7%</div>
+          </div>
+          <div class="kpi highlight">
+            <div class="k">eval100 实时滚动（带 25fps 视频）</div>
+            <div class="v">${live.official_success}/${live.completed} (${pct(live.official_rate)})</div>
+            <div class="s">已出炉 ${live.completed}/100 题 · Relaxed ${live.relaxed_success}/${live.completed} (${pct(live.relaxed_rate)}) · 失败 ${live.fail} 题同步公开</div>
+          </div>
+          <div class="kpi">
+            <div class="k">工具语法正确率 &amp; 基础设施</div>
+            <div class="v">${(100 - 100 * (flagship.total.syntax_error_rate || 0)).toFixed(2)}%</div>
+            <div class="s">eval48 仅 ${flagship.total.syntax_errors}/${flagship.total.tool_attempts} 语法错 · 0 Infra 错误 · 585ep+VQA 训练中</div>
+          </div>
+        `;
+
+        document.getElementById('train-meta').innerHTML =
+          `训练配置：<code>${esc(tm.base_model)}</code> · ${esc(tm.method)} · ${esc(tm.dataset)} · ${esc(tm.schedule)}。<br/>下一代模型进行中：<code>${esc(tm.in_progress)}</code>。`;
+
+        // 1. Main eval48 comparison table
+        const tbody = document.querySelector('#eval48-table tbody');
+        tbody.innerHTML = data.eval48_models.map((m, idx) => {
+          const t = m.total;
+          const syn = `${t.syntax_errors}/${t.tool_attempts} (${pct(t.syntax_error_rate)})`;
+          return `<tr class="${idx === 0 ? 'flagship' : ''}">
+            <th scope="row">${esc(m.label)}</th>
+            <td>${t.n}/${m.planned}</td>
+            <td class="${idx === 0 ? 'ok-txt' : ''}">${score(t.official_success, t.n, t.official_rate)}</td>
+            <td>${score(t.relaxed_success, t.n, t.relaxed_rate)}</td>
+            <td>${t.mean_turns.toFixed(2)}</td>
+            <td>${syn}</td>
+            <td>${t.mean_wall_s.toFixed(1)}s</td>
+            <td>${m.infra_errors}</td>
+          </tr>`;
+        }).join('');
+
+        // 2. Suite breakdown table
+        const suites = ['Basic', 'Advanced', 'Spatial', 'Long', 'Goal', 'Condition', 'Object', 'Movement'];
+        document.querySelector('#suite-table tbody').innerHTML = suites.map(s => {
+          const cols = data.eval48_models.map((m, idx) => {
+            const st = m.suites[s];
+            if (!st) return '<td>—</td>';
+            const cls = idx === 0 && st.official_success > 0 ? 'ok-txt' : '';
+            const extra = st.relaxed_success > st.official_success ? ` / ${st.relaxed_success} rel` : '';
+            return `<td class="${cls}">${st.official_success}/${st.n} (${pct(st.official_rate)})${extra}</td>`;
+          }).join('');
+          return `<tr><th scope="row">${s}</th>${cols}</tr>`;
+        }).join('');
+
+        // 3. Detailed 48 episodes
+        document.querySelector('#eval48-detail tbody').innerHTML = data.eval48_flagship_episodes.map(e => `
+          <tr>
+            <th scope="row">${esc(e.catalog_id)} · ${esc(e.task)}</th>
+            <td>${esc(e.suite)}</td>
+            <td>${e.seed}</td>
+            <td>${esc(e.floorplan)}</td>
+            <td class="${e.official_success ? 'ok-txt' : 'fail-txt'}">${e.official_success ? 'PASS' : 'FAIL'}</td>
+            <td class="${e.relaxed_success ? 'ok-txt' : 'fail-txt'}">${e.relaxed_success ? 'PASS' : 'FAIL'}</td>
+            <td>${e.turns}</td>
+            <td>${e.ticks} / ${e.max_steps_200hz}</td>
+            <td>${esc(e.end)}</td>
+            <td>${Number(e.wall_s).toFixed(1)}s</td>
+          </tr>
+        `).join('');
+
+        // 4. Live eval100 video gallery
+        document.getElementById('live-stamp').textContent =
+          `更新时间：${new Date(data.updated_at).toLocaleString('zh-CN', {hour12: false})} · 已收录 ${live.completed}/100 题`;
+
+        const statusBar = document.getElementById('status-filters');
+        const suiteBar = document.getElementById('suite-filters');
+        const grid = document.getElementById('vid-grid');
+
+        const statusDefs = [
+          ['all', `全部 (${live.completed})`],
+          ['official', `✅ 官方通过 (${live.official_success})`],
+          ['relaxed', `🟡 仅宽松通过 (${live.relaxed_success - live.official_success})`],
+          ['fail', `❌ 失败案例 (${live.fail})`],
+        ];
+
+        function renderFilters() {
+          statusBar.innerHTML = statusDefs.map(([k, lbl]) =>
+            `<button class="fbtn ${statusFilter === k ? 'active' : ''}" data-st="${k}">${lbl}</button>`
+          ).join('');
+          const presentSuites = Object.keys(live.suites);
+          suiteBar.innerHTML = `<button class="fbtn ${suiteFilter === 'all' ? 'active' : ''}" data-su="all">所有 Suite</button>` +
+            presentSuites.map(s => {
+              const sc = live.suites[s];
+              return `<button class="fbtn ${suiteFilter === s ? 'active' : ''}" data-su="${s}">${s} (${sc.official}/${sc.n} Off)</button>`;
+            }).join('');
+          statusBar.querySelectorAll('button').forEach(b => b.onclick = () => { statusFilter = b.dataset.st; renderFilters(); renderGrid(); });
+          suiteBar.querySelectorAll('button').forEach(b => b.onclick = () => { suiteFilter = b.dataset.su; renderFilters(); renderGrid(); });
+        }
+
+        function mountVideo(box, url) {
+          if (box.dataset.mounted === '1') return;
+          box.dataset.mounted = '1';
+          const v = document.createElement('video');
+          v.controls = true; v.playsInline = true; v.autoplay = true; v.loop = true; v.src = url;
+          v.addEventListener('play', () => {
+            if (activeVideo && activeVideo !== v) activeVideo.pause();
+            activeVideo = v;
+          });
+          box.innerHTML = '';
+          box.appendChild(v);
+          v.play().catch(() => {});
+        }
+
+        function renderGrid() {
+          const items = live.episodes.filter(e =>
+            (statusFilter === 'all' || e.status === statusFilter) &&
+            (suiteFilter === 'all' || e.suite === suiteFilter)
+          );
+          grid.innerHTML = '';
+          if (!items.length) {
+            grid.innerHTML = '<p style="color:#8fa6c8;">当前筛选条件下暂无已完成的条目。</p>';
+            return;
+          }
+          items.forEach(e => {
+            const card = document.createElement('article');
+            card.className = `vcard ${e.status}`;
+            const badgeTxt = e.status === 'official' ? '✅ OFFICIAL PASS' : (e.status === 'relaxed' ? '🟡 RELAXED PASS' : '❌ FAIL');
+            const sizeTxt = e.size_kb >= 1024 ? (e.size_kb / 1024).toFixed(2) + ' MB' : Math.round(e.size_kb) + ' KB';
+            const traceHtml = (e.turns_preview || []).map(t => `
+              <div class="vturn">
+                <strong>Turn ${t.turn}</strong> <span style="color:#7ca7ff;">(step ${t.step_before} → ${t.step_after})</span>
+                ${t.thought ? `<div style="color:#d6e2ff;margin-top:3px;">${esc(t.thought)}</div>` : ''}
+                <pre>${esc(t.code)}</pre>
+              </div>`).join('');
+
+            card.innerHTML = `
+              <div class="vhead">
+                <div class="vmeta">
+                  <span class="vbadge ${e.status}">${badgeTxt}</span>
+                  <span class="vtag">${esc(e.suite)}</span>
+                  <span class="vtag">${esc(e.floorplan)}</span>
+                  <span class="vtag">${sizeTxt}</span>
+                </div>
+                <h3 class="vtitle">${esc(e.catalog_id)} · ${esc(e.task.replace(/_/g, ' '))}</h3>
+                <p class="vinst">${esc(e.instruction)}</p>
+              </div>
+              <div class="vplayer" role="button" tabindex="0" aria-label="播放 ${esc(e.catalog_id)}">
+                <img src="${esc(e.poster)}" loading="lazy" alt="${esc(e.catalog_id)}" />
+                <div class="vplay-ov">
+                  <div class="vplay-btn"></div>
+                  <div class="vplay-hint">点击加载 25 FPS 视频 · ${sizeTxt}</div>
+                </div>
+              </div>
+              <div class="vfoot">
+                <div class="vstats">
+                  <span>Turns: ${e.turns}/40</span>
+                  <span>Ticks: ${e.ticks}/${e.max_steps_200hz}</span>
+                  <span>End: ${esc(e.end)}</span>
+                  <span>Wall: ${e.wall_s}s</span>
+                  <span>SyntaxErr: ${e.syntax_errors}</span>
+                </div>
+                <details class="vtrace">
+                  <summary>查看逐轮推理与 Python 控制代码（${e.turns} 轮）</summary>
+                  ${traceHtml}
+                </details>
+              </div>
+            `;
+            const box = card.querySelector('.vplayer');
+            box.addEventListener('click', () => mountVideo(box, e.mp4), { once: true });
+            box.addEventListener('keydown', (ev) => {
+              if (ev.target === box && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); box.click(); }
+            });
+            grid.appendChild(card);
+          });
+        }
+
+        renderFilters();
+        renderGrid();
+      });
+  </script>
+</body>
+</html>
