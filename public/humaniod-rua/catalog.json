@@ -5718,7 +5718,7 @@
     }
   },
   "eval48_smooth": {
-    "updated_at": "2026-12-28T21:11:10+08:00",
+    "updated_at": "2026-12-28T22:09:43+08:00",
     "protocol": {
       "control_mode": "smooth",
       "relaxed_seconds": 90,
