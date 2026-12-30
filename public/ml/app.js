@@ -6,7 +6,7 @@ const pad=n=>String(n).padStart(2,'0')
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 function fmt(s){
  return s.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g).map((p,i)=>{
-   if(!(i%2))return esc(p).replaceAll('\n','<br>')
+   if(!(i%2))return esc(p).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replaceAll('\n','<br>')
    const d=p.startsWith('$$'),n=d?2:1
    return katex.renderToString(p.slice(n,-n),{displayMode:d,throwOnError:false,strict:'ignore',trust:false})
  }).join('')
@@ -34,7 +34,7 @@ const solved=q=>Number.isInteger(state.answers[q.id])
 const wrong=()=>qs.filter(q=>solved(q)&&!isCorrect(q))
 const bookmark=k=>button('save:'+k,icon('bookmark',19),'icon-btn mark '+(state.saved.includes(k)?'selected':''),state.saved.includes(k)?'取消收藏':'收藏')
 const lessonQs=id=>qs.filter(q=>q.lecture===id)
-const navs=[['home','学习路线'],['practice','作业练习'],['formulas','公式速查'],['resources','课程资料']]
+const navs=[['home','学习路线'],['practice','作业练习'],['terms','术语索引'],['formulas','公式速查'],['resources','课程资料']]
 const wrapPage=(title,desc='',extra='')=>`<div class="page-top"><div><h1>${title}</h1>${desc?`<p>${desc}</p>`:''}</div>${extra}</div>`
 function topbar(){
  let active=({lesson:'home',outline:'home',quiz:'practice',mistakes:'practice',result:'practice'})[route[0]]||route[0]
@@ -65,7 +65,7 @@ function home(){
  <section class="panel practice-side"><div class="section-head"><h3>作业练习</h3>${link('practice','全部 '+icon('chevron-right',15),'subtle')}</div>
  ${sets.slice(0,4).map(h=>link('quiz/'+h.id,`<span class="index">${pad(h.id)}</span><div>${h.title}<small>${h.questions.filter(solved).length} / ${h.questions.length} 题</small></div>${icon('chevron-right',16)}`,'compact')).join('')}
  </section>
- <section class="panel tip"><h3>${icon('lightbulb')}零基础怎么学</h3><p>先用第 1 讲的房租例子理解预测，再做一次直线拟合实验。读完每讲，合上笔记，试着独立完成自测和作业。</p>${link('outline','查看复习重点 '+icon('arrow-right',16),'subtle')}</section></aside></div>`
+ <section class="panel tip"><h3>${icon('lightbulb')}零基础怎么学</h3><p>先学习第 1 讲中任务、经验和性能指标的定义，再区分样本、特征和标签。读完定义和公式后，独立计算例题，并用分步解析核对。</p>${link('terms','查阅术语定义 '+icon('arrow-right',16),'subtle')}</section></aside></div>`
  surface($('#surface'));drawCards()
  $('#stage').onchange=e=>{stage=e.target.value;drawCards()}
 }
@@ -84,18 +84,23 @@ function lesson(id,focus){
  const l=lessons[id-1];if(!l)return go('home')
  const arr=lessonQs(id),done=state.done.includes(id)
  const recommended=id===4?[qs.find(q=>q.id==='5-1')]:arr
- const listed=l.sections.map(s=>s.title).concat(['手算例题','易错点与自测'])
+ const hasExperiment=[1,2,4,7,8,11,14].includes(id)
+ const listed=[...l.sections.map(s=>s.title),'计算例题',...(hasExperiment?['互动实验']:[]),'易错点与自测']
  state.last=id;persist()
  main.innerHTML=`<div class="breadcrumb">${back()}<span>/</span>${sections[l.stage]}<span>/</span>第 ${pad(id)} 讲</div>
  <div class="reader"><aside class="panel toc">${button("contents",icon("list",17)+"本讲目录","subtle contents")}<h3>本讲目录</h3>${listed.map((t,i)=>button('jump:'+i,`<span>${pad(i+1)}</span>${t}`,'toc-link')).join('')}<hr>
  <label class="donecheck"><input type="checkbox" id="done" ${done?'checked':''}>标记本讲已学完</label></aside>
- <article class="panel reading"><div class="section-head"><span class="n">第 ${pad(id)} 讲</span><div class="row">${ext(pdfLink(id),'课件 PDF','subtle')}${bookmark('l'+id)}</div></div>
+ <article class="panel reading"><div class="section-head"><span class="n">第 ${pad(id)} 讲</span><div class="row">${link('terms/'+id,'本讲术语','subtle')}${ext(pdfLink(id),'课件 PDF','subtle')}${bookmark('l'+id)}</div></div>
  <h1>${l.title}</h1><p class="lead">${fmt(l.lead)}</p>
- ${l.sections.map((s,i)=>`<section class="chapter" id="sec${i}"><h2><small>${pad(i+1)}</small>${s.title}</h2>
+ ${l.sections.map((s,i)=>`<section class="chapter" id="sec${i}"><h2><small>${pad(i+1)}</small>${esc(s.title)}</h2>
+ <div class="english" lang="en">${esc(s.en)}</div>
+ <p class="definition"><b>定义</b>${fmt(s.definition)}</p>
  ${s.body.map(b=>`<p>${fmt(b)}</p>`).join('')}
  <div class="equation">${fmt(s.formula)}<div>${fmt(s.note)}</div></div>
- ${ext(pdfLink(id,s.page),'课件第 '+s.page+' 页','source')}</section>${i===0?'<div id="experiment"></div>':''}`).join('')}
- <section class="chapter" id="sec${listed.length-2}"><h2>${icon('calculator',22)}手算例题</h2><h4>${fmt(l.example.title)}</h4>${stepsList(l.example.steps)}</section>
+ <div class="section-links">${ext(pdfLink(s.sourceId||id,s.page),(s.sourceId===15?'复习纲要第 ':'课件第 ')+s.page+' 页','source')}
+ ${arr.filter(q=>q.section===i+1).map(q=>link(questionLink(q),'作业 '+pad(q.hw)+' · 第 '+(q.idx+1)+' 题'+icon('arrow-right',14),'subtle')).join('')}</div></section>`).join('')}
+ <section class="chapter" id="sec${l.sections.length}"><h2>${icon('calculator',22)}计算例题</h2><h4>${fmt(l.example.title)}</h4>${stepsList(l.example.steps)}</section>
+ ${hasExperiment?`<div class="experiment-anchor" id="sec${l.sections.length+1}"><div id="experiment"></div></div>`:''}
  <section class="chapter" id="sec${listed.length-1}"><h2>易错点与自测</h2><ul>${l.pitfalls.map(p=>`<li>${fmt(p)}</li>`).join('')}</ul>
  <div class="self-check"><b>${l.check.type}题</b><p>${fmt(l.check.q)}</p>
  <details><summary>查看参考答案</summary><p>${fmt(l.check.a)}</p></details></div>
@@ -103,7 +108,7 @@ function lesson(id,focus){
  <div class="related">${recommended.map(q=>link('quiz/'+q.hw+'/'+q.idx,`<span>作业 ${pad(q.hw)} · ${pad(q.idx+1)}</span>${q.tag}${icon('chevron-right',15)}`)).join('')}</div></section>
  <div class="actions bottom">${id>1?link('lesson/'+(id-1),icon('chevron-left',16)+'上一讲','btn ghost'):''}${button('finish:'+id,(done?'已学完':'标记学完')+ (id===14?'，回到首页':'，进入下一讲')+icon('arrow-right'),'btn primary')}</div>
  </article></div>`
- if(window.mountExperiment)window.mountExperiment($('#experiment'),id)
+ if(hasExperiment&&window.mountExperiment)window.mountExperiment($('#experiment'),id)
  $('#done').onchange=e=>{complete(id,e.target.checked);toast(e.target.checked?'已记录本讲进度':'已改为学习中');$('.bottom button').innerHTML=(e.target.checked?'已学完':'标记学完')+(id===14?'，回到首页':'，进入下一讲')+icon('arrow-right')}
  if(focus!==undefined)document.fonts.ready.then(()=>requestAnimationFrame(()=>jump(focus)))
 }
@@ -159,7 +164,7 @@ function answer(j){
  $('.work .page-top a').textContent='错题本 ('+wrong().length+')'
  $('#feedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><h3>${ok?'回答正确':'正确答案为 '+String.fromCharCode(65+q.answer)}</h3><p>${fmt(q.explain)}</p></div>
  <details class="solution" ${q.type==='计算'?'open':''}><summary>分步解析</summary>${stepsList(q.steps)}</details>
- <div class="actions">${link('lesson/'+q.lecture,icon('book-open',16)+'回顾第 '+q.lecture+' 讲','subtle')}${button('retry',icon('rotate-ccw',15)+'重做本题','subtle')}</div>`
+ <div class="actions">${link('lesson/'+q.lecture+'/'+(q.section-1),icon('book-open',16)+'复习第 '+q.lecture+' 讲 · '+lessons[q.lecture-1].sections[q.section-1].title,'subtle')}${button('retry',icon('rotate-ccw',15)+'重做本题','subtle')}</div>`
  if($('#feedback').getBoundingClientRect().top>window.innerHeight-140)$('#feedback').scrollIntoView({block:'start',behavior:'smooth'})
 }
 function result(hw){
@@ -169,40 +174,60 @@ function result(hw){
 }
 
 const basics=[
- ['数据和下标','$x_i, y_i, \\hat y_i$','第 i 个样本的输入、真实值、预测值。帽子表示估计量。下标是编号。'],
- ['向量内积','$w^\\top x=\\sum_{j=1}^D w_jx_j$','上标 T 表示转置，把列向量横过来。相应位置相乘再加总，得到一个数。'],
+ ['样本下标与预测值','$x_i, y_i, \\hat y_i$','第 i 个样本的输入、真实值、预测值。变量上方的尖角表示估计值或预测值。'],
+ ['向量内积','$w^\\top x=\\sum_{j=1}^D w_jx_j$','上标 T 表示转置。两个同维实向量的内积是对应分量乘积之和，结果为标量。'],
  ['求和与连乘','$\\sum_{i=1}^4 i=10,\\quad\\prod_{i=1}^4 i=24$','前者是 1+2+3+4，后者是 1×2×3×4。'],
  ['指数与对数','$\\log(ab)=\\log a+\\log b$','同底对数把正数的乘积改写为和。ln 表示自然对数，它与指数函数 exp 互为反函数。'],
- ['条件概率','$P(A\\mid B)=P(A,B)/P(B)$','只在 B 发生的情况中数 A 出现的比例。分母必须为正。'],
- ['平均值与波动','$\\mathbb E[X],\\quad\\mathrm{Var}(X)$','期望是按概率加权的平均，方差是离开平均值的平方偏差的期望。'],
+ ['条件概率','$P(A\\mid B)=P(A,B)/P(B)$','给定 B 发生时 A 发生的概率。分子为 A 和 B 的联合概率，分母为 B 的概率，必须大于 0。'],
+ ['期望与方差','$\\mathbb E[X],\\quad\\mathrm{Var}(X)$','期望是按分布加权的平均值。方差是随机变量与其期望之差的平方的期望。'],
  ['高斯分布','$X\\sim\\mathcal N(\\mu,\\sigma^2)$','波浪号读作“服从”。一维高斯分布以 μ 为中心，标准差 σ 决定钟形曲线的宽度。'],
- ['最小值在哪里','$\\arg\\min_w (w-3)^2=3$','arg min 返回让目标最小的参数。这里最小值为 0，取到最小值的参数为 3。'],
- ['从导数到梯度','$\\nabla L=(\\partial L/\\partial w_i)_i$','把每个参数的偏导数排在一起。若导数为正，参数略微上升会让函数值上升。'],
- ['链式法则','$\\frac{dy}{dx}=\\frac{dy}{du}\\frac{du}{dx}$','输入 x 先影响中间量 u，u 再影响 y。沿路径乘起来，若有多条路径则把各条路径的贡献相加。'],
- ['积分','$\\int_a^b p(x)\\,dx$','把很窄的小条面积累加起来。若 p 是概率密度，这就是随机变量落在 a 和 b 之间的概率。'],
- ['向量和矩阵的尺寸','$(m\\times n)(n\\times k)\\to m\\times k$','矩阵乘法先看相接的两维是否匹配，结果保留外侧两维。逐元素乘法常写作 ⊙。']
+ ['最小化问题与最优解','$\\arg\\min_w (w-3)^2=3$','arg min 返回让目标最小的参数。这里最小值为 0，取到最小值的参数为 3。'],
+ ['偏导数与梯度','$\\nabla L=(\\partial L/\\partial w_i)_i$','梯度由实值函数的一阶偏导数组成。对某个变量求偏导时，其他自变量保持不变。'],
+ ['链式法则','$\\frac{dy}{dx}=\\frac{dy}{du}\\frac{du}{dx}$','若 u=g(x)、y=f(u) 且两个函数均可微，则复合函数关于 x 的导数等于两段导数的乘积。'],
+ ['积分','$\\int_a^b p(x)\\,dx$','定积分可用区间划分后函数值与小区间长度乘积之和的极限定义。若 p 是概率密度，上式是落在区间 [a,b] 内的概率。'],
+ ['矩阵乘法与维数','$(m\\times n)(n\\times k)\\to m\\times k$','左矩阵的列数须等于右矩阵的行数。乘积的行数为 m，列数为 k。逐元素乘法常写作 ⊙。']
 ]
 const formulas=lessons.flatMap(l=>l.sections.map((s,i)=>({...s,id:l.id,index:i,lesson:l.title})))
-const matches=(s,term)=>s.toLowerCase().replace(/[\s-]/g,'').includes(term.toLowerCase().replace(/[\s-]/g,''))
+const matches=(s,term)=>/^[a-z]{2,4}$/i.test(term)
+ ?new RegExp('(?:^|[^a-z])'+term+'(?:$|[^a-z])','i').test(s)
+ :s.toLowerCase().replace(/[\s-]/g,'').includes(term.toLowerCase().replace(/[\s-]/g,''))
 const dict=()=>`<details class="panel dict"><summary>${icon('sigma',18)}零基础符号表</summary><div>${basics.map(([title,f,n])=>`<section><b>${title}</b><div>${fmt(f)}</div><p>${n}</p></section>`).join('')}</div></details>`
 function formulaPage(){
- main.innerHTML=wrapPage('公式速查','按知识点查阅公式、符号含义和适用条件。')+dict()+`<div class="filters"><label>${icon('search')}<input id="formula-search" placeholder="搜索公式、方法或关键词" aria-label="查找公式" value="${esc(formulaText)}"></label><select aria-label="选择讲次" id="formula-lesson"><option value="0">全部章节</option>${lessons.map(l=>`<option value="${l.id}" ${formulaLesson===l.id?'selected':''}>${pad(l.id)}　${l.title}</option>`).join('')}</select></div><section id="formula-results"></section>`
- $('#formula-lesson').onchange=e=>{formulaLesson=+e.target.value;drawFormulas()}
- $('#formula-search').oninput=e=>{formulaText=e.target.value;drawFormulas()}
+ const terms=route[0]==='terms'
+ formulaLesson=lessons[+route[1]-1]?.id||0
+ formulaText=''
+ const desc=terms?'按中文名、英文名或缩写检索定义。选择讲次可以集中复习该讲的术语。':'按知识点查阅公式、符号含义和适用条件。'
+ main.innerHTML=wrapPage(terms?'术语索引':'公式速查',desc)+dict()+`<div class="filters"><label>${icon('search')}<input type="search" id="formula-search" placeholder="${terms?'搜索术语，如 最大似然、MLE、LSTM':'搜索公式、方法或关键词'}" aria-label="${terms?'查找术语':'查找公式'}"></label><select aria-label="选择讲次" id="formula-lesson"><option value="0">全部章节</option>${lessons.map(l=>`<option value="${l.id}" ${formulaLesson===l.id?'selected':''}>${pad(l.id)}　${l.title}</option>`).join('')}</select></div><section id="formula-results"></section>`
+ $('#formula-lesson').onchange=e=>{
+  formulaLesson=+e.target.value
+  route=[route[0],...(formulaLesson?[String(formulaLesson)]:[])]
+  history.replaceState(null,'','#'+route.join('/'))
+  drawFormulas()
+ }
+ $('#formula-search').oninput=e=>{formulaText=e.target.value.trim();drawFormulas()}
  drawFormulas()
 }
 function drawFormulas(){
- const result=formulas.filter(f=>(!formulaLesson||f.id===formulaLesson)&&matches(f.title+f.lesson+f.note+f.formula+f.body.join(''),formulaText))
- $('#formula-results').innerHTML=result.length?`<p class="caption">共 ${result.length} 条</p><div class="formula-grid">${result.map(s=>`<article class="panel formula"><small>第 ${pad(s.id)} 讲 · ${s.lesson}</small><h3>${s.title}</h3><div class="fmath">${fmt(s.formula)}</div><p>${fmt(s.note)}</p>${link('lesson/'+s.id+'/'+s.index,'回到讲解'+icon('arrow-right',15),'subtle')}</article>`).join('')}</div>`:`<div class="panel empty">没有找到匹配的公式。${button('clear-f','清除筛选','subtle')}</div>`
+ const terms=route[0]==='terms', name=f=>f.title+' '+f.en
+ const primary=f=>matches(name(f)+' '+f.definition,formulaText)
+ const supplement=f=>[...f.body,f.note].find(t=>matches(t,formulaText))
+ const result=formulas.filter(f=>(!formulaLesson||f.id===formulaLesson)&&(primary(f)||supplement(f)||(!terms&&matches(f.lesson+' '+f.formula,formulaText))))
+ if(formulaText)result.sort((a,b)=>Number(matches(name(b),formulaText))-Number(matches(name(a),formulaText)))
+ $('#formula-results').innerHTML=result.length?`<p class="caption" role="status">共 ${result.length} 条</p>
+ <div class="formula-grid">${result.map(s=>`<article class="panel formula">
+ <small>第 ${pad(s.id)} 讲 · ${s.lesson}</small><h3>${esc(s.title)}</h3>
+ <div class="english" lang="en">${esc(s.en)}</div>
+ ${terms?`<p class="term-text">${fmt(s.definition)}</p>${primary(s)?'':`<p class="term-match">${fmt(supplement(s))}</p>`}`:`<div class="fmath">${fmt(s.formula)}</div><p>${fmt(s.note)}</p>`}
+ ${link('lesson/'+s.id+'/'+s.index,'查看讲解'+icon('arrow-right',15),'subtle')}</article>`).join('')}</div>`:`<div class="panel empty">没有找到匹配的${terms?'术语':'公式'}。${button('clear-f','清除筛选','subtle')}</div>`
 }
 const outlineData=[
  [3,'概率、统计推断与优化','用条件概率解释贝叶斯公式。能区分联合、边缘与条件分布，算出期望和方差，说明熵、交叉熵与 KL 散度的关系。比较最大似然、最大后验和贝叶斯预测，练习拉格朗日乘子法与梯度更新。',[1,2,4]],
- [4,'生成分类、判别分类与回归','手算朴素贝叶斯的两类分数并归一化。比较高斯判别与 Logistic 回归的建模方式，再从噪声和权重先验解释最小二乘与正则化。',[3,4,5]],
+ [4,'生成式模型、判别式模型与回归','手算朴素贝叶斯的两类分数并归一化。比较高斯判别与 Logistic 回归的建模方式，再从噪声和权重先验解释最小二乘与正则化。',[3,4,5]],
  [5,'前馈、卷积与序列网络','用链式法则传递梯度，说明激活函数、早停、Dropout 与批标准化的作用。手算卷积、池化、全连接层的尺寸，比较 RNN、LSTM、GRU 和多头自注意力。',[6,7,8]],
  [6,'泛化与误差','从训练和泛化误差出发，分清贝叶斯误差、近似误差与估计误差。解释经验风险、结构风险以及偏差和方差的关系。',[1,10]],
- [7,'决策树与支持向量机','用信息增益或基尼指数选择划分，弄清 ID3 和 CART 的区别。能描述支持向量、间隔、原问题与对偶问题，并解释核函数的作用。',[9]],
+ [7,'决策树与支持向量机','用信息增益或基尼指数选择划分，比较 ID3 和 CART 的划分准则。能描述支持向量、间隔、原问题与对偶问题，并解释核函数的作用。',[9]],
  [8,'隐变量模型与聚类','说明 E 步求什么期望、M 步更新哪些参数。比较层次聚类、K-means、密度聚类与谱聚类，练习加权图矩阵。',[11,12]],
- [9,'表示学习与强化学习','区分监督、无监督与自监督信号。用一个决策过程说清状态、行动、奖励、策略评估和规划，比较价值方法和策略方法的目标。',[13,14]]
+ [9,'表示学习与强化学习','区分监督、无监督与自监督信号。在马尔可夫决策过程中定义状态、动作、奖励、策略评估和规划，比较价值方法和策略方法的目标。',[13,14]]
 ]
 function outline(){
  main.innerHTML=back()+wrapPage('复习纲要','按教师复习纲要第 2–9 页整理。',ext(pdfLink(15),'查看纲要 PDF','btn ghost'))+
@@ -216,13 +241,13 @@ function resources(){
  ${link(p.id===15?'outline':'lesson/'+p.id,'笔记','subtle')}${ext(pdfLink(p.id),'PDF','subtle')}</article>`).join('')}</div>`
 }
 function search(){
- dialog.innerHTML=`<div class="modal-top">${icon('search',21)}<input type="search" id="dialog-title" placeholder="搜索章节、公式和作业" aria-label="搜索章节、公式和作业" autocomplete="off">${button('close',icon('x'),'icon-btn','关闭')}</div><div id="results"></div>`
+ dialog.innerHTML=`<div class="modal-top">${icon('search',21)}<input type="search" id="dialog-title" placeholder="搜索中英文术语、公式和作业" aria-label="搜索中英文术语、公式和作业" autocomplete="off">${button('close',icon('x'),'icon-btn','关闭')}</div><div id="results"></div>`
  dialog.showModal();const input=$('#dialog-title');input.focus()
  input.oninput=()=>{
  const t=input.value.trim()
  const found=[...lessons.map(l=>['第 '+pad(l.id)+' 讲',l.title,'lesson/'+l.id,l.tags.join('')+l.lead]),
  ...qs.map(q=>['作业 '+pad(q.hw)+' · '+pad(q.idx+1),q.tag,questionLink(q),q.q+q.explain]),
- ...formulas.map(s=>['第 '+pad(s.id)+' 讲',s.title,'lesson/'+s.id+'/'+s.index,s.formula+s.note+s.body.join('')])]
+ ...formulas.map(s=>['第 '+pad(s.id)+' 讲',s.title,'lesson/'+s.id+'/'+s.index,s.en+' '+s.definition+s.formula+s.note+s.body.join(' ')])]
  const filtered=t?found.filter(x=>matches(x[1],t)).concat(found.filter(x=>!matches(x[1],t)&&matches(x[3],t))):found.slice(0,14)
  $('#results').innerHTML=`<small>${t?filtered.length+' 条匹配结果':'按章节浏览'}</small>`+filtered.map(([no,title,to])=>link(to,`<span>${no}</span>${title}${icon('chevron-right',15)}`)).join('')
  };input.oninput()
@@ -235,9 +260,9 @@ function render(){
  dialog.close()
  route=(location.hash.slice(1)||'home').split('/')
  const [page,a,b]=route
- const views={home,lesson:()=>lesson(+a,b),practice,quiz:()=>quiz(+a,b),result:()=>result(+a),formulas:formulaPage,resources,outline,saved:()=>collection('saved'),mistakes:()=>collection('mistakes')}
+ const views={home,lesson:()=>lesson(+a,b),practice,quiz:()=>quiz(+a,b),result:()=>result(+a),terms:formulaPage,formulas:formulaPage,resources,outline,saved:()=>collection('saved'),mistakes:()=>collection('mistakes')}
  topbar()
- document.title=(({lesson:lessons[+a-1]?.title,quiz:'作业练习',result:'练习结果',mistakes:'错题本',saved:'我的收藏',outline:'复习纲要',formulas:'公式速查',resources:'课程资料',practice:'作业练习'})[page]||'机器学习概论')+' · ML Notes'
+ document.title=(({lesson:lessons[+a-1]?.title,quiz:'作业练习',result:'练习结果',mistakes:'错题本',saved:'我的收藏',outline:'复习纲要',terms:'术语索引',formulas:'公式速查',resources:'课程资料',practice:'作业练习'})[page]||'机器学习概论')+' · ML Notes'
  if(Object.hasOwn(views,page))views[page]();else go('home')
  window.scrollTo(0,0)
 }
@@ -270,7 +295,7 @@ document.addEventListener('click',e=>{
  case 'answer':answer(+param);break
  case 'review':if(state.answers[main.dataset.quiz]!==undefined)answer(state.answers[main.dataset.quiz]);break
  case 'retry':quiz(+route[1],qs.find(q=>q.id===main.dataset.quiz).idx,true);window.scrollTo(0,0);break
- case 'clear-f':formulaText='';formulaLesson=0;formulaPage();break
+ case 'clear-f':go(route[0]);break
  }
 })
 window.addEventListener('keydown',e=>{

@@ -389,3 +389,42 @@ body{background:white;color:black}.wrap{width:100%}.reader{display:block}.panel{
 
 .previous{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.english{color:var(--muted);font-size:14px;line-height:1.5;letter-spacing:.006em;overflow-wrap:anywhere}
+.chapter .english{margin:0 0 16px 32px}
+.chapter .definition{padding:3px 0 3px 16px;border-left:3px solid var(--accent);color:var(--ink);margin:16px 0 18px}
+.definition>b{color:var(--accent);margin-right:12px;font-weight:650;font-size:14px;white-space:nowrap}
+.chapter strong,.formula strong{color:var(--ink);font-weight:640}
+.section-links{display:flex;gap:9px 19px;flex-wrap:wrap;align-items:center;margin:15px 0 0}
+.section-links a.subtle{font-size:13px}
+.formula .english{margin-top:4px;font-size:13px}
+.formula .term-text{font-size:15px;line-height:1.88;margin-top:14px;overflow-wrap:anywhere}
+.formula small{color:var(--muted)}
+#feedback .actions a{min-width:0;text-align:left}
+@media(min-width:926px) and (max-width:1050px){.bar{gap:24px}nav{gap:18px}.tools{gap:10px}}
+@media(min-width:751px) and (max-width:925px){.bar{gap:18px}nav{gap:21px}}
+@media(max-width:750px){
+ nav a{padding-inline:1px;font-size:clamp(13px,3.65vw,14px)}
+ .reading .row{gap:10px}
+ .reading .row .subtle{font-size:13px}
+ .chapter .english{margin-left:0;font-size:13px}
+ .chapter .definition{padding-left:12px}
+ .filters input{font-size:16px}
+ .filters input::placeholder{font-size:14px}
+ .chapter h2{align-items:baseline}
+}
+@media(max-width:360px){
+ nav a{padding:0;font-size:12.5px}
+ .reading .row{gap:6px}
+ .reading .row .subtle{font-size:12px}
+ .reading>.section-head{flex-wrap:wrap}
+}
+.formula .term-match{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.question .n{white-space:normal;overflow-wrap:anywhere}
+.question .mark{flex-shrink:0}
+.steps li{overflow-wrap:anywhere}
+.katex{position:relative}
+@media(max-width:420px){
+ .steps li{padding-left:30px;line-break:anywhere}
+ .steps li .katex{line-break:normal}
+ .formula .english{overflow-wrap:anywhere}
+}
