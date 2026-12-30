@@ -428,3 +428,78 @@ body{background:white;color:black}.wrap{width:100%}.reader{display:block}.panel{
  .steps li .katex{line-break:normal}
  .formula .english{overflow-wrap:anywhere}
 }
+
+/* Formula reading and local notation */
+.equation{padding:0;background:var(--paper);border:1px solid var(--line);overflow:visible}
+.math-panel,.key-panel,.math-line,.symbol-row,.symbol-row dt,.symbol-row dd{min-width:0}
+.equation .math-line{background:color-mix(in srgb,var(--accent) 5%,var(--paper));border-radius:11px 11px 0 0;padding:14px 20px;border-bottom:1px solid var(--line)}
+.math-line .katex-display{margin:0;padding:7px 0}
+.interpret{padding:17px 21px 0;overflow-wrap:anywhere}
+.interpret>b,.key-panel h4{font-size:14px;color:var(--accent);font-weight:650}
+.interpret>b{margin-right:10px}
+.key-panel{padding:16px 21px 9px}
+.key-panel h4,.chapter .key-panel h4{margin:0 0 8px}
+.symbol-list{margin:0}
+.symbol-row{display:grid;grid-template-columns:minmax(114px,25%) minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding:10px 0;align-items:start;font-size:14.5px;line-height:1.8}
+.symbol-row dt{color:var(--ink);font-size:16px;max-width:100%}
+.symbol-row dd{margin:0;overflow-wrap:anywhere}
+.symbol-row.match{background:var(--tint);box-shadow:6px 0 var(--tint),-6px 0 var(--tint)}
+.quick-formulas{grid-template-columns:minmax(0,1fr)}
+.quick-formulas .formula .english{margin-bottom:20px}
+.equation-quick{display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);gap:25px;border:0}
+.equation-quick .math-panel{background:var(--bg);border-radius:12px;align-self:start}
+.equation-quick .math-line{background:transparent;padding:12px 14px}
+.equation-quick .interpret{padding:15px 17px}
+.equation-quick .key-panel{padding:0}
+.equation-quick .symbol-row{font-size:14px;gap:12px}
+.equation-quick .symbol-row dt{font-size:15px}
+.sym-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0;color:var(--muted);font-size:13px}
+.sym-buttons span{margin-right:6px}
+.sym-buttons button{background:var(--paper);border:1px solid var(--line);font-size:18px;height:36px;min-width:38px;border-radius:8px;color:var(--copy);font-family:KaTeX_Main,serif}
+.sym-buttons button:hover,.sym-buttons button[aria-pressed=true]{border-color:var(--accent);background:var(--tint);color:var(--accent)}
+.original,.question p.original{font-size:13px;color:var(--muted);margin:4px 0 14px}
+.refs{border-top:1px solid var(--line);padding-top:14px}
+.solution.refs .equation{margin-bottom:0}
+.breadcrumb{flex-wrap:wrap;row-gap:5px}
+.breadcrumb .source{white-space:nowrap}
+.resource a.subtle{white-space:nowrap}
+@media(max-width:940px){
+ .equation-quick{grid-template-columns:minmax(0,1fr);gap:14px}
+ .equation-quick .symbol-row{grid-template-columns:minmax(118px,26%) minmax(0,1fr)}
+}
+@media(max-width:660px){
+ .symbol-row,.equation-quick .symbol-row{grid-template-columns:minmax(0,1fr);gap:3px;padding:10px 0}
+ .symbol-row dt,.equation-quick .symbol-row dt{font-size:15px}
+ .symbol-row dd{font-size:14px}
+ .equation .interpret{padding:13px 13px 0;font-size:14px}
+ .equation-quick .interpret{padding-bottom:13px}
+ .key-panel{padding:14px 13px 4px}
+ .equation .math-line{padding:10px 12px}
+ .equation-quick .math-line{padding:9px 10px}
+ .sym-buttons{gap:6px}
+ .sym-buttons span{width:100%}
+ .sym-buttons button{min-width:36px;height:34px}
+ .breadcrumb{gap:4px 9px;font-size:12px}
+ .breadcrumb .source,.breadcrumb .back{font-size:12px}
+ .toc .subtle,.donecheck{font-size:13px}
+ .filters label{min-width:0}
+ .resource div{flex-basis:50%}
+}
+@media(max-width:365px){
+ .resource div{flex-basis:78%}
+ .toc .subtle,.donecheck{font-size:12px}
+ .sym-buttons button{min-width:33px}
+ .key-panel .katex,.equation .interpret .katex{font-size:1.04em}
+}
+
+@media(min-width:661px){
+ .symbol-list .symbol-row{grid-template-columns:minmax(158px,26%) minmax(0,1fr)}
+}
+.symbol-list dt span.katex:not(.katex-display>.katex){padding:1px 3px}
+.math-line{display:flex;gap:0 24px;flex-wrap:wrap;justify-content:center;align-items:center}
+.math-line .katex-display{max-width:100%;min-width:0}
+.math-line.scroll-note::after{content:'左右滑动查看完整公式';display:block;width:100%;text-align:right;margin-top:5px;color:var(--muted);font-size:12px}
+@media(max-width:660px){
+ .math-line{gap:0 12px}
+ .math-line .katex-display>.katex{font-size:1.08em}
+}

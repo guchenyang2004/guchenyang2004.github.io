@@ -3,7 +3,7 @@
   const blue="var(--accent)", teal="var(--xp-teal)", ink="var(--ink)", muted="var(--muted)", grid="var(--line)", paper="var(--paper)";
   const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
   const fmt=(n,k=2)=>n.toLocaleString("zh-CN",{maximumFractionDigits:k});
-  const pct=n=>(n*100).toFixed(1)+"%";
+  const pct=n=>fmt(n*100,2)+"%";
   const vector=(u,v,k=2)=>`(${fmt(u,k)}, ${fmt(v,k)})`;
   function ratio(a,b){
     let m=a,n=b;
@@ -36,8 +36,8 @@
     const mse=sse/data.length, scaledSSE=Math.round(100*sse);
     const mseText=scaledSSE%data.length===0?fmt(mse):`${ratio(scaledSSE,100*data.length)} ≈ ${fmt(mse,3)}`;
     return [plot,[["预测值 ŷ",`(${data.map(([a])=>fmt(f(a))).join(", ")})`],["残差平方和",fmt(sse)],["均方误差",mseText]],
-      "样本为 (1, 1)、(2, 4)、(3, 4)，模型为 ŷ = wx + b。竖虚线长度为残差 y − ŷ 的绝对值。均方误差等于残差平方和除以 3。"+
-      (w===1.5&&b===0?"当前参数为最小二乘解，均方误差达到最小值 0.5。":"最小二乘解为 w = 1.5、b = 0。")];
+      "样本为 (1, 1)、(2, 4)、(3, 4)，模型为 ŷ = ax + b。竖虚线长度为残差 y − ŷ 的绝对值。均方误差等于残差平方和除以 3。"+
+      (w===1.5&&b===0?"当前参数为最小二乘解，均方误差达到最小值 0.5。":"最小二乘解为 a = 1.5、b = 0。")];
   }
 
   function bernoulli([s,f]){
@@ -146,25 +146,26 @@
     return ["K 均值聚类的迭代过程",render,[["迭代步骤",0,frames.length-1,1,0]]];
   }
 
-  function reward([gamma,r]){
-    const value=gamma*r;
-    const {x,y,bg}=axes(0,1,10,[0,.25,.5,.75,1],[0,2,5,10]);
-    const plot=legend(29,"序列 A",teal)+legend(143,"序列 B")+text(303,16,"横轴 γ",muted,"end")
-      +bg+line(x(0),y(2),x(1),y(2),teal,2.4)+line(x(0),y(0),x(1),y(r),blue,2.4)
-      +line(x(gamma),y(10),x(gamma),159,muted,1.5,"3 4")+dot(x(gamma),y(2),teal,4.8)+dot(x(gamma),y(value),blue,4.8);
-    const diff=value-2,decision=Math.abs(diff)<1e-9?"相等":diff>0?"B 较大":"A 较大";
-    return [plot,[["序列 A 的回报","2"],["序列 B 的回报",fmt(value)],["回报比较",decision]],
-      `两步奖励序列分别为 A = (2, 0) 和 B = (0, ${r})。折扣回报为 G = R₁ + γR₂，因此 A 的回报为 2，B 的回报为 ${fmt(gamma)} × ${r} = ${fmt(value)}。${r<2?"在 0 ≤ γ ≤ 1 内，A 的回报始终更大。":`两个回报在 γ = ${ratio(2,r)} 时相等。`}`];
+  function posterior([prior,first,second]){
+    const v=prior/100, p=first/100, q=second/100, a=v*p, b=(1-v)*q, total=a+b;
+    const table=[["类别","B 发生","B 未发生","合计"],
+      ["C₁",pct(a),pct(v-a),pct(v)],["C₂",pct(b),pct(1-v-b),pct(1-v)],["合计",pct(total),pct(1-total),"100%"]]
+    const plot=rect(69,10,80,150,blue,.09,6)+rect(69,49,80,36,blue,.11,4)+
+      seq(4,i=>seq(4,j=>text([32,109,197,280][j],34+36*i,table[i][j],j===1?blue:ink,"middle",13)))+
+      seq(3,i=>line(4,47+36*i,315,47+36*i))+text(160,181,"表内为联合概率，边栏为边缘概率",muted)
+    return [plot,[["联合概率 P(C₁, B)",pct(a)],["边缘概率 P(B)",pct(total)],["后验概率 P(C₁ | B)",total?pct(a/total):"无定义"]],
+    "C₁ 和 C₂ 是两个互斥且完备的类别，B 是观测事件。先验给出 C₁ 所占比例。"+
+    (total?"已知 B 发生，只看蓝色列。用第一行的联合概率 "+fmt(a,4)+" 除以该列合计 "+fmt(total,4)+"，得到后验概率 "+fmt(a/total,4)+"。":"B 的概率为零，不能用它作为条件。")]
   }
 
   const experiments={
-    1:["一元线性回归与均方误差",fit,[["斜率 w",0,2,.1,1],["截距 b",0,2,.1,1]]],
+    1:["贝叶斯公式与联合概率表",posterior,[["先验 P(C₁)（%）",0,100,5,40],["类条件概率 P(B | C₁)（%）",0,100,5,75],["类条件概率 P(B | C₂)（%）",0,100,5,25]]],
+    5:["一元线性回归与均方误差",fit,[["斜率 a",0,2,.1,1],["截距 b",0,2,.1,1]]],
     2:["Beta–伯努利模型的参数估计",bernoulli,[["成功次数 s（取 1）",0,20,1,3],["失败次数 f（取 0）",0,20,1,1]]],
     4:["逻辑回归的分类阈值",sigmoid,[["线性得分 z",-6,6,.1,1],["分类阈值 τ",.1,.9,.05,.5]]],
     7:["卷积窗口与输出尺寸",convolution,[["步长 S",1,3,1,2],["每侧填充量 P",0,1,1,1],["输出位置编号",1,49,1,6]]],
     8:["缩放点积注意力",attention,[["键 k₁ 的第一分量 a",-3,3,.1,1],["键 k₂ 的第二分量 b",-3,3,.1,0]]],
-    11:clusters(),
-    14:["有限时域的折扣回报",reward,[["折扣因子 γ",0,1,.01,.8],["序列 B 的第二项奖励 r",0,10,1,5]]]
+    12:clusters()
   };
 
   window.mountExperiment=function(element,lectureID){
@@ -174,7 +175,7 @@
     element.classList.toggle("experiment",!!exp);
     if(!exp)return false;
     const [title,render,controls]=exp;
-    const isKmeans=id===11;
+    const isKmeans=id===12;
     element.innerHTML=`<div class="xp-inner">
       <div class="xp-top"><div class="xp-title"><span>互动实验</span><strong>${title}</strong></div>
         <button class="xp-reset" type="button" aria-label="重置实验"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2.5V6h3.5 M2 6a6 6 0 1 1 .5 5"/></svg>重置</button>
